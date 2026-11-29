@@ -31,6 +31,12 @@ class Metricas(Dados, TestCase):
         dados = servicos.metricas(90)
         self.assertEqual((dados["submetidos"], dados["aprovados"], dados["rejeitados"]), (2, 1, 1))
 
+    def test_as_consultas_nao_crescem_com_os_pedidos_concluidos(self):
+        for titulo in ("Um", "Dois", "Três"):
+            self.concluir(self.aprovado(titulo))
+        with self.assertNumQueries(2):
+            servicos.tempos(timezone.now() - timedelta(days=1))
+
     def test_lead_time_e_cycle_time_em_dias(self):
         pedido = self.aprovado("Exportar")
         self.concluir(pedido)

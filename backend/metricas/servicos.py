@@ -32,9 +32,10 @@ def tempos(desde):
     """
     lead, cycle = [], []
     concluidos = MudancaEstado.objects.filter(para=Estado.CONCLUIDO, quando__gte=desde).select_related("pedido")
+    concluidos = concluidos.prefetch_related("pedido__historico")
     for fim in concluidos:
         lead.append(_dias(fim.pedido.criado_em, fim.quando))
-        inicio = fim.pedido.historico.filter(para=Estado.EM_DESENVOLVIMENTO).first()
+        inicio = next((m for m in fim.pedido.historico.all() if m.para == Estado.EM_DESENVOLVIMENTO), None)
         if inicio:
             cycle.append(_dias(inicio.quando, fim.quando))
     return _media(lead), _media(cycle)
@@ -60,7 +61,8 @@ def por_mes(agora):
 def por_release():
     """Quantas funcionalidades leva cada release (US-26)."""
     return [
-        {"id": r.id, "nome": r.nome, "estado": roadmap.estado(r), "total": r.pedidos.count()} for r in roadmap.roadmap()
+        {"id": r.id, "nome": r.nome, "estado": roadmap.estado(r), "total": len(r.pedidos.all())}
+        for r in roadmap.roadmap()
     ]
 
 
