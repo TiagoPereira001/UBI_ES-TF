@@ -90,6 +90,10 @@ export const api = {
   escreverNaEquipa: (id, texto) => pedir(`/colaboracao/equipas/${id}/mensagens/`, { metodo: "POST", corpo: { texto } }),
   juntarAEquipa: (id, utilizador) => pedir(`/colaboracao/equipas/${id}/membros/`, { metodo: "POST", corpo: { utilizador } }),
   metricas: (dias = 90) => pedir("/metricas/?" + new URLSearchParams({ dias })),
+  carga: () => pedir("/metricas/carga/"),
+  progresso: () => pedir("/metricas/progresso/"),
+  mudarCapacidade: (equipa, capacidade) => pedir(`/backlog/equipas/${equipa}/`, { metodo: "PATCH", corpo: { capacidade } }),
+  classificarTrabalho: (pedido, dados) => pedir(`/backlog/${pedido}/trabalho/`, { metodo: "PATCH", corpo: dados }),
   quadro: (id, equipa = "") => pedir(`/backlog/sprints/${id}/quadro/?` + new URLSearchParams(equipa ? { equipa } : {})),
 };
 

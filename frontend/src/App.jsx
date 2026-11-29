@@ -126,8 +126,8 @@ export default function App() {
           <Route path="/requisitos/rastreabilidade" element={<Rastreabilidade utilizador={utilizador} />} />
           <Route path="/notificacoes" element={<Notificacoes utilizador={utilizador} />} />
           <Route path="/equipa" element={<EspacoEquipa utilizador={utilizador} />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/dashboard/carga" element={<CargaEquipas />} />
+          <Route path="/dashboard" element={<Dashboard utilizador={utilizador} />} />
+          <Route path="/dashboard/carga" element={<CargaEquipas utilizador={utilizador} />} />
         </Routes>
       </main>
     </div>
