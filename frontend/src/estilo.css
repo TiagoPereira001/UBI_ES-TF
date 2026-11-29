@@ -379,6 +379,10 @@ tr.fora:hover td { background: var(--aviso-fundo); }
 .barra.planeada > span { background: var(--fita); }
 
 /* 15 Carga das equipas */
+.tabela-painel + .tabela-painel, .grelha-lado + .painel { margin-top: 20px; }
+td form { display: flex; align-items: center; gap: 8px; }
+td form input { width: 5.5em; padding: 6px 10px; }
+.painel form > button { margin-top: 12px; }
 .carga { display: grid; gap: 0; margin-bottom: 18px; }
 .linha-carga { display: grid; grid-template-columns: 110px 70px minmax(0, 1fr) 230px; align-items: center; gap: 16px; padding: 18px 4px; border-bottom: 1px solid var(--linha); }
 .avatares { display: flex; }
