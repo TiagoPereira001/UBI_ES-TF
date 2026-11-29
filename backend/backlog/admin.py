@@ -10,8 +10,8 @@ class SprintAdmin(admin.ModelAdmin):
 
 @admin.register(ItemBacklog)
 class ItemBacklogAdmin(admin.ModelAdmin):
-    list_display = ["pedido", "sprint", "equipa"]
-    list_filter = ["sprint", "equipa"]
+    list_display = ["pedido", "sprint", "equipa", "tipo", "compromisso"]
+    list_filter = ["sprint", "equipa", "tipo"]
 
 
 admin.site.register(Equipa)

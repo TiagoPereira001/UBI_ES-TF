@@ -1,4 +1,4 @@
-"""Regras do product backlog, dos sprints e das equipas (US-10, US-11 e US-13).
+"""Regras do product backlog, dos sprints e das equipas (US-10, US-11, US-13, US-28 e US-29).
 
 A ordem do backlog é a ordem do Product Owner, que vive no módulo Priorização:
 aqui só se lê, não se repete (wiki/04-arquitetura/desenho.md).
@@ -10,7 +10,7 @@ from contas.models import Papel
 from pedidos.models import Estado
 from pedidos.servicos import RegraViolada, exigir_papel
 
-from .models import EstadoSprint, ItemBacklog, Sprint
+from .models import Equipa, EstadoSprint, ItemBacklog, Sprint, TipoTrabalho
 
 # No quadro do sprint, uma coluna por estado (ecrã 07).
 COLUNAS = [Estado.APROVADO, Estado.EM_DESENVOLVIMENTO, Estado.EM_REVISAO, Estado.CONCLUIDO]
@@ -149,3 +149,51 @@ def atribuir_equipa(*, item, equipa, autor):
 def itens_da_equipa(equipa):
     """O trabalho atribuído a uma equipa que ainda não acabou, para o espaço da equipa (US-24)."""
     return _itens().filter(equipa=equipa).exclude(pedido__estado__in=[Estado.CONCLUIDO, Estado.REJEITADO])
+
+
+@transaction.atomic
+def mudar_capacidade(*, equipa, autor, capacidade):
+    exigir_papel(autor, {Papel.GESTOR_PROJETO}, "Só o gestor de projeto pode mudar a capacidade de uma equipa.")
+    equipa.capacidade = capacidade
+    equipa.save(update_fields=["capacidade"])
+    return equipa
+
+
+@transaction.atomic
+def classificar_trabalho(*, item, autor, **mudancas):
+    """Diz que tipo de trabalho é (US-28) e se está ligado a um compromisso com um cliente (US-29)."""
+    exigir_papel(autor, {Papel.GESTOR_PROJETO}, "Só o gestor de projeto pode classificar o trabalho.")
+    for campo in ("tipo", "compromisso"):
+        if campo in mudancas:
+            setattr(item, campo, mudancas[campo])
+    item.save(update_fields=["tipo", "compromisso"])
+    return item
+
+
+def sprint_da_carga():
+    """O sprint em curso; se não houver, o próximo planeado."""
+    em_curso = Sprint.objects.filter(estado=EstadoSprint.EM_CURSO).first()
+    return em_curso or Sprint.objects.filter(estado=EstadoSprint.PLANEADO).first()
+
+
+def carga_das_equipas():
+    """Pontos por acabar no sprint, por equipa e por tipo de trabalho (US-28). Devolve (sprint, equipas, itens)."""
+    sprint = sprint_da_carga()
+    itens = []
+    if sprint:
+        itens = list(_itens().filter(sprint=sprint).exclude(pedido__estado__in=[Estado.CONCLUIDO, Estado.REJEITADO]))
+    equipas = []
+    for equipa in Equipa.objects.prefetch_related("membros__utilizador"):
+        tipos = dict.fromkeys(TipoTrabalho.values, 0)
+        for item in itens:
+            if item.equipa_id == equipa.id:
+                tipos[item.tipo] += esforco_de(item) or 0
+        total = sum(tipos.values())
+        equipas.append(
+            {
+                "id": equipa.id, "nome": equipa.nome, "capacidade": equipa.capacidade, "tipos": tipos, "total": total,
+                "acima": total > equipa.capacidade,
+                "pessoas": [m.utilizador.username for m in equipa.membros.all()],
+            }
+        )
+    return sprint, equipas, itens

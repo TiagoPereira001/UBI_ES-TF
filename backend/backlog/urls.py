@@ -5,7 +5,9 @@ from . import api
 urlpatterns = [
     path("", api.ProductBacklog.as_view(), name="backlog"),
     path("equipas/", api.EquipaLista.as_view(), name="equipas"),
+    path("equipas/<int:pk>/", api.Capacidade.as_view(), name="capacidade"),
     path("<int:pedido>/equipa/", api.AtribuirEquipa.as_view(), name="atribuir-equipa"),
+    path("<int:pedido>/trabalho/", api.Trabalho.as_view(), name="trabalho"),
     path("sprints/", api.SprintLista.as_view(), name="sprints"),
     path("sprints/<int:pk>/", api.SprintDetalhe.as_view(), name="sprint"),
     path("sprints/<int:pk>/itens/", api.ItensDoSprint.as_view(), name="sprint-itens"),

@@ -3,7 +3,7 @@ from rest_framework import serializers
 from pedidos import servicos as regras_pedidos
 
 from . import servicos
-from .models import Equipa, Sprint
+from .models import Equipa, ItemBacklog, Sprint
 
 
 class EquipaSerializer(serializers.ModelSerializer):
@@ -61,3 +61,13 @@ class PedidoSerializer(serializers.Serializer):
 
 class AtribuirEquipaSerializer(serializers.Serializer):
     equipa = serializers.PrimaryKeyRelatedField(queryset=Equipa.objects.all(), allow_null=True)
+
+
+class CapacidadeSerializer(serializers.Serializer):
+    capacidade = serializers.IntegerField(min_value=0, max_value=999)
+
+
+class TrabalhoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ItemBacklog
+        fields = ["tipo", "compromisso"]

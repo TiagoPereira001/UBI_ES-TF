@@ -9,10 +9,12 @@ from . import servicos
 from .models import Equipa, ItemBacklog, Sprint
 from .serializers import (
     AtribuirEquipaSerializer,
+    CapacidadeSerializer,
     EquipaSerializer,
     ItemSerializer,
     PedidoSerializer,
     SprintSerializer,
+    TrabalhoSerializer,
 )
 
 
@@ -50,6 +52,33 @@ class AtribuirEquipa(APIView):
         entrada.is_valid(raise_exception=True)
         servicos.atribuir_equipa(item=item, autor=request.user, equipa=entrada.validated_data["equipa"])
         return Response(ItemSerializer(item, context={"request": request}).data)
+
+
+class Capacidade(APIView):
+    """A capacidade de uma equipa, em pontos por sprint (US-28)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def patch(self, request, pk):
+        equipa = generics.get_object_or_404(Equipa, pk=pk)
+        entrada = CapacidadeSerializer(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        servicos.mudar_capacidade(equipa=equipa, autor=request.user, **entrada.validated_data)
+        return Response({"id": equipa.id, "capacidade": equipa.capacidade})
+
+
+class Trabalho(APIView):
+    """O tipo de trabalho e se é um compromisso com um cliente."""
+
+    permission_classes = [IsAuthenticated]
+
+    def patch(self, request, pedido):
+        item = generics.get_object_or_404(ItemBacklog, pedido_id=pedido)
+        # partial: só muda o que vier no pedido.
+        entrada = TrabalhoSerializer(data=request.data, partial=True)
+        entrada.is_valid(raise_exception=True)
+        servicos.classificar_trabalho(item=item, autor=request.user, **entrada.validated_data)
+        return Response(TrabalhoSerializer(item).data)
 
 
 class SprintLista(generics.ListAPIView):

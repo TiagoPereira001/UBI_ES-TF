@@ -7,6 +7,7 @@ class Equipa(models.Model):
     """Equipa de desenvolvimento a quem se atribui trabalho (US-13)."""
 
     nome = models.CharField(max_length=60, unique=True)
+    capacidade = models.PositiveSmallIntegerField(default=10, help_text="Pontos por sprint.")
 
     class Meta:
         ordering = ["nome"]
@@ -38,6 +39,15 @@ class Sprint(models.Model):
         return self.nome
 
 
+class TipoTrabalho(models.TextChoices):
+    """Os tipos que a Helena quer ver separados na carga das equipas (US-28)."""
+
+    NOVO = "novo", "Novo"
+    MANUTENCAO = "manutencao", "Manutenção"
+    BUGS = "bugs", "Bugs"
+    ADMINISTRATIVO = "administrativo", "Administrativo"
+
+
 class ItemBacklog(models.Model):
     """Um pedido aprovado que entrou no product backlog (US-10).
 
@@ -47,6 +57,9 @@ class ItemBacklog(models.Model):
     pedido = models.OneToOneField(Pedido, on_delete=models.CASCADE, related_name="item_backlog")
     sprint = models.ForeignKey(Sprint, on_delete=models.SET_NULL, null=True, blank=True, related_name="itens")
     equipa = models.ForeignKey(Equipa, on_delete=models.SET_NULL, null=True, blank=True, related_name="itens")
+    tipo = models.CharField(max_length=15, choices=TipoTrabalho.choices, default=TipoTrabalho.NOVO)
+    # Entrega contratual ou cliente importante: aparece primeiro no progresso do roadmap (US-29).
+    compromisso = models.BooleanField(default=False)
     acrescentado_em = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
