@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "colaboracao",
     "roadmap",
     "requisitos",
+    "metricas",
 ]
 
 MIDDLEWARE = [
