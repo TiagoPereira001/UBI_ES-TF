@@ -57,7 +57,6 @@ frontend/
     api.js           única porta para o servidor
     paginas/         um ficheiro por ecrã dos wireframes
     componentes/     peças usadas dentro dos ecrãs (por exemplo, a conversa do pedido)
-    exemplo.jsx      dados de exemplo dos ecrãs que ainda não usam a API
     testes/          testes dos ecrãs
 ```
 
@@ -122,7 +121,7 @@ frontend/
 
 ## Ecrãs
 
-Os 15 ecrãs do Figma existem como página. Desde o Sprint 4, oito falam com a API: 01 Entrar, 02 Pedidos, 03 Novo pedido, 04 Detalhe do pedido (com a conversa), 05 Priorização, 06 Planear sprint, 07 Quadro do sprint e 12 Notificações. No Sprint 5 juntaram-se o 08 Roadmap, o 09 Release (`/roadmap/releases/:id`, com milestones e dependências), o 10 Gerar user stories, o 11 Rastreabilidade e o 13 Espaço da equipa. Os que ainda mostram dados de exemplo dizem isso no topo e ligam à API durante o Sprint 5.
+Os 15 ecrãs do Figma existem como página e todos falam com a API, sem dados de exemplo no front-end. Há ainda o 00 Boas-vindas, que é a entrada de quem não tem sessão. O 09 Release abre a partir do roadmap (`/roadmap/releases/:id`) e o 04 Detalhe a partir da lista de pedidos.
 
 ## Ver também
 

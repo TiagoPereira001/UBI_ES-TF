@@ -52,7 +52,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .icone { flex: none; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .nota { font-size: 0.85rem; color: var(--tinta-suave); }
-.nota.exemplo { margin: -14px 0 16px; }
 .suave { color: var(--tinta-suave); font-size: 0.85rem; }
 [role="alert"] { color: #a1261d; font-weight: 500; }
 
