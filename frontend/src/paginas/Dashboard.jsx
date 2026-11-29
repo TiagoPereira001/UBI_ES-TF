@@ -10,10 +10,27 @@ const ESTADOS_RELEASE = { planeada: "planeada", em_curso: "em curso", lancada: "
 const dias = (valor) => (valor === null ? "—" : `${String(valor).replace(".", ",")} dias`);
 
 // Ecrã 14. Números calculados a partir do histórico de estados, sem relatórios à mão (Helena). Sem horas nem commits.
-export default function Dashboard() {
+export default function Dashboard({ utilizador }) {
   const [periodo, setPeriodo] = useState(90);
   const [dados, setDados] = useState(null);
   const [erro, setErro] = useState("");
+  const [progresso, setProgresso] = useState([]);
+  const [erroProgresso, setErroProgresso] = useState("");
+  const podeMarcar = utilizador?.papel === "gestor_projeto";
+
+  const carregarProgresso = () => api.progresso().then(setProgresso).catch(() => setErroProgresso("Não foi possível carregar o progresso."));
+
+  useEffect(() => { carregarProgresso(); }, []);
+
+  async function marcar(pedido, compromisso) {
+    setErroProgresso("");
+    try {
+      await api.classificarTrabalho(pedido, { compromisso });
+      await carregarProgresso();
+    } catch (falha) {
+      setErroProgresso(falha.dados?.erro || "Não foi possível guardar.");
+    }
+  }
 
   useEffect(() => {
     api.metricas(periodo).then(setDados).catch(() => setErro("Não foi possível carregar as métricas."));
@@ -88,6 +105,39 @@ export default function Dashboard() {
             )}
           </div>
         </div>
+      </div>
+      <div className="painel">
+        <h2 className="titulo-mao">Progresso do roadmap</h2>
+        {erroProgresso && <p role="alert">{erroProgresso}</p>}
+        {!progresso.length && !erroProgresso && <p className="nota">Ainda não há releases.</p>}
+        {progresso.map((r) => (
+          <div key={r.id} className="progresso">
+            <div className="linha-cartao">
+              <strong>{r.nome}</strong>
+              <span className={r.dias_de_atraso > 0 || r.em_risco ? "alerta" : "suave"}>
+                {r.progresso}% feito · {r.dias_de_atraso > 0 ? `atrasada ${r.dias_de_atraso} dia${r.dias_de_atraso === 1 ? "" : "s"}` : r.em_risco ? "em risco" : ESTADOS_RELEASE[r.estado]}
+              </span>
+            </div>
+            <div className={`barra ${r.estado}`}><span style={{ width: `${r.progresso}%` }} /></div>
+            {r.por_fazer.length > 0 && (
+              <ul className="linhas">
+                {r.por_fazer.map((p) => (
+                  <li key={p.id}>
+                    <Link to={`/pedidos/${p.id}`}>{p.titulo}</Link>
+                    <span className="suave">{p.estado_nome}</span>
+                    {podeMarcar && p.no_backlog ? (
+                      <label className="opcao">
+                        <input type="checkbox" checked={p.compromisso} aria-label={`Compromisso: ${p.titulo}`} onChange={(e) => marcar(p.id, e.target.checked)} /> Compromisso
+                      </label>
+                    ) : p.compromisso && <span className="etiqueta">Compromisso</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+        <p className="nota">Compromisso: entrega contratual ou cliente importante. Aparece primeiro.</p>
+        <a className="botao secundario" href="/api/metricas/progresso.csv">Exportar CSV</a>
       </div>
       <p className="nota">Lead time conta desde o dia do pedido; cycle time desde que a funcionalidade entra Em desenvolvimento. As duas acabam em Concluído. <Link to="/dashboard/carga">Ver a carga das equipas</Link>.</p>
     </section>
