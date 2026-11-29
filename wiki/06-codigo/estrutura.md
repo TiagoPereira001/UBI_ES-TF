@@ -47,6 +47,10 @@ backend/
     servicos.py      regras: propor, aceitar e marcar critérios (Product Owner); ligar o código; o que falta em cada pedido
     api.py           endpoints /api/requisitos/
     tests/           testes das propostas (sem chamar a IA), das regras e da API
+  metricas/          módulo Dashboards e métricas (Sprint 5), sem tabelas próprias
+    servicos.py      submetidos, aprovados e rejeitados, lead time e cycle time, por mês, por release, paradas
+    api.py           endpoint /api/metricas/
+    tests/           testes com datas conhecidas
 frontend/
   src/
     App.jsx          menu e rotas (mesma ordem dos wireframes)
