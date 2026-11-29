@@ -13,7 +13,7 @@ function exportar(pedidos) {
   for (const p of pedidos) {
     linhas.push([p.titulo, p.categoria_nome, (p.etiquetas || []).join(" "), p.estado_nome, p.total_votos, p.atualizado_em || p.criado_em]);
   }
-  const csv = linhas.map((l) => l.map((v) => `"${String(v ?? "").replaceAll('"', '""')}"`).join(";")).join("\n");
+  const csv = linhas.map((l) => l.map((v) => `"${String(v ?? "").replace(/^(?=\s*[=+\-@])/, "'").replaceAll('"', '""')}"`).join(";")).join("\n");
   const ligacao = document.createElement("a");
   ligacao.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
   ligacao.download = "pedidos.csv";
