@@ -148,7 +148,7 @@ form .botoes, .painel > button { margin-top: 18px; }
   font-family: var(--letra-mao); font-weight: 700; font-size: 1.3rem; line-height: 1.2;
   margin: 0 0 14px; padding: 2px 10px; background: var(--fita);
 }
-.titulo-fita .conta { font-family: var(--letra); font-size: 0.85rem; font-weight: 500; color: var(--tinta-suave); }
+.titulo-fita .conta { font-family: var(--letra); font-size: 0.85rem; font-weight: 500; color: var(--tinta-2); }
 .grelha-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 24px; align-items: start; }
 .coluna { display: grid; gap: 18px; min-width: 0; align-content: start; }
 .tres-colunas { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr) minmax(220px, 300px); gap: 20px; align-items: start; }
@@ -241,6 +241,7 @@ main > section > .nota:last-child { margin-top: 14px; }
 .ficha-passos li::before { content: counter(passo); font-family: var(--letra-mao); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--regra); }
 .ficha-passos strong { display: block; font-weight: 600; margin-bottom: 4px; }
 .ficha-passos p { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--tinta-suave); }
+.ficha-passos .postit p { color: var(--tinta); }
 .ficha-passos .postit { position: absolute; left: -120px; bottom: -56px; width: 220px; transform: rotate(-3deg); }
 .ecra-boas-vindas > footer { max-width: 1200px; width: 100%; margin: 0 auto; }
 .ao-lado .postit { width: 100%; }
@@ -278,7 +279,7 @@ main > section > .nota:last-child { margin-top: 14px; }
 .tabela-ordem .mover { white-space: nowrap; }
 .tabela-ordem th, .tabela-ordem td { padding-left: 8px; padding-right: 8px; }
 .tabela-ordem td:nth-child(2) { min-width: 150px; }
-.tabela-ordem select.pequeno { max-width: 112px; }
+.tabela-ordem select.pequeno { max-width: 132px; }
 .tabela-ordem .mover button { display: flex; padding: 3px 9px; }
 .tabela-ordem .mover button + button { margin-top: 4px; }
 tr.fora td { background: var(--aviso-fundo); }

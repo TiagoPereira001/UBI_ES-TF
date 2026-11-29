@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const PASSOS = [
   ["Pedir e votar", "Ao escrever, aparecem os pedidos parecidos para votar em vez de repetir.", "novo", "Novo"],
   ["Analisar e priorizar", "Impacto, esforço e votos. A IA sugere a ordem; o Product Owner decide.", "em_analise", "Em análise"],
-  ["Planear e fazer", "Backlog, sprint e quadro, sem passar a capacidade da equipa.", "em_desenvolvimento", "Em curso"],
+  ["Planear e fazer", "Backlog, sprint e quadro, sem passar a capacidade da equipa.", "em_desenvolvimento", "Em desenvolvimento"],
   ["Acompanhar", "Roadmap, releases e métricas, sempre com os dados do sistema.", "concluido", "Concluído"],
 ];
 
