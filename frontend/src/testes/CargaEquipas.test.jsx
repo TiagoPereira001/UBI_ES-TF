@@ -42,6 +42,12 @@ describe("carga das equipas", () => {
     expect(corpo("/backlog/5/equipa/")).toEqual({ equipa: 2 });
   });
 
+  it("o Product Owner atribui equipas mas não muda o tipo", async () => {
+    abrir("product_owner");
+    expect((await screen.findByLabelText("Equipa de Exportar")).disabled).toBe(false);
+    expect(screen.getByLabelText("Tipo de Exportar").disabled).toBe(true);
+  });
+
   it("se o servidor recusar a capacidade, o erro aparece", async () => {
     abrir("gestor_projeto");
     const campo = await screen.findByLabelText("Capacidade da Equipa A");

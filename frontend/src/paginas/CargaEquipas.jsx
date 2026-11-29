@@ -11,6 +11,7 @@ export default function CargaEquipas({ utilizador }) {
   const [dados, setDados] = useState(null);
   const [erro, setErro] = useState("");
   const gere = utilizador?.papel === "gestor_projeto";
+  const atribui = gere || utilizador?.papel === "product_owner";
 
   const carregar = () => api.carga().then(setDados);
 
@@ -93,7 +94,7 @@ export default function CargaEquipas({ utilizador }) {
                   <td><Link to={`/pedidos/${i.pedido}`}>{i.titulo}</Link></td>
                   <td>{i.esforco}</td>
                   <td>
-                    <select className="pequeno" aria-label={`Equipa de ${i.titulo}`} disabled={!gere} value={i.equipa ?? ""} onChange={(e) => fazer(() => api.atribuirEquipa(i.pedido, e.target.value ? Number(e.target.value) : null))}>
+                    <select className="pequeno" aria-label={`Equipa de ${i.titulo}`} disabled={!atribui} value={i.equipa ?? ""} onChange={(e) => fazer(() => api.atribuirEquipa(i.pedido, e.target.value ? Number(e.target.value) : null))}>
                       <option value="">Sem equipa</option>
                       {equipas.map((e) => <option key={e.id} value={e.id}>{e.nome}</option>)}
                     </select>
