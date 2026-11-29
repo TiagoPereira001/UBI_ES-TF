@@ -115,6 +115,10 @@ frontend/
 | POST | `/api/requisitos/historias/<id>/ligacoes/` | Ligar uma user story a um commit (só endereços https) | Programador e Product Owner |
 | PATCH | `/api/requisitos/criterios/<id>/` | Marcar um critério de aceitação como cumprido | Product Owner |
 | GET | `/api/metricas/?dias=30\|90\|365` | Números do dashboard: submetidos, aprovados, rejeitados, lead time e cycle time em dias, por mês, por release e pedidos parados há mais de três dias (US-25 a US-27) | Todos |
+| GET | `/api/metricas/carga/` | Pontos por acabar no sprint, por equipa e por tipo de trabalho, com aviso acima da capacidade (US-28) | Todos |
+| GET | `/api/metricas/progresso/` e `/progresso.csv` | Progresso, atraso e risco de cada release, com os compromissos primeiro; em CSV para a direção (US-29) | Todos |
+| PATCH | `/api/backlog/equipas/<id>/` | Capacidade de uma equipa, em pontos por sprint | Gestor de projeto |
+| PATCH | `/api/backlog/<pedido>/trabalho/` | Tipo de trabalho e se é um compromisso com um cliente | Gestor de projeto |
 
 ## Ecrãs
 
