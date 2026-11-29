@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-route
 import Icone from "./componentes/Icone.jsx";
 import { iniciais, nomeDoPapel } from "./componentes/formatos.js";
 import { api } from "./api.js";
+import BoasVindas from "./paginas/BoasVindas.jsx";
 import Entrar from "./paginas/Entrar.jsx";
 import Pedidos from "./paginas/Pedidos.jsx";
 import NovoPedido from "./paginas/NovoPedido.jsx";
@@ -37,12 +38,13 @@ const estaNaArea = (a, caminho) =>
   a.ecras.some(([c]) => c === caminho) || (PREFIXOS[a.area] && caminho.startsWith(PREFIXOS[a.area]));
 
 export default function App() {
-  const [utilizador, setUtilizador] = useState(null);
+  // undefined enquanto ainda não se sabe se há sessão; null quando não há.
+  const [utilizador, setUtilizador] = useState(undefined);
   const [porLer, setPorLer] = useState(0);
   const location = useLocation();
 
   useEffect(() => {
-    api.eu().then((r) => setUtilizador(r.autenticado ? r.utilizador : null)).catch(() => {});
+    api.eu().then((r) => setUtilizador(r.autenticado ? r.utilizador : null)).catch(() => setUtilizador(null));
   }, []);
 
   // O número de notificações por ler (ecrã 12) atualiza-se a cada mudança de ecrã.
@@ -56,9 +58,12 @@ export default function App() {
     setUtilizador(null);
   }
 
-  // O ecrã 01 ocupa a página toda, sem o menu (como no mockup).
+  // Os ecrãs 00 e 01 ocupam a página toda, sem o menu (como nos mockups). Quem já entrou vai para os pedidos.
   if (location.pathname === "/entrar") {
     return <Entrar aoEntrar={setUtilizador} />;
+  }
+  if (location.pathname === "/" && !utilizador) {
+    return utilizador === null ? <BoasVindas /> : null;
   }
 
   return (

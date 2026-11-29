@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 
 // Ecrã 01. Uma ficha presa ao quadro com fita-cola. Quem se regista fica como cliente;
 // os outros papéis atribui-os um administrador.
 export default function Entrar({ aoEntrar }) {
-  const [modo, setModo] = useState("entrar");
+  const [parametros] = useSearchParams();
+  const [modo, setModo] = useState(parametros.get("modo") === "registar" ? "registar" : "entrar");
   const [dados, setDados] = useState({ username: "", email: "", password: "" });
   const [erro, setErro] = useState("");
   const navegar = useNavigate();

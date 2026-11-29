@@ -9,10 +9,13 @@ Os wireframes estão no [Figma](https://www.figma.com/design/VGH6pNIEVkvzY6QtVo8
 
 Os 15 ecrãs também estão exportados em imagem, para quem não tem acesso ao Figma: `docs/sprint-3/wireframes/` (01-entrar.png a 15-carga-das-equipas.png).
 
+No Sprint 5 juntou-se o ecrã **00 Boas-vindas**, por cima do 01 nas duas páginas: quem ainda não entrou vê para que serve o sistema (os quatro passos, do pedido à entrega) e escolhe Entrar ou Criar conta.
+
 Ao lado de cada ecrã há um post-it com o que o ecrã faz. Os post-its "Sprint 3" dizem o que foi corrigido a 23 de outubro e por causa de que persona.
 
 | # | Ecrã | Área | Corrigido no Sprint 3 |
 |---|---|---|---|
+| 00 | Boas-vindas (Sprint 5) | Acesso | |
 | 01 | Entrar | Acesso | |
 | 02 | Pedidos | Pedidos | |
 | 03 | Novo pedido | Pedidos | Sem etiquetas para o cliente; votar em cada parecido; campo Origem (Sofia, Helena, Ricardo) |

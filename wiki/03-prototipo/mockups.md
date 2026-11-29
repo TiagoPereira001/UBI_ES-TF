@@ -29,7 +29,7 @@ Os mockups foram acertados com o que o código faz, para os entregáveis baterem
 - **05 Priorização:** o esforço passou de S, M e L para pontos (decisão D6); entrou o aviso de capacidade (US-06) e o post-it da IA com a razão de cada sugestão (US-08).
 - **07 Quadro do sprint:** a coluna "Em curso" passou a "Em desenvolvimento", o nome do estado na US-12.
 
-Desde o Sprint 4 ([EDS-181](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-181)) os 15 ecrãs do front-end seguem os mockups: o mesmo menu, o título à mão com as ações à direita, e a mesma disposição de cada ecrã (tabela com o painel ao lado, colunas do quadro, fichas, post-its). O ecrã 01 ocupa a página toda, sem menu. Os ecrãs que ainda não estão ligados à API (08 a 11, 13 a 15) têm o mesmo aspeto, com dados de exemplo.
+Desde o Sprint 4 ([EDS-181](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-181)) os 15 ecrãs do front-end seguem os mockups: o mesmo menu, o título à mão com as ações à direita, e a mesma disposição de cada ecrã (tabela com o painel ao lado, colunas do quadro, fichas, post-its). Os ecrãs 00 e 01 ocupam a página toda, sem menu. O 00 Boas-vindas (Sprint 5) aparece em `/` a quem ainda não entrou; quem já entrou vai direto para os pedidos. Os ecrãs que ainda não estão ligados à API (08 a 11, 13 a 15) têm o mesmo aspeto, com dados de exemplo.
 
 ## Ainda por acertar
 
