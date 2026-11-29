@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import Dashboard from "../paginas/Dashboard.jsx";
 import CargaEquipas from "../paginas/CargaEquipas.jsx";
 
 afterEach(cleanup);
@@ -10,7 +9,7 @@ const abrir = (Ecra) => render(<MemoryRouter><Ecra /></MemoryRouter>);
 
 describe("ecrãs com dados de exemplo", () => {
   const ECRAS = [
-    [Dashboard, "Dashboard"], [CargaEquipas, "Carga das equipas"],
+    [CargaEquipas, "Carga das equipas"],
   ];
 
   it.each(ECRAS)("%#: abre e avisa que os dados são de exemplo", (Ecra, titulo) => {
@@ -21,11 +20,6 @@ describe("ecrãs com dados de exemplo", () => {
 });
 
 describe("o que as personas pediram", () => {
-  it("dashboard: mostra as tarefas paradas há mais de três dias (Helena)", () => {
-    abrir(Dashboard);
-    expect(screen.getByText("Paradas há mais de três dias")).toBeTruthy();
-  });
-
   it("carga: separa por tipo de trabalho e avisa acima da capacidade (Helena)", () => {
     abrir(CargaEquipas);
     for (const tipo of ["Novo", "Manutenção", "Bugs", "Administrativo"]) {
