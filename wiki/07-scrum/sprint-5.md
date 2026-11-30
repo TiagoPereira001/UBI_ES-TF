@@ -6,7 +6,7 @@ De 17 de novembro a 11 de dezembro (quatro semanas, como diz o enunciado). É o 
 
 ## Objetivo
 
-Entregar a versão `v1.0.0`: as sete áreas do enunciado cobertas, os 14 ecrãs além do login ligados à API, a IA com modelo local (Gemma 4 via `./ligar.sh` / `ligar.bat`), o refactoring, o deploy automático, o manual e a apresentação final.
+Entregar a versão `v1.0.0`: as sete áreas do enunciado cobertas, os 14 ecrãs além do login ligados à API, a IA com modelo local (Gemma 4 no LM Studio via `./ligar.sh` / `ligar.bat`), o refactoring, o deploy automático, o manual e a apresentação final.
 
 ## O enunciado, ponto por ponto
 
@@ -17,7 +17,7 @@ Verificado a 30 de novembro contra o `SE_Project.pdf` e o código na `main` (`v1
 | O enunciado pede | Estado |
 |---|---|
 | Back-end e front-end, com frameworks modernos | Cumprido: Django REST Framework e React |
-| Pode integrar serviços de terceiros (APIs) | Cumprido: modelo local (Gemma 4 com `./ligar.sh` / `ligar.bat`); Gemini ou Claude opcionais ([IA no sistema](../04-arquitetura/ia.md)) |
+| Pode integrar serviços de terceiros (APIs) | Cumprido: modelo local (Gemma 4 no LM Studio; Ollama com `--ia-docker`); Gemini ou Claude opcionais ([IA no sistema](../04-arquitetura/ia.md)) |
 | Pelo menos 8 interfaces além do CRUD e do login | Cumprido: **14** ecrãs ligados à API (02 a 15); o login é o 01; o 00 é boas-vindas |
 | Estilo arquitetural justificado, com wireframes e mockups | Cumprido ([D1](../04-arquitetura/decisoes.md), Figma) |
 | Tudo no Jira, com acesso para os docentes | Jira atualizado. **Por confirmar** (só a equipa) que os dois docentes têm acesso |

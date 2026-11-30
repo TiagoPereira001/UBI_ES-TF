@@ -28,4 +28,4 @@ No Overleaf (`ES 2026-27 Documentos`): atualizar `sprint-5-apresentacao/apresent
 | 6 | Padrões de desenho, Refactoring (`EDS-192`) e Quality Gates Shift-Left (96 %, CI/CD) | T08 & T09 | 0:55 |
 | 7 | Produto (`v1.0.0`, 4 capturas), divisão no Sprint 5 e arranque da demo | — | 0:45 |
 
-Se o professor pedir demo: `./ligar.sh` ou `ligar.bat` → `http://localhost:5173`, conta `ricardo` / `ricardo123`.
+Se o professor pedir demo: `./ligar.sh` ou `ligar.bat` (app + LM Studio) → `http://localhost:5173`, conta `ricardo` / `ricardo123`.

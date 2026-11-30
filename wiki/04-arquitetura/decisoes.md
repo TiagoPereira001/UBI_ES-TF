@@ -59,7 +59,7 @@ Cada decisão importante fica aqui, com o contexto e as alternativas. Uma decis�
 ## D9. Gemma 4 no computador, com o LM Studio (23/11/2026)
 
 - **Contexto:** a chave do Gemini era mais uma coisa para guardar em segredo, o plano gratuito tem limites e os dados saíam para a Google.
-- **Decisão:** por omissão a IA é o Gemma 4 E4B local, atrás do mesmo `ia/cliente.py` (API compatível com a OpenAI). Com `./ligar.sh` / `ligar.bat` corre no Ollama dentro do Docker; em alternativa, no LM Studio no computador (mais rápido no Mac com Metal). Passa à frente do Gemini e do Claude, que continuam a funcionar com uma chave.
+- **Decisão:** por omissão a IA é o Gemma 4 E4B no LM Studio no computador (fora do Docker, Metal no Mac), atrás do mesmo `ia/cliente.py`. O script `./ligar.sh` / `ligar.bat` liga o servidor e aponta o back-end para `host.docker.internal`. Com `--ia-docker` usa Ollama dentro do Docker. Passa à frente do Gemini e do Claude, que continuam a funcionar com uma chave.
 - **Alternativas:** só cloud (Gemini/Claude); modelos maiores do Gemma 4 (não cabem bem em 16 GB).
 - **Consequências:** nenhuma chave e nenhum dado a sair. Em troca, ocupa cerca de 7–10 GB; sem Ollama/LM Studio fica a regra local, que continua sempre a existir.
 

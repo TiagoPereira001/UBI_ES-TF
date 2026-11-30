@@ -64,9 +64,16 @@ Na pasta do projeto:
 | macOS / Linux | `./ligar.sh` |
 | Windows | `ligar.bat` |
 
-É o comando principal. Abre o Docker Desktop se for preciso, sobe a app e a IA local (Ollama + Gemma 4) e abre **http://localhost:5173**. Opções: `--sem-ia` (só a app) e `--parar`.
+É o comando principal. Abre o Docker Desktop se for preciso, sobe a app, liga a **IA no LM Studio (fora do Docker)** e abre **http://localhost:5173**.
 
-Sobem a base de dados (PostgreSQL), o back-end (Django), o front-end (React) e, por omissão, o Ollama. O código está montado nos contentores: ao guardar um ficheiro a aplicação recarrega sozinha. `Ctrl+C` para; `--parar` também. `docker compose down -v` apaga a base de dados para recomeçar do zero.
+| Opção | O que faz |
+|---|---|
+| `(omissão)` | App no Docker + Gemma 4 no LM Studio no computador (recomendado) |
+| `--ia-docker` | App + Ollama/Gemma dentro do Docker |
+| `--sem-ia` | Só a app (regra local; ou chave no `.env`) |
+| `--parar` | Para contentores e o servidor do LM Studio |
+
+O código está montado nos contentores: ao guardar um ficheiro a aplicação recarrega sozinha. `Ctrl+C` para; `--parar` também. `docker compose down -v` apaga a base de dados para recomeçar do zero.
 
 Testes (com a app a correr):
 
@@ -86,7 +93,7 @@ Contas de teste (palavra-passe = nome + `123`):
 | `helena` | `helena123` | Gestor de projeto |
 | `admin` | `admin123` | Administrador (painel em `/admin/`) |
 
-A sugestão de prioridade usa o Gemma 4 local (já ligado pelo script). Alternativas: LM Studio no computador, ou Gemini/Claude com chave no `.env` (nunca vai para o Git). Sem modelo, usa a regra local. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
+A sugestão de prioridade usa o Gemma 4 no LM Studio (ligado pelo script). Com `--ia-docker` usa Ollama no Docker. Também podes usar Gemini/Claude com chave no `.env` (nunca vai para o Git). Sem modelo, usa a regra local. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
 
 Manual por ecrã: [manual de utilizador](wiki/08-entrega/manual.md). Detalhe e correr sem Docker: [como correr](wiki/06-codigo/como-correr.md) e [testes](wiki/06-codigo/testes.md).
 

@@ -1,6 +1,6 @@
 # IA local automática (Ollama + Gemma 4) na mesma rede do projeto.
-# Comando principal:  ./ligar.sh (macOS/Linux)  ou  ligar.bat (Windows)
-# (equivale a: docker compose -f docker-compose.yml -f docker-compose.ia.yml up --build)
+# IA no Docker (Ollama + Gemma 4). Só com:  ./ligar.sh --ia-docker  /  ligar.bat --ia-docker
+# Por omissão o script usa LM Studio no host (mais rápido no Mac).
 #
 # A primeira vez descarrega ~10 GB (gemma4:e4b) para o volume ollama.
 # Em Mac com Docker Desktop a inferência costuma ser mais lenta do que no LM Studio

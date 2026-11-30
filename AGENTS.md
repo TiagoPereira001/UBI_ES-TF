@@ -16,8 +16,9 @@ Sistema de gestão de pedidos de funcionalidades e roadmap (o produto do enuncia
 ## Comandos
 
 ```bash
-./ligar.sh                                          # macOS/Linux: Docker + app + IA
+./ligar.sh                                          # macOS/Linux: app + LM Studio (IA fora)
 ligar.bat                                           # Windows: o mesmo
+./ligar.sh --ia-docker                              # opcional: Ollama dentro do Docker
 docker compose exec backend python manage.py test
 docker compose exec frontend npm test
 ```

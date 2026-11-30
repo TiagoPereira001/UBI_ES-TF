@@ -25,7 +25,7 @@ flowchart LR
 - **Servidor:** um só projeto Django. Cada área do produto é um módulo (uma app Django): `contas`, `pedidos`, `priorizacao`, `backlog`, `roadmap`, `requisitos`, `colaboracao`, `metricas`, mais a pasta `ia/`.
 - **Camadas dentro de cada módulo:** a API só trata do HTTP (`api.py`), as regras ficam nos serviços (`servicos.py`), os modelos só guardam dados (`models.py`).
 - **Base de dados:** PostgreSQL no Docker; SQLite quando se corre sem Docker ou na CI.
-- **Docker:** contentores na mesma rede (`db`, `backend`, `frontend`; com IA, também `ollama`), levantados com `./ligar.sh` ou `ligar.bat`. O código está montado nos contentores e recarrega sozinho. Com testes verdes, o CI publica imagens no ghcr.io (`docker-compose.publicado.yml`).
+- **Docker:** contentores na mesma rede (`db`, `backend`, `frontend`), levantados com `./ligar.sh` ou `ligar.bat`. A IA por omissão é o LM Studio no computador; com `--ia-docker` entra também o `ollama`. O código está montado nos contentores e recarrega sozinho. Com testes verdes, o CI publica imagens no ghcr.io (`docker-compose.publicado.yml`).
 - **Serviços de fora** (IA, email): sempre atrás de um adaptador com tempo limite. A IA usa Gemma 4 no LM Studio por omissão, com Gemini/Claude opcionais e regra local de reserva ([IA no sistema](ia.md)). O email, em desenvolvimento, aparece no terminal do back-end.
 
 ## Porque é a melhor escolha para nós

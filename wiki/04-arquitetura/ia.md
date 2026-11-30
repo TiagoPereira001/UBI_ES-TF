@@ -37,26 +37,32 @@ Qualquer módulo que precise de IA faz o mesmo que a priorização: chama `pedir
 
 O modelo de cada serviço também se escolhe por variável: `LMSTUDIO_MODELO` (por omissão `google/gemma-4-e4b`; com Ollama no Compose: `gemma4:e4b`), `GEMINI_MODELO` e `IA_MODELO` (por omissão `claude-opus-5-5`).
 
-## Usar o Gemma 4 automático (recomendado)
+## Usar o Gemma 4 no LM Studio (recomendado — fora do Docker)
 
-Não precisa de chave, nem de LM Studio, nem de `.env`. O comando principal sobe o Ollama, descarrega o `gemma4:e4b` e liga o back-end sozinho ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)):
+Não precisa de chave nem de `.env`. O script sobe a app no Docker e liga o LM Studio no computador ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)):
+
+1. Instalar o [LM Studio](https://lmstudio.ai) (no macOS, `brew install --cask lm-studio`) e descarregar o modelo uma vez: `~/.lmstudio/bin/lms get google/gemma-4-e4b` (~7 GB).
+2. Arrancar:
 
 ```bash
 ./ligar.sh      # macOS / Linux
 ligar.bat       # Windows
 ```
 
-A primeira vez descarrega cerca de 10 GB para o volume `ollama` (nas seguintes já está lá). Entrar como `ricardo`, pedir a sugestão: o post-it diz "Sugestão feita pelo Gemma 4 (local)". Em Mac com Docker Desktop a inferência costuma ser mais lenta do que no LM Studio (lá o modelo usa a Metal do computador); o limite sobe para 120 s.
+O script abre o LM Studio, inicia o servidor em `127.0.0.1:1234`, carrega o Gemma 4 e passa `LMSTUDIO_URL=http://host.docker.internal:1234` ao back-end. Entrar como `ricardo` e pedir a sugestão: o post-it diz "Sugestão feita pelo Gemma 4 (local)".
 
-## Usar o Gemma 4 no LM Studio (alternativa, mais rápida no Mac)
+Num Mac M1 Pro com 16 GB, a primeira sugestão demorou 35 segundos (o modelo ainda não estava carregado) e as seguintes 4 a 7. O limite é de 60 segundos (`LMSTUDIO_TEMPO_LIMITE`). O servidor só aceita endereços locais (ou o contentor `ollama`) em `LMSTUDIO_URL`.
 
-1. Instalar o [LM Studio](https://lmstudio.ai) (no macOS, `brew install --cask lm-studio`) e abri-lo uma vez.
-2. Descarregar o modelo (cerca de 7 GB): `~/.lmstudio/bin/lms get google/gemma-4-e4b`. É o mesmo Gemma 4 E4B que o Ollama tem como `gemma4:e4b`.
-3. Ligar o servidor, só no próprio computador: `~/.lmstudio/bin/lms server start --port 1234 --bind 127.0.0.1`.
-4. No `.env` da raiz: `LMSTUDIO_URL=http://host.docker.internal:1234` (sem Docker, `http://localhost:1234`).
-5. `./ligar.sh --sem-ia` ou `ligar.bat --sem-ia` (usa o LM Studio no computador em vez do Ollama no Docker).
+## Usar o Gemma 4 no Docker (Ollama)
 
-Num Mac M1 Pro com 16 GB, a primeira sugestão demorou 35 segundos (o modelo ainda não estava carregado) e as seguintes 4 a 7. Por isso o limite é de 60 segundos (`LMSTUDIO_TEMPO_LIMITE`). O servidor só aceita endereços locais (ou o contentor `ollama`) em `LMSTUDIO_URL`.
+Para quem não tem LM Studio: o script sobe o Ollama, descarrega o `gemma4:e4b` (~10 GB na primeira vez) e liga o back-end sozinho.
+
+```bash
+./ligar.sh --ia-docker
+ligar.bat --ia-docker
+```
+
+Em Mac com Docker Desktop a inferência costuma ser mais lenta (CPU); o limite sobe para 120 s.
 
 ## Segurança das chaves
 
@@ -77,7 +83,7 @@ Para o Gemini usamos por omissão o `gemini-3.5-flash-lite`: é o modelo mais ba
    GEMINI_API_KEY=a-chave-que-a-google-deu
    ```
 
-3. Arrancar como sempre: `./ligar.sh` / `ligar.bat` (ou com `--sem-ia` se não quiseres o Ollama). O Docker lê o `.env` e passa a chave ao contentor `backend`.
+3. Arrancar como sempre: `./ligar.sh` / `ligar.bat` (ou `--sem-ia` se não quiseres o LM Studio). O Docker lê o `.env` e passa a chave ao contentor `backend`.
 4. Entrar como `ricardo` (Product Owner), abrir a Priorização e carregar em **Pedir sugestão da IA**. O post-it diz "Sugestão feita pelo Gemini (Google)". Se disser "regra local", a chave não chegou ou o serviço falhou; o motivo aparece no terminal do back-end.
 
 Sem Docker, basta exportar a variável no terminal antes do `runserver`: `export GEMINI_API_KEY=...`.

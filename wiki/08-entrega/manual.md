@@ -4,7 +4,7 @@
 
 Guia curto do sistema de gestão de pedidos de funcionalidades e roadmap, organizado por papel. A palavra-passe de cada conta de teste é o nome seguido de `123` (por exemplo, `sofia123`).
 
-Para abrir a aplicação: `./ligar.sh` (macOS/Linux) ou `ligar.bat` (Windows) — ver [Como correr o projeto](../06-codigo/como-correr.md).
+Para abrir a aplicação (e a IA no LM Studio): `./ligar.sh` (macOS/Linux) ou `ligar.bat` (Windows) — ver [Como correr o projeto](../06-codigo/como-correr.md).
 
 ## Primeiros passos (todos os papéis)
 

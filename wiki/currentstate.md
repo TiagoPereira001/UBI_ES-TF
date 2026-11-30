@@ -24,7 +24,7 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 - Código: Django REST + React + PostgreSQL em Docker; monólito modular pelas sete áreas.
 - Testes e CI (ruff, cobertura mínima 90 %). Números: 225 no servidor, 80 no front-end, cobertura 96 %.
 - Sprint 4: oito ecrãs na API (01 a 07 e 12), priorização com IA, backlog, quadro, colaboração. Ver [desenho](04-arquitetura/desenho.md).
-- Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA local (Gemma 4) com `./ligar.sh` / `ligar.bat`; deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
+- Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA local (Gemma 4 no LM Studio via `./ligar.sh` / `ligar.bat`); deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
 - Apresentação final em `docs/entregaveis/sprint-5/apresentacao/`: **7 diapositivos essenciais** (~5–6 min, alinhados com o repositório e aulas teóricas T02–T09) em LaTeX/Beamer pronto para Overleaf (`apresentacao_final.tex` + `apresentacao_final.pdf` compilado com zero avisos), mais versão PowerPoint (`apresentacao_final.pptx`).
 - Código documentado: cabeçalhos nos módulos e docstrings curtas nas funções/classes principais.
 - Todos fizeram push do seu módulo com a sua conta (Rui, Marcus, João, Felipe); documentos finais e auditoria na `main`; CI verde; imagens Docker públicas no ghcr.io.
@@ -39,7 +39,7 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 
 ## Decisões em aberto
 
-- Na apresentação: `./ligar.sh` ou `ligar.bat` (Gemma 4 no Ollama) ou LM Studio neste computador; sem modelo, a sugestão usa a regra local ([IA no sistema](04-arquitetura/ia.md)).
+- Na apresentação: `./ligar.sh` ou `ligar.bat` (Gemma 4 no LM Studio, fora do Docker); `--ia-docker` se precisarem do Ollama. Sem modelo, a sugestão usa a regra local ([IA no sistema](04-arquitetura/ia.md)).
 
 ## Onde está cada coisa
 
