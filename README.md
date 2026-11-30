@@ -11,7 +11,7 @@ Trabalho de grupo de Engenharia de Software · UBI · 2026/27 · Docentes: Nuno 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-1d63ed?logo=docker&logoColor=white)
 [![Testes](https://github.com/TiagoPereira001/Engenharia-de-Software/actions/workflows/ci.yml/badge.svg)](https://github.com/TiagoPereira001/Engenharia-de-Software/actions/workflows/ci.yml)
-![Testes](https://img.shields.io/badge/testes-31%20%2B%2023-2e7d32)
+![Testes](https://img.shields.io/badge/testes-220%20%2B%2077-2e7d32)
 
 [Jira](https://ubi-team-ebw5rr6y.atlassian.net/jira/software/projects/EDS/boards/3) ·
 [Confluence](https://ubi-team-ebw5rr6y.atlassian.net/wiki/spaces/EDS/overview) ·
@@ -34,7 +34,7 @@ Os requisitos vieram de entrevistas às cinco personas no Character.ai (Sofia, M
 
 ## A aplicação
 
-Oito ecrãs já falam com a API: entrar, pedidos (com pesquisa, aviso de parecidos, votos e histórico de estados), priorização com sugestão de IA, planeamento do sprint, quadro do sprint e notificações. Os outros sete (roadmap, release, gerar user stories, rastreabilidade, espaço da equipa, dashboard e carga das equipas) ainda mostram dados de exemplo e ligam-se à API no Sprint 5.
+Catorze ecrãs além do login falam com a API (02 a 15): pedidos, priorização, backlog e quadro, roadmap e release, requisitos e rastreabilidade, notificações, espaço da equipa, dashboard e carga das equipas. O enunciado pede pelo menos oito.
 
 <table>
   <tr>
@@ -85,7 +85,9 @@ Ao arrancar são criadas contas de teste, uma por papel. A palavra-passe é o no
 
 São contas só para desenvolvimento.
 
-A sugestão de prioridade usa um serviço de IA só se houver uma chave: `GEMINI_API_KEY` (Gemini, tem plano gratuito) ou `ANTHROPIC_API_KEY` (Claude), num ficheiro `.env` na raiz, que nunca vai para o Git. Sem chave, usa uma regra local e a aplicação funciona na mesma. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
+A sugestão de prioridade usa primeiro o modelo local (Gemma 4 no LM Studio, se estiver a correr). Também pode usar Gemini ou Claude se houver chave no `.env` (que nunca vai para o Git). Sem modelo nem chave, usa uma regra local e a aplicação funciona na mesma. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
+
+Como se usa cada ecrã, por papel, está no [manual de utilizador](wiki/08-entrega/manual.md).
 
 Para correr sem Docker (com SQLite) e para mais comandos, ver [como correr](wiki/06-codigo/como-correr.md) e [testes](wiki/06-codigo/testes.md).
 
@@ -93,7 +95,7 @@ Para correr sem Docker (com SQLite) e para mais comandos, ver [como correr](wiki
 
 <img src="docs/imagens/diagramas/01-arquitetura.png" alt="Diagrama da arquitetura" width="900">
 
-Escolhemos um monólito modular: uma aplicação React fala por HTTPS/JSON com uma API em Django REST Framework, que guarda os dados em PostgreSQL. A API está dividida em módulos que correspondem às sete áreas do produto, mais contas e papéis. As caixas escuras já estão no código (Contas, Pedidos e o histórico de estados); as claras entram nos próximos sprints. Os serviços de fora, a IA e o email, ficam sempre atrás de um adaptador com tempo limite, para a aplicação continuar a funcionar se falharem.
+Escolhemos um monólito modular: uma aplicação React fala por HTTPS/JSON com uma API em Django REST Framework, que guarda os dados em PostgreSQL. A API está dividida em módulos que correspondem às sete áreas do produto, mais contas e a pasta `ia/`. Os serviços de fora (IA, email) ficam atrás de um adaptador com tempo limite, para a aplicação continuar se falharem.
 
 Para uma equipa de cinco pessoas e um semestre, um só servidor é mais simples de montar, testar e pôr a correr do que vários serviços, e os módulos separados deixam dividir o trabalho sem pisar o código uns dos outros. As regras do negócio ficam em `servicos.py` de cada módulo, e a API só trata do HTTP. As razões de cada escolha estão em [decisões](wiki/04-arquitetura/decisoes.md).
 
@@ -245,7 +247,7 @@ Ecrãs 08, 11, 13, 14 e 15.
 | 2 | 12 a 23 out | Felipe Fogaça | João Vitor | Entrevistas às cinco personas no Character.ai, personas e user stories revistas, wireframes |
 | 3 | 23 a 26 out | João Vitor | Marcus Fernandes | Requisitos não funcionais, arquitetura, modelação UML, wireframes corrigidos, base do código, testes, CI e Docker |
 | 4 | 2 a 16 nov | Marcus Fernandes | Felipe Fogaça | Priorizar, planear e colaborar: oito ecrãs ligados à API, sugestão de prioridade com IA, qualidade no CI e o aspeto dos mockups |
-| 5 | 17 nov a 11 dez | Rui Machado | Tiago Pereira | Em curso: os sete ecrãs que faltam, IA com Gemini, refactoring, deploy e entrega final (`v1.0.0`) |
+| 5 | 17 nov a 11 dez | Rui Machado | Tiago Pereira | Sete áreas cobertas, 14 ecrãs na API, IA local (Gemma 4), refactoring, deploy e entrega final (`v1.0.0`) |
 
 Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo sprint. A apresentação oral é no fim de cada sprint. A do Sprint 1 e a do Sprint 2 fizeram-se juntas, porque é o mesmo produto.
 
@@ -253,8 +255,8 @@ Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo 
 
 | Pasta | O que é |
 |---|---|
-| `backend/` | API em Django REST Framework, um módulo por área (`contas`, `pedidos`, `priorizacao`, `backlog`, `colaboracao`) e a ligação à IA (`ia`), com os testes |
-| `frontend/` | Aplicação React com os 15 ecrãs dos wireframes e os seus testes |
+| `backend/` | API em Django REST Framework, um módulo por área (`contas`, `pedidos`, `priorizacao`, `backlog`, `colaboracao`, `roadmap`, `requisitos`, `metricas`) e a ligação à IA (`ia`), com 220 testes |
+| `frontend/` | Aplicação React com os 15 ecrãs dos wireframes e 77 testes |
 | `docker-compose.yml` | Levanta o projeto inteiro: PostgreSQL, back-end e front-end na mesma rede |
 | `.github/workflows/` | Integração contínua: corre os testes em cada push e pull request |
 | `wiki/` | Documentação em Markdown: produto, requisitos, protótipo, arquitetura, modelação, código e Scrum. Começa no [índice](wiki/README.md) |

@@ -45,7 +45,7 @@ Quem chega agora lê primeiro o [estado atual](currentstate.md). Quem vai mexer 
 - [Estrutura do código](06-codigo/estrutura.md)
 - [Testes](06-codigo/testes.md)
 - [Refactoring](06-codigo/refactoring.md)
-- [Git e pull requests](06-codigo/git.md)
+- [Git, commits e versões](06-codigo/git.md)
 
 ## 7. Scrum
 
@@ -58,7 +58,7 @@ Quem chega agora lê primeiro o [estado atual](currentstate.md). Quem vai mexer 
 - [Sprint 5](07-scrum/sprint-5.md)
 - [Apresentação final](07-scrum/apresentacao-sprint-5.md)
 
-## Entrega
+## 8. Entrega
 
 - [Manual de utilizador](08-entrega/manual.md)
 
