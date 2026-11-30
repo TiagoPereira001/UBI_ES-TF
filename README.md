@@ -11,7 +11,7 @@ Trabalho de grupo de Engenharia de Software · UBI · 2026/27 · Docentes: Nuno 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-1d63ed?logo=docker&logoColor=white)
 [![Testes](https://github.com/TiagoPereira001/Engenharia-de-Software/actions/workflows/ci.yml/badge.svg)](https://github.com/TiagoPereira001/Engenharia-de-Software/actions/workflows/ci.yml)
-![Testes](https://img.shields.io/badge/testes-225%20%2B%2077-2e7d32)
+![Testes](https://img.shields.io/badge/testes-225%20%2B%2080-2e7d32)
 
 [Jira](https://ubi-team-ebw5rr6y.atlassian.net/jira/software/projects/EDS/boards/3) ·
 [Confluence](https://ubi-team-ebw5rr6y.atlassian.net/wiki/spaces/EDS/overview) ·
@@ -256,7 +256,7 @@ Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo 
 | Pasta | O que é |
 |---|---|
 | `backend/` | API em Django REST Framework, um módulo por área (`contas`, `pedidos`, `priorizacao`, `backlog`, `colaboracao`, `roadmap`, `requisitos`, `metricas`) e a ligação à IA (`ia`), com 225 testes |
-| `frontend/` | Aplicação React com os 15 ecrãs dos wireframes e 77 testes |
+| `frontend/` | Aplicação React com os 15 ecrãs dos wireframes e 80 testes |
 | `docker-compose.yml` | Levanta o projeto inteiro: PostgreSQL, back-end e front-end na mesma rede |
 | `.github/workflows/` | Integração contínua: corre os testes em cada push e pull request |
 | `wiki/` | Documentação em Markdown: produto, requisitos, protótipo, arquitetura, modelação, código e Scrum. Começa no [índice](wiki/README.md) |

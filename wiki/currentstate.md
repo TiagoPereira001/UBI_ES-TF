@@ -22,7 +22,7 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 - Casos de uso por ator e classes por persona. Ver [classes](05-modelacao/classes.md).
 - Requisitos não funcionais em LaTeX: `docs/sprint-3/requisitos_nao_funcionais.tex`.
 - Código: Django REST + React + PostgreSQL em Docker; monólito modular pelas sete áreas.
-- Testes e CI (ruff, cobertura mínima 90 %). Números: 225 no servidor, 77 no front-end, cobertura 97 %.
+- Testes e CI (ruff, cobertura mínima 90 %). Números: 225 no servidor, 80 no front-end, cobertura 96 %.
 - Sprint 4: oito ecrãs na API (01 a 07 e 12), priorização com IA, backlog, quadro, colaboração. Ver [desenho](04-arquitetura/desenho.md).
 - Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA com modelo local (Gemma 4 / LM Studio); deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
 - Diapositivos da apresentação final em `docs/sprint-5/apresentacao/`.

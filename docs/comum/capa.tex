@@ -1,0 +1,30 @@
+% Capa padronizada UBI (brasão oficial + título + equipa + data).
+% No preâmbulo (depois de graphicx e xcolor):
+%   \input{../comum/capa}
+% Depois do \begin{document}:
+%   \fazercapa{Título do documento}{23 de novembro de 2026}
+
+\providecommand{\capabraco}{../comum/brasao-ubi.jpg}
+\definecolor{ubi}{RGB}{0,51,102}
+
+\newcommand{\fazercapa}[2]{%
+  \thispagestyle{empty}%
+  \begin{titlepage}%
+    \centering
+    \vspace*{1.5cm}%
+    \includegraphics[width=0.72\textwidth]{\capabraco}\\[2.4cm]
+    {\Large #1\par}%
+    \vspace{2cm}%
+    {\large
+    Felipe Fogaça --- 53394\\[0.5em]
+    João Vitor --- 53396\\[0.5em]
+    Marcus Fernandes --- 52822\\[0.5em]
+    Rui Machado --- 53867\\[0.5em]
+    Tiago Pereira --- 55019\par}%
+    \vspace{1.6cm}%
+    {\large #2\par}%
+    \vfill
+  \end{titlepage}%
+  \clearpage
+  \setcounter{page}{1}%
+}

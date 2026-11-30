@@ -44,8 +44,8 @@ cd backend
 | Onde | Quantos |
 |---|---|
 | Servidor | 225 |
-| Ecrãs (front-end) | 77 |
-| Cobertura do servidor | 97 % (mínimo no CI: 90 %) |
+| Ecrãs (front-end) | 80 |
+| Cobertura do servidor | 96 % (mínimo no CI: 90 %) |
 
 ## O que já está testado
 
