@@ -4,13 +4,14 @@ Regras para quem trabalha neste repositório, seja uma pessoa da equipa ou um ag
 
 ## Antes de começar
 
-1. Lê o [estado atual](wiki/currentstate.md): sprint em curso, o que está feito e o que falta.
+1. Lê o [estado atual](wiki/currentstate.md): o que está feito e o que falta (entrega `v1.0.0` fechada a 30/11).
 2. Abre o cartão do Jira da tarefa. O trabalho só começa a partir de um cartão.
 3. Se a tarefa for de código, lê [como correr](wiki/06-codigo/como-correr.md) e a [estrutura do código](wiki/06-codigo/estrutura.md).
+4. **Tudo corre em Docker.** Não uses Node/Python no host como caminho principal, salvo pedido explícito.
 
 ## O projeto em duas linhas
 
-Sistema de gestão de pedidos de funcionalidades e roadmap (o produto do enunciado de Engenharia de Software, UBI 2026/27). Back-end Django REST Framework em `backend/`, front-end React em `frontend/`, documentação em `wiki/`.
+Sistema de gestão de pedidos de funcionalidades e roadmap (o produto do enunciado de Engenharia de Software, UBI 2026/27). Back-end Django REST Framework em `backend/`, front-end React em `frontend/`, documentação em `wiki/`. Release final: [v1.0.0](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0).
 
 ## Comandos
 
@@ -19,16 +20,6 @@ Sistema de gestão de pedidos de funcionalidades e roadmap (o produto do enuncia
 docker compose up --build
 docker compose exec backend python manage.py test
 docker compose exec frontend npm test
-
-# sem Docker
-
-# back-end
-cd backend && .venv/bin/python manage.py test
-cd backend && .venv/bin/python manage.py runserver
-
-# front-end
-cd frontend && npm test
-cd frontend && npm run dev
 ```
 
 ## Regras

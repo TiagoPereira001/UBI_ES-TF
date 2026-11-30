@@ -292,7 +292,7 @@ git commit -m "feat(pedidos): aviso de pedidos parecidos"
 
 Palavras-passe reais e chaves de API não entram no repositório. Se a IA ajudou, regista-se em `docs/entregaveis/registo-ia/registo_uso_ia.tex`. A tabela dos tipos está em [Git e versões](wiki/06-codigo/git.md#mensagens-de-commit).
 
-Cada sprint fecha com uma versão numerada: uma tag no Git (`v0.3.0`, `v0.4.0`...) e uma release no GitHub com o que entrou. Ver [Versões](wiki/06-codigo/git.md#versões).
+Cada sprint fecha com uma versão numerada: uma tag no Git e uma release no GitHub. As versões publicadas são `v0.3.0`, `v0.4.0` e a entrega final [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0). Ver [Versões](wiki/06-codigo/git.md#versões).
 
 ## Avaliação
 

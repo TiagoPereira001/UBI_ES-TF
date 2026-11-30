@@ -76,6 +76,9 @@ git push origin v0.4.0
 |---|---|---|
 | `v0.3.0` | 3 | Arquitetura, modelação UML, wireframes corrigidos, base do back-end e do front-end, Docker e testes no GitHub Actions |
 | `v0.4.0` | 4 | Segundo incremento: oito ecrãs ligados à API (priorização com IA, backlog e sprints, quadro, comentários e notificações), ruff e cobertura no CI, ecrãs com o aspeto dos mockups |
+| `v1.0.0` | 5 | Entrega final: sete áreas, 14 ecrãs na API, Gemma 4 local, roadmap/requisitos/equipa/métricas, refactoring, deploy no CI, manual e apresentação |
+
+Release no GitHub: [v1.0.0](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0).
 
 Para ver uma versão antiga: `git switch --detach v0.3.0` (e `git switch main` para voltar).
 

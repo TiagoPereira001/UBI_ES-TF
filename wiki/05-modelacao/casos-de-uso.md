@@ -35,7 +35,7 @@ flowchart LR
 
 ## 2b. Marta Lopes, product manager
 
-Ecrãs 02, 03, 04, 08, 09 e 14. As etiquetas da US-02 ainda não têm classe no modelo; as versões da US-03 também não.
+Ecrãs 02, 03, 04, 08, 09 e 14. No código, as etiquetas da US-02 são o modelo `Etiqueta` e as versões da US-03 vivem no histórico de edição do pedido (Sprint 5).
 
 ```mermaid
 flowchart LR

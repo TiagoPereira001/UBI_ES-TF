@@ -374,7 +374,7 @@ classDiagram
     Equipa "1" o-- "*" Utilizador : tem
 ```
 
-A Helena atribui trabalho a equipas (US-13), mas o modelo ainda não diz o que fica ligado à equipa. Fica por decidir.
+No código (Sprint 4 e 5), a equipa liga-se aos pedidos pelo backlog (`ItemBacklog` / atribuição) e ao espaço de equipa (`MembroEquipa`, `MensagemEquipa` no módulo colaboração, ecrã 13). O diagrama acima ficou como desenho do Sprint 3; a estrutura atual está em [estrutura do código](../06-codigo/estrutura.md).
 
 ## Ver também
 

@@ -37,7 +37,7 @@ sequenceDiagram
 
 ## Sugestão de prioridade quando a IA falha (cenário C2)
 
-Desenhado para o Sprint 4.
+Implementado (priorização com IA local / regra local). Ver [IA no sistema](../04-arquitetura/ia.md).
 
 ```mermaid
 sequenceDiagram

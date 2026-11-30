@@ -66,4 +66,5 @@ Quem chega agora lê primeiro o [estado atual](currentstate.md). Quem vai mexer 
 
 - [README do projeto](../README.md)
 - [AGENTS.md](../AGENTS.md): regras para quem trabalha no repositório
-- `docs/`: documentos entregues em PDF e LaTeX
+- `docs/entregaveis/`: documentos entregues em PDF e LaTeX (contrato, sprints, registo de IA, apresentação)
+- Release final: [v1.0.0](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0)

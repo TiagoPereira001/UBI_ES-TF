@@ -1,6 +1,6 @@
 # Testes
 
-[Índice](../README.md) · [← Estrutura do código](estrutura.md) · [Git e pull requests →](git.md)
+[Índice](../README.md) · [← Estrutura do código](estrutura.md) · [Git, commits e versões →](git.md)
 
 ## Correr
 
@@ -20,14 +20,14 @@ cd frontend && npm test
 
 No Docker os testes do back-end correm em PostgreSQL; sem Docker e no GitHub Actions correm em SQLite. Passam nos dois.
 
-O GitHub Actions corre os dois em cada pull request e em cada push para a `main` (`.github/workflows/ci.yml`).
+O GitHub Actions corre os dois em cada push para a `main` e em cada pull request (`.github/workflows/ci.yml`). Com os testes verdes, publica também as imagens Docker no ghcr.io.
 
 ## Qualidade do código
 
 No back-end o GitHub Actions corre também:
 
 - **ruff**, que verifica o estilo, a ordem dos imports e erros comuns (as regras estão em `backend/pyproject.toml`);
-- **coverage**, que mede que parte do código os testes percorrem. Se a cobertura descer dos 90 %, o pull request fica vermelho.
+- **coverage**, que mede que parte do código os testes percorrem. Se a cobertura descer dos 90 %, o push fica vermelho.
 
 Para correr o mesmo no teu computador, sem Docker:
 
@@ -75,4 +75,4 @@ Cada cartão de código traz testes novos. Um push com testes a falhar não fica
 ## Ver também
 
 - [Requisitos não funcionais](../02-requisitos/requisitos-nao-funcionais.md)
-- [Git e pull requests](git.md)
+- [Git, commits e versões](git.md)

@@ -31,7 +31,7 @@ Os mockups foram acertados com o que o código faz, para os entregáveis baterem
 
 Desde o Sprint 4 ([EDS-181](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-181)) os 15 ecrãs do front-end seguem os mockups: o mesmo menu, o título à mão com as ações à direita, e a mesma disposição de cada ecrã. Os ecrãs 00 e 01 ocupam a página toda, sem menu. O 00 Boas-vindas aparece em `/` a quem ainda não entrou; quem já entrou vai direto para os pedidos.
 
-No Sprint 5 os 14 ecrãs além do login (02 a 15) falam com a API. Já não há ecrãs só com dados de exemplo.
+No Sprint 5 os 14 ecrãs além do login (02 a 15) falam com a API. Já não há ecrãs só com dados de exemplo. A 23/11 os mockups 04, 05, 08 a 11 e 13 a 15 foram acertados outra vez com o que a aplicação mostra (milestones, rastreabilidade, espaço de equipa, dashboard e carga).
 
 ## Ver também
 

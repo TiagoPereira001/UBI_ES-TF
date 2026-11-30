@@ -10,7 +10,7 @@ Entregar a versão `v1.0.0`: as sete áreas do enunciado cobertas, os 14 ecrãs 
 
 ## O enunciado, ponto por ponto
 
-Verificado a 23 de novembro contra o `SE_Project.pdf` e o código.
+Verificado a 30 de novembro contra o `SE_Project.pdf` e o código na `main` (`v1.0.0`).
 
 ### Restrições
 
@@ -62,7 +62,7 @@ Verificado a 23 de novembro contra o `SE_Project.pdf` e o código.
 
 ### O que só a equipa pode fechar
 
-Registos das cerimónias e das presenças (Sprints 1 a 5) e acesso dos docentes ao Jira. Os pushes de cada um, com a sua conta, já estão feitos.
+Registos das cerimónias e das presenças (Sprints 1 a 5) e acesso dos docentes ao Jira. Os pushes de cada um, com a sua conta, já estão feitos; a release [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) está publicada. Falta compilar o PDF da apresentação no Overleaf e ensaiar.
 
 ## Sprint backlog
 

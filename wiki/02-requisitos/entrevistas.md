@@ -7,9 +7,9 @@ O enunciado obriga a levantar os requisitos com o Character.ai. Cada membro da e
 | Persona | Quem entrevistou | O que mudou por causa da entrevista |
 |---|---|---|
 | Ricardo, Product Owner | Tiago Pereira | A IA só sugere e mostra a razão; impacto e esforço lado a lado; só entram na planning histórias com critérios |
-| Marta, product manager | Felipe Fogaça | Entrevista feita; o resultado ainda não passou para a persona no Jira |
+| Marta, product manager | Felipe Fogaça | Origem do pedido visível; categorizar e etiquetar cedo; roadmap e releases à vista; métricas de aprovados e rejeitados |
 | Sofia, cliente | João Vitor | Uma só categoria; aviso de parecidos enquanto escreve, com voto; notificação curta quando o estado muda; votos só com o total |
-| Diogo, programador | Marcus Fernandes | Entrevista feita; o resultado ainda não passou para a persona no Jira |
+| Diogo, programador | Marcus Fernandes | Estado e histórico claros; comentários e menções; esforço em pontos; ligar o trabalho ao pedido (rastreabilidade) |
 | Helena, gestora de projeto | Rui Machado | Tarefas paradas há mais de três dias; aviso de atraso com duas semanas; carga por tipo de trabalho; entregas contratuais primeiro |
 
 As conclusões de cada persona estão na secção "O que a entrevista confirmou" do cartão dela no Jira.

@@ -12,11 +12,11 @@ docs/entregaveis/sprint-5/apresentacao/
   imagens/                 capturas da aplicação (ecra-*) e o diagrama da arquitetura
 ```
 
-A pasta pode ir inteira para o Overleaf.
+A pasta pode ir inteira para o Overleaf. O brasão da UBI está em `docs/entregaveis/comum/brasao-ubi.jpg` (o `.tex` já o procura).
 
 ## Como compilar
 
-1. Fazer um zip da pasta `docs/entregaveis/sprint-5/apresentacao/`.
+1. Fazer um zip da pasta `docs/entregaveis/sprint-5/apresentacao/` (e, se o Overleaf não achar o brasão, incluir também `docs/entregaveis/comum/`).
 2. No Overleaf: **New Project → Upload Project** e escolher o zip.
 3. **Compiler: pdfLaTeX** e **Main document: apresentacao_final.tex**.
 4. **Recompile**. O PDF fica em 16:9.
@@ -39,14 +39,14 @@ Falam o Product Owner (Rui) e o Scrum Master (Tiago). Os outros três respondem 
 
 Somam 4 minutos e 40 segundos: o limite é 5 minutos e sobram 20 segundos para as trocas. A demonstração ao vivo não entra: as capturas do diapositivo 6 fazem esse papel. Se o professor pedir para ver, ter a aplicação aberta (`docker compose up --build`) com a conta `ricardo`.
 
-## O que está a laranja (`\atualizar`)
+## Estado dos diapositivos (30/11)
 
-O que ainda depende dos pushes, dos pontos feitos ou da `v1.0.0` fica em `\atualizar{...}` e sai a laranja. Antes de apresentar:
+Os números finais já estão no `.tex` (63 pontos feitos, `v1.0.0`, 225 + 80 testes, cobertura 96 %) e a macro `\atualizar` já usa a cor `tinta` (preto). Falta só:
 
-1. Confirmar cada frase a laranja; corrigir se não bater com o que aconteceu.
-2. Pôr os números finais (pontos feitos e versão) e confirmar os testes e a cobertura com os comandos em [Testes](../06-codigo/testes.md).
-3. Se o ecrã mudou, trocar as capturas em `imagens/`.
-4. No fim, na linha `\newcommand{\atualizar}...`, trocar `laranja` por `tinta`.
+1. Compilar o PDF no Overleaf.
+2. Ensaiar duas vezes com cronómetro.
+3. Ter a aplicação aberta em Docker; opcionalmente o LM Studio com Gemma 4 (sem ele, a regra local responde).
+4. A equipa registar Review e Retrospetiva do Sprint 5 (EDS-46 e EDS-47), se ainda estiverem vazias.
 
 ## Perguntas que podem fazer
 
@@ -59,4 +59,5 @@ O que ainda depende dos pushes, dos pontos feitos ou da `v1.0.0` fica em `\atual
 ## Ver também
 
 - [Sprint 5](sprint-5.md), com a verificação do enunciado ponto por ponto
+- [Estado atual](../currentstate.md)
 - [Apresentação do Sprint 4](apresentacao-sprint-4.md)

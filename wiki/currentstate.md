@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [Visão do produto →](01-produto/visao.md)
 
-Última atualização: 30 de novembro de 2026, Sprint 5.
+Última atualização: 30 de novembro de 2026, Sprint 5 · entrega `v1.0.0`.
 
 Esta página diz onde o projeto está. Quem mexe no projeto (pessoa ou agente de IA) atualiza-a quando alguma coisa muda.
 
@@ -10,7 +10,7 @@ Esta página diz onde o projeto está. Quem mexe no projeto (pessoa ou agente de
 
 **Sprint 5**, de 17 de novembro a 11 de dezembro (quatro semanas, acaba na entrega final). Product Owner: Rui Machado. Scrum Master: Tiago Pereira. Ver [Sprint 5](07-scrum/sprint-5.md).
 
-Objetivo: a versão `v1.0.0`. As sete áreas do enunciado cobertas, 14 ecrãs além do login ligados à API, IA com Gemma 4 em local, refactoring, deploy, manual e [apresentação final](07-scrum/apresentacao-sprint-5.md).
+Objetivo cumprido: a versão [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0). As sete áreas do enunciado cobertas, 14 ecrãs além do login ligados à API, IA com Gemma 4 em local, refactoring, deploy, manual e [apresentação final](07-scrum/apresentacao-sprint-5.md).
 
 O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 
@@ -25,15 +25,16 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 - Testes e CI (ruff, cobertura mínima 90 %). Números: 225 no servidor, 80 no front-end, cobertura 96 %.
 - Sprint 4: oito ecrãs na API (01 a 07 e 12), priorização com IA, backlog, quadro, colaboração. Ver [desenho](04-arquitetura/desenho.md).
 - Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA com modelo local (Gemma 4 / LM Studio); deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
-- Diapositivos da apresentação final em `docs/entregaveis/sprint-5/apresentacao/`.
-- Todos fizeram push do seu módulo com a sua conta (Rui, Marcus, João, Felipe) e o CI ficou verde; as imagens Docker estão publicadas e públicas no ghcr.io. Versão `v1.0.0` fechada a 30 de novembro.
+- Diapositivos da apresentação final em `docs/entregaveis/sprint-5/apresentacao/` (números finais a preto; falta só compilar o PDF no Overleaf).
+- Todos fizeram push do seu módulo com a sua conta (Rui, Marcus, João, Felipe); documentos finais e auditoria na `main`; CI verde; imagens Docker públicas no ghcr.io.
+- Release [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) publicada a 30 de novembro.
 - Manual de utilização em [manual](08-entrega/manual.md).
 
-## Por fazer
+## Por fazer (só a equipa)
 
-- Registos das cerimónias e das presenças (Sprints 1 a 5).
+- Registos das cerimónias e das presenças (Sprints 1 a 5) no Jira. Vale 15 % da nota (C1).
 - Confirmar o acesso dos docentes ao Jira.
-- Ensaiar a apresentação (máximo 5 minutos).
+- Compilar o PDF da apresentação no Overleaf e ensaiar (máximo 5 minutos).
 
 ## Decisões em aberto
 
@@ -48,10 +49,12 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 | Diagramas | [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41) |
 | Documentos entregues (PDF, LaTeX) | `docs/entregaveis/` |
 | Código | `backend/` e `frontend/` |
+| Release final | [v1.0.0](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) |
 | Esta documentação | `wiki/` |
 
 ## Ver também
 
 - [Índice da wiki](README.md)
 - [Sprint 5](07-scrum/sprint-5.md)
+- [Apresentação final](07-scrum/apresentacao-sprint-5.md)
 - [AGENTS.md](../AGENTS.md)

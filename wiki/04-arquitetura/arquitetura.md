@@ -21,12 +21,12 @@ flowchart LR
     adaptador -.-> ia["Serviço de IA"]
 ```
 
-- **Browser:** React, com os ecrãs dos wireframes.
-- **Servidor:** um só projeto Django. Cada área do produto é um módulo (uma app Django). Hoje existem `contas` e `pedidos`.
+- **Browser:** React, com os ecrãs dos wireframes (00 a 15).
+- **Servidor:** um só projeto Django. Cada área do produto é um módulo (uma app Django): `contas`, `pedidos`, `priorizacao`, `backlog`, `roadmap`, `requisitos`, `colaboracao`, `metricas`, mais a pasta `ia/`.
 - **Camadas dentro de cada módulo:** a API só trata do HTTP (`api.py`), as regras ficam nos serviços (`servicos.py`), os modelos só guardam dados (`models.py`).
-- **Base de dados:** PostgreSQL no Docker; SQLite quando se corre sem Docker.
-- **Docker:** três contentores na mesma rede, `db`, `backend` e `frontend`, levantados com `docker compose up --build`. O código está montado nos contentores e recarrega sozinho.
-- **Serviços de fora** (IA, email): sempre atrás de um adaptador com tempo limite. Ainda não existem.
+- **Base de dados:** PostgreSQL no Docker; SQLite quando se corre sem Docker ou na CI.
+- **Docker:** três contentores na mesma rede, `db`, `backend` e `frontend`, levantados com `docker compose up --build`. O código está montado nos contentores e recarrega sozinho. Com testes verdes, o CI publica imagens no ghcr.io (`docker-compose.publicado.yml`).
+- **Serviços de fora** (IA, email): sempre atrás de um adaptador com tempo limite. A IA usa Gemma 4 no LM Studio por omissão, com Gemini/Claude opcionais e regra local de reserva ([IA no sistema](ia.md)). O email, em desenvolvimento, aparece no terminal do back-end.
 
 ## Porque é a melhor escolha para nós
 
@@ -40,14 +40,15 @@ flowchart LR
 
 | Módulo | Ecrãs | User stories | Estado |
 |---|---|---|---|
-| Contas | 01, 13 | US-24, US-30 | Base feita |
-| Pedidos | 02, 03, 04 | US-01 a US-05 | Base feita |
-| Priorização | 05 | US-06 a US-09 | Votos feitos; resto no Sprint 4 |
-| Backlog | 06, 07 | US-10 a US-13 | Sprint 4 |
-| Roadmap | 08, 09 | US-14 a US-17 | Sprint 4 |
-| Requisitos | 10, 11 | US-18, US-19 | Sprint 4 |
-| Colaboração | 04, 12 | US-21 a US-23 | Sprint 4 |
-| Métricas | 14, 15 | US-25 a US-29 | Sprint 5 |
+| Contas | 00, 01 | US-30 | Feito (`v1.0.0`) |
+| Pedidos | 02, 03, 04 | US-01 a US-05 | Feito (inclui etiquetas e versões) |
+| Priorização | 05 | US-06 a US-09 | Feito (IA local + regra local) |
+| Backlog | 06, 07 | US-10 a US-13 | Feito |
+| Roadmap | 08, 09 | US-14 a US-17 | Feito |
+| Requisitos | 10, 11 | US-18, US-19 | Feito |
+| Colaboração | 04, 12, 13 | US-21 a US-24 | Feito (espaço de equipa no 13) |
+| Métricas | 14, 15 | US-25 a US-29 | Feito |
+| `ia/` | — | US-08, US-18 | Feito (Gemma 4 / Gemini / Claude) |
 
 ## Ver também
 

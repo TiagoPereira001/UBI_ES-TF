@@ -23,14 +23,14 @@ Cada decisão importante fica aqui, com o contexto e as alternativas. Uma decis�
 - **Decisão:** SQLite em desenvolvimento. PostgreSQL entra no Sprint 4.
 - **Atualização (24/10/2026):** o Docker entrou já no Sprint 3, com SQLite num volume, para a aplicação arrancar com um só comando.
 - **Atualização (24/10/2026):** o projeto passou a correr todo em Docker, com PostgreSQL num contentor próprio (`db`). Sem Docker continua a ser SQLite, para quem não quer instalar nada, e a CI também testa em SQLite.
-- **Consequência:** o aviso de parecidos usa, por agora, palavras em comum. Com PostgreSQL já disponível, a semelhança por trigramas pode entrar no Sprint 4.
+- **Estado em `v1.0.0`:** desenvolvimento e demonstração em Docker com PostgreSQL; sem Docker e na CI continua SQLite. O aviso de parecidos continua por palavras em comum (trigramas ficaram de fora do âmbito).
 
 ## D4. A IA fica atrás de um adaptador (23/10/2026)
 
 - **Contexto:** o Ricardo só aceita a IA se o sistema funcionar sem ela.
 - **Decisão:** um único módulo fala com o serviço de IA, com tempo limite. Se falhar, a priorização manual continua.
-- **Estado:** desenhado (diagrama de sequência 3) e implementado no Sprint 4, em `backend/priorizacao/ia.py`.
-- **Como ficou (Sprint 4):** o serviço de IA é o Claude, da Anthropic, chamado com saída estruturada (JSON com nível e razão de cada pedido) e um tempo limite de 20 segundos. Só é usado quando há uma chave em `ANTHROPIC_API_KEY`. Sem chave, ou se o Claude falhar, recusar ou devolver uma resposta que não bate certo, a sugestão é feita por uma regra local (valor por ponto de esforço, a partir dos votos e do impacto), e o ecrã diz que a sugestão não veio da IA. Os títulos e os números dos pedidos são enviados ao serviço; as descrições e os nomes das pessoas não.
+- **Estado:** desenhado (diagrama de sequência 3) e implementado; no Sprint 5 a ligação passou para `backend/ia/` (ver D8 e D9).
+- **Como ficou:** a priorização pede JSON (nível e razão) através de `ia.cliente`. Por omissão usa Gemma 4 no LM Studio; com chave, Gemini ou Claude. Sem modelo nem chave, ou se o serviço falhar, a sugestão é a regra local (valor por ponto de esforço) e o ecrã diz de onde veio. Só se enviam títulos e números dos pedidos; descrições e nomes das pessoas não.
 
 ## D5. Os estados de um pedido são os da US-12 (23/10/2026)
 
