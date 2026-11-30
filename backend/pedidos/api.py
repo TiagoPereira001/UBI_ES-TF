@@ -20,7 +20,7 @@ from .serializers import (
 def pedidos_com_votos():
     return (
         Pedido.objects.select_related("autor", "categoria")
-        .prefetch_related("etiquetas")
+        .prefetch_related("etiquetas", "votos")
         .annotate(total_votos=Count("votos"))
         .order_by("-criado_em", "-id")
     )

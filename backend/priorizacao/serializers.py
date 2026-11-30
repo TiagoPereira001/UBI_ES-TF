@@ -22,7 +22,7 @@ class EstimarSerializer(serializers.Serializer):
 
 
 class OrdenarSerializer(serializers.Serializer):
-    ids = serializers.ListField(child=serializers.IntegerField(), allow_empty=False)
+    ids = serializers.ListField(child=serializers.IntegerField(min_value=1, max_value=2**63 - 1), allow_empty=False)
     razao = serializers.CharField(required=False, allow_blank=True, default="")
     aceitou_sugestao_ia = serializers.BooleanField(required=False, default=False)
 

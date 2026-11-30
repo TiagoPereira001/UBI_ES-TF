@@ -30,7 +30,9 @@ class PreferenciasSerializer(serializers.ModelSerializer):
 
 
 class LidasSerializer(serializers.Serializer):
-    ids = serializers.ListField(child=serializers.IntegerField(), required=False, default=list)
+    ids = serializers.ListField(
+        child=serializers.IntegerField(min_value=1, max_value=2**63 - 1), required=False, default=list
+    )
 
 
 class MembroSerializer(serializers.Serializer):

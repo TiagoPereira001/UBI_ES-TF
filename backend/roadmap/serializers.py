@@ -40,14 +40,14 @@ class MilestoneEscreverSerializer(serializers.Serializer):
     nome = serializers.CharField(max_length=80)
     data = serializers.DateField()
     release = serializers.IntegerField(required=False, allow_null=True)
-    pedidos = serializers.ListField(child=serializers.IntegerField(), required=False)
+    pedidos = serializers.ListField(child=serializers.IntegerField(min_value=1, max_value=2**63 - 1), required=False)
 
 
 class MilestoneMudarSerializer(serializers.Serializer):
     nome = serializers.CharField(max_length=80, required=False)
     data = serializers.DateField(required=False)
     release = serializers.IntegerField(required=False, allow_null=True)
-    pedidos = serializers.ListField(child=serializers.IntegerField(), required=False)
+    pedidos = serializers.ListField(child=serializers.IntegerField(min_value=1, max_value=2**63 - 1), required=False)
 
 
 class DependenciaSerializer(serializers.ModelSerializer):
@@ -62,8 +62,8 @@ class DependenciaSerializer(serializers.ModelSerializer):
 
 
 class DependenciaCriarSerializer(serializers.Serializer):
-    pedido = serializers.IntegerField()
-    depende_de = serializers.IntegerField()
+    pedido = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
+    depende_de = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
 
 
 class ReleaseSerializer(serializers.ModelSerializer):
@@ -117,4 +117,4 @@ class ReleaseDetalheSerializer(ReleaseSerializer):
 
 
 class PedidoSerializer(serializers.Serializer):
-    pedido = serializers.IntegerField()
+    pedido = serializers.IntegerField(min_value=1, max_value=2**63 - 1)

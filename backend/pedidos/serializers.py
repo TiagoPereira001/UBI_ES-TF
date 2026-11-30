@@ -37,7 +37,7 @@ class PedidoSerializer(serializers.ModelSerializer):
 
     def get_votei(self, pedido):
         utilizador = self.context["request"].user
-        return utilizador.is_authenticated and pedido.votos.filter(utilizador=utilizador).exists()
+        return utilizador.is_authenticated and any(v.utilizador_id == utilizador.id for v in pedido.votos.all())
 
     def validate_titulo(self, valor):
         if len(valor.strip()) < 5:

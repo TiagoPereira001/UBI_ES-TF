@@ -151,7 +151,10 @@ class Quadro(APIView):
 
     def get(self, request, pk):
         sprint = generics.get_object_or_404(Sprint, pk=pk)
-        colunas = servicos.quadro(sprint, request.query_params.get("equipa"))
+        equipa = request.query_params.get("equipa", "")
+        if equipa and not (equipa.isascii() and equipa.isdigit() and len(equipa) < 10):
+            return Response({"erro": "Essa equipa não existe."}, status=status.HTTP_400_BAD_REQUEST)
+        colunas = servicos.quadro(sprint, equipa)
         return Response(
             {
                 "sprint": SprintSerializer(sprint).data,

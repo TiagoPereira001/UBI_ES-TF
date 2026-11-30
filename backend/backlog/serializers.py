@@ -56,7 +56,7 @@ class SprintSerializer(serializers.ModelSerializer):
 
 
 class PedidoSerializer(serializers.Serializer):
-    pedido = serializers.IntegerField()
+    pedido = serializers.IntegerField(min_value=1, max_value=2**63 - 1)
 
 
 class AtribuirEquipaSerializer(serializers.Serializer):
