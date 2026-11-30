@@ -16,6 +16,9 @@ class Comentario(models.Model):
     class Meta:
         ordering = ["criado_em", "id"]
 
+    def __str__(self):
+        return f"{self.autor} em {self.pedido}"
+
 
 class TipoNotificacao(models.TextChoices):
     ESTADO = "estado", "Mudança de estado"
@@ -36,6 +39,9 @@ class Notificacao(models.Model):
     class Meta:
         ordering = ["-criada_em", "-id"]
 
+    def __str__(self):
+        return self.texto
+
 
 class Preferencias(models.Model):
     """O que cada pessoa quer receber (US-22). Por omissão, tudo no sistema e nada por email."""
@@ -55,6 +61,9 @@ class Preferencias(models.Model):
     def quer(self, tipo):
         return getattr(self, self.QUER[tipo])
 
+    def __str__(self):
+        return f"Preferências de {self.utilizador}"
+
 
 class MembroEquipa(models.Model):
     """Quem faz parte de uma equipa (US-24). A equipa vem do módulo Backlog; aqui só se diz quem lá está."""
@@ -65,6 +74,9 @@ class MembroEquipa(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["equipa", "utilizador"], name="uma_vez_por_equipa")]
         ordering = ["utilizador__username"]
+
+    def __str__(self):
+        return f"{self.utilizador} em {self.equipa}"
 
 
 class MensagemEquipa(models.Model):
@@ -77,3 +89,6 @@ class MensagemEquipa(models.Model):
 
     class Meta:
         ordering = ["criada_em", "id"]
+
+    def __str__(self):
+        return f"{self.autor} em {self.equipa}"

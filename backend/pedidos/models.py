@@ -73,6 +73,9 @@ class Voto(models.Model):
         # Um voto por pessoa e por pedido, garantido na base de dados (US-07).
         constraints = [models.UniqueConstraint(fields=["pedido", "utilizador"], name="um_voto_por_pessoa")]
 
+    def __str__(self):
+        return f"{self.utilizador} em {self.pedido}"
+
 
 class MudancaEstado(models.Model):
     """Histórico de estados. Serve a rastreabilidade e, mais tarde, as métricas."""
@@ -86,6 +89,9 @@ class MudancaEstado(models.Model):
 
     class Meta:
         ordering = ["quando", "id"]
+
+    def __str__(self):
+        return f"{self.pedido}: {self.get_para_display()}"
 
 
 class VersaoPedido(models.Model):

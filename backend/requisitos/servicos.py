@@ -63,9 +63,12 @@ def ligar_codigo(*, historia, autor, url, descricao):
     exigir_papel(
         autor, {Papel.PROGRAMADOR, Papel.PRODUCT_OWNER}, "Só o programador ou o Product Owner ligam o código."
     )
-    if historia.ligacoes.filter(url=url).exists():
+    ligacao, nova = Ligacao.objects.get_or_create(
+        user_story=historia, url=url, defaults={"descricao": descricao.strip(), "criada_por": autor}
+    )
+    if not nova:
         raise RegraViolada("Essa ligação já existe nesta user story.")
-    return Ligacao.objects.create(user_story=historia, url=url, descricao=descricao.strip(), criada_por=autor)
+    return ligacao
 
 
 def em_falta(pedido):

@@ -49,3 +49,6 @@ class AlteracaoOrdem(models.Model):
 
     class Meta:
         ordering = ["-quando", "-id"]
+
+    def __str__(self):
+        return f"Ordem de {self.autor}"
