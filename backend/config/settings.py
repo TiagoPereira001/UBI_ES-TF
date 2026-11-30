@@ -7,10 +7,19 @@ Os valores sensíveis vêm de variáveis de ambiente (ver .env.example).
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "so-para-desenvolvimento-nao-usar-em-producao")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+CHAVE_DE_DESENVOLVIMENTO = "so-para-desenvolvimento-nao-usar-em-producao"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", CHAVE_DE_DESENVOLVIMENTO)
+if not DEBUG:
+    # Esta chave está no GitHub: com ela qualquer pessoa podia fazer-se passar por outra.
+    if SECRET_KEY == CHAVE_DE_DESENVOLVIMENTO:
+        raise ImproperlyConfigured("Com DJANGO_DEBUG=0 é preciso definir DJANGO_SECRET_KEY.")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 # O front-end (Vite) reencaminha /api para aqui; o Django tem de confiar nessa origem para aceitar os POST.
 CSRF_TRUSTED_ORIGINS = os.environ.get(
