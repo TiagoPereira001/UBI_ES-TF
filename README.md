@@ -57,32 +57,55 @@ Catorze ecrãs além do login falam com a API (02 a 15): pedidos, priorização,
 
 ## Como correr
 
-Na pasta do projeto:
+### O que precisas
+
+1. **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** instalado (e aberto, ou o script abre-o).
+2. **[LM Studio](https://lmstudio.ai)** instalado (recomendado — a IA corre no teu computador, fora do Docker, e no Mac é mais rápida).
+3. Na **primeira vez** no LM Studio, descarregar o modelo Gemma 4 (~7 GB):
+
+```bash
+# macOS / Linux
+~/.lmstudio/bin/lms get google/gemma-4-e4b
+```
+
+No Windows, depois de instalar o LM Studio, o comando `lms` fica em `%USERPROFILE%\.lmstudio\bin\lms.exe` — usa o mesmo `get google/gemma-4-e4b`.
+
+Sem LM Studio podes na mesma correr a app (com `--sem-ia` ou `--ia-docker`; ver opções abaixo).
+
+### Arranque (comando principal)
+
+Na pasta do repositório:
 
 | Sistema | Comando |
 |---|---|
 | macOS / Linux | `./ligar.sh` |
 | Windows | `ligar.bat` |
 
-É o comando principal. Abre o Docker Desktop se for preciso, sobe a app, liga a **IA no LM Studio (fora do Docker)** e abre **http://localhost:5173**.
+O script faz isto, por esta ordem:
 
-| Opção | O que faz |
+1. Abre o **Docker Desktop** se ainda não estiver a correr e espera que fique pronto.
+2. Abre o **LM Studio**, inicia o servidor local em `127.0.0.1:1234` e carrega o modelo `google/gemma-4-e4b`.
+3. Sobe a **app em Docker** (PostgreSQL + Django + React) e passa ao back-end o endereço da IA (`host.docker.internal:1234`).
+4. Quando o front-end estiver pronto, abre o browser em **http://localhost:5173**.
+
+Endereços úteis: app em http://localhost:5173 · API em http://localhost:8000/api/ · painel admin em http://localhost:8000/admin/.
+
+O código está montado nos contentores: ao guardares um ficheiro em `backend/` ou `frontend/`, o servidor recarrega sozinho.
+
+### Opções do script
+
+| Comando | O que faz |
 |---|---|
-| `(omissão)` | App no Docker + Gemma 4 no LM Studio no computador (recomendado) |
-| `--ia-docker` | App + Ollama/Gemma dentro do Docker |
-| `--sem-ia` | Só a app (regra local; ou chave no `.env`) |
-| `--parar` | Para contentores e o servidor do LM Studio |
+| `./ligar.sh` / `ligar.bat` | **Recomendado.** App no Docker + IA no LM Studio (fora do Docker). |
+| `./ligar.sh --ia-docker` / `ligar.bat --ia-docker` | App + **Ollama/Gemma dentro do Docker** (não precisa de LM Studio; a 1.ª vez descarrega ~10 GB). Mais lento no Mac. |
+| `./ligar.sh --sem-ia` / `ligar.bat --sem-ia` | Só a app. Sem modelo local; a priorização usa a regra local (ou Gemini/Claude se houver chave no `.env`). |
+| `./ligar.sh --parar` / `ligar.bat --parar` | Para os contentores e o servidor do LM Studio. |
 
-O código está montado nos contentores: ao guardar um ficheiro a aplicação recarrega sozinha. `Ctrl+C` para; `--parar` também. `docker compose down -v` apaga a base de dados para recomeçar do zero.
+Para parar com a app a correr no terminal: `Ctrl+C`. Para apagar a base de dados e recomeçar do zero: `docker compose down -v` e depois o script outra vez.
 
-Testes (com a app a correr):
+### Contas de teste
 
-```bash
-docker compose exec backend python manage.py test
-docker compose exec frontend npm test
-```
-
-Contas de teste (palavra-passe = nome + `123`):
+Ao arrancar são criadas automaticamente (palavra-passe = nome + `123`):
 
 | Utilizador | Palavra-passe | Papel |
 |---|---|---|
@@ -93,9 +116,29 @@ Contas de teste (palavra-passe = nome + `123`):
 | `helena` | `helena123` | Gestor de projeto |
 | `admin` | `admin123` | Administrador (painel em `/admin/`) |
 
-A sugestão de prioridade usa o Gemma 4 no LM Studio (ligado pelo script). Com `--ia-docker` usa Ollama no Docker. Também podes usar Gemini/Claude com chave no `.env` (nunca vai para o Git). Sem modelo, usa a regra local. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
+### Como experimentar a IA
 
-Manual por ecrã: [manual de utilizador](wiki/08-entrega/manual.md). Detalhe e correr sem Docker: [como correr](wiki/06-codigo/como-correr.md) e [testes](wiki/06-codigo/testes.md).
+1. Corre `./ligar.sh` (ou `ligar.bat`) e espera o browser abrir.
+2. Entra como **`ricardo` / `ricardo123`** (só o Product Owner pede sugestões e gera user stories).
+3. **Priorização** (menu → Priorização): carrega em **Pedir sugestão da IA**. O post-it deve dizer *Sugestão feita pelo Gemma 4 (local)*. Aceita se quiseres mudar a ordem.
+4. **Gerar user stories** (menu → Requisitos → Gerar user stories): escolhe um pedido aprovado e carrega em **Gerar propostas**.
+
+A primeira resposta pode demorar (o modelo ainda está a aquecer); as seguintes são mais rápidas. Se aparecer “regra local”, a IA não respondeu a tempo ou o LM Studio não ficou ligado — vê o terminal do script.
+
+### Testes
+
+Com a app a correr, noutro terminal:
+
+```bash
+docker compose exec backend python manage.py test
+docker compose exec frontend npm test
+```
+
+### Mais detalhe
+
+- Manual por ecrã: [manual de utilizador](wiki/08-entrega/manual.md)
+- IA (LM Studio, Ollama, Gemini, Claude): [IA no sistema](wiki/04-arquitetura/ia.md)
+- Correr sem Docker / mais comandos: [como correr](wiki/06-codigo/como-correr.md) · [testes](wiki/06-codigo/testes.md)
 
 ## Arquitetura
 
