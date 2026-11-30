@@ -2,21 +2,22 @@
 
 [Índice](../README.md) · [← Estados e atividades](../05-modelacao/estados-e-atividades.md) · [Estrutura do código →](estrutura.md)
 
-## Comando principal: `./ligar.sh`
+## Comando principal
 
 Na pasta do repositório:
 
-```bash
-./ligar.sh
-```
+| Sistema | Comando |
+|---|---|
+| macOS / Linux | `./ligar.sh` |
+| Windows | `ligar.bat` |
 
 Abre o Docker Desktop se for preciso, sobe a app e a IA local (Ollama + Gemma 4) e abre o browser em http://localhost:5173.
 
 | Opção | O que faz |
 |---|---|
-| `./ligar.sh` | App + IA automática |
-| `./ligar.sh --sem-ia` | Só a app (regra local; ou LM Studio / chave no `.env`) |
-| `./ligar.sh --parar` | Para os contentores |
+| `(sem opções)` | App + IA automática |
+| `--sem-ia` | Só a app (regra local; ou LM Studio / chave no `.env`) |
+| `--parar` | Para os contentores |
 
 Contentores na mesma rede:
 
@@ -25,12 +26,12 @@ Contentores na mesma rede:
 | `db` | PostgreSQL 16 | só dentro da rede do Docker |
 | `backend` | Django com a API | http://localhost:8000/api/ |
 | `frontend` | React (Vite) | http://localhost:5173 |
-| `ollama` | Gemma 4 local (com `./ligar.sh`) | só dentro da rede; porta 11434 no computador |
+| `ollama` | Gemma 4 local (com o script de arranque) | só dentro da rede; porta 11434 no computador |
 
 Cada contentor chega aos outros pelo nome (`db`, `backend`, `ollama`). Ao arrancar, o back-end espera que o PostgreSQL esteja pronto, prepara a base de dados e cria os dados de exemplo. Os dados ficam num volume. O código está montado: ao guardar um ficheiro em `backend/` ou `frontend/`, o servidor recarrega sozinho.
 
-- Parar: `Ctrl+C`, ou `./ligar.sh --parar` noutro terminal.
-- Recomeçar do zero (base limpa): `docker compose down -v` e depois `./ligar.sh`.
+- Parar: `Ctrl+C`, ou `./ligar.sh --parar` / `ligar.bat --parar` noutro terminal.
+- Recomeçar do zero (base limpa): `docker compose down -v` e depois o script de arranque outra vez.
 - A primeira vez com IA descarrega ~10 GB do modelo para o volume `ollama`. Detalhe em [IA no sistema](../04-arquitetura/ia.md).
 
 Com os contentores a correr, noutro terminal:

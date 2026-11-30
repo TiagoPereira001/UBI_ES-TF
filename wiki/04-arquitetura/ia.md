@@ -42,7 +42,8 @@ O modelo de cada serviço também se escolhe por variável: `LMSTUDIO_MODELO` (p
 Não precisa de chave, nem de LM Studio, nem de `.env`. O comando principal sobe o Ollama, descarrega o `gemma4:e4b` e liga o back-end sozinho ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)):
 
 ```bash
-./ligar.sh
+./ligar.sh      # macOS / Linux
+ligar.bat       # Windows
 ```
 
 A primeira vez descarrega cerca de 10 GB para o volume `ollama` (nas seguintes já está lá). Entrar como `ricardo`, pedir a sugestão: o post-it diz "Sugestão feita pelo Gemma 4 (local)". Em Mac com Docker Desktop a inferência costuma ser mais lenta do que no LM Studio (lá o modelo usa a Metal do computador); o limite sobe para 120 s.
@@ -53,7 +54,7 @@ A primeira vez descarrega cerca de 10 GB para o volume `ollama` (nas seguintes j
 2. Descarregar o modelo (cerca de 7 GB): `~/.lmstudio/bin/lms get google/gemma-4-e4b`. É o mesmo Gemma 4 E4B que o Ollama tem como `gemma4:e4b`.
 3. Ligar o servidor, só no próprio computador: `~/.lmstudio/bin/lms server start --port 1234 --bind 127.0.0.1`.
 4. No `.env` da raiz: `LMSTUDIO_URL=http://host.docker.internal:1234` (sem Docker, `http://localhost:1234`).
-5. `./ligar.sh --sem-ia` (usa o LM Studio no computador em vez do Ollama no Docker).
+5. `./ligar.sh --sem-ia` ou `ligar.bat --sem-ia` (usa o LM Studio no computador em vez do Ollama no Docker).
 
 Num Mac M1 Pro com 16 GB, a primeira sugestão demorou 35 segundos (o modelo ainda não estava carregado) e as seguintes 4 a 7. Por isso o limite é de 60 segundos (`LMSTUDIO_TEMPO_LIMITE`). O servidor só aceita endereços locais (ou o contentor `ollama`) em `LMSTUDIO_URL`.
 
@@ -76,7 +77,7 @@ Para o Gemini usamos por omissão o `gemini-3.5-flash-lite`: é o modelo mais ba
    GEMINI_API_KEY=a-chave-que-a-google-deu
    ```
 
-3. Arrancar como sempre: `./ligar.sh` (ou `./ligar.sh --sem-ia` se não quiseres o Ollama). O Docker lê o `.env` e passa a chave ao contentor `backend`.
+3. Arrancar como sempre: `./ligar.sh` / `ligar.bat` (ou com `--sem-ia` se não quiseres o Ollama). O Docker lê o `.env` e passa a chave ao contentor `backend`.
 4. Entrar como `ricardo` (Product Owner), abrir a Priorização e carregar em **Pedir sugestão da IA**. O post-it diz "Sugestão feita pelo Gemini (Google)". Se disser "regra local", a chave não chegou ou o serviço falhou; o motivo aparece no terminal do back-end.
 
 Sem Docker, basta exportar a variável no terminal antes do `runserver`: `export GEMINI_API_KEY=...`.

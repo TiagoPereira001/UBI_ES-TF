@@ -1,8 +1,8 @@
-# Comando principal:  ./ligar.sh  (abre Docker se preciso, sobe app + IA, abre o browser)
+# Comando principal:  ./ligar.sh (macOS/Linux)  ou  ligar.bat (Windows)
 # Front-end em http://localhost:5173, API em http://localhost:8000/api/
 # Contentores na mesma rede: base de dados (PostgreSQL), back-end (Django) e front-end (React).
 # O código está montado nos contentores: ao guardar um ficheiro, o servidor recarrega sozinho.
-# IA (Ollama + Gemma 4): incluída no ./ligar.sh via docker-compose.ia.yml
+# IA (Ollama + Gemma 4): incluída no script via docker-compose.ia.yml
 
 services:
   db:

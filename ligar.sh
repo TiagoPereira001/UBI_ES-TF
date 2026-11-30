@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Um comando: sobe o Docker Desktop (se preciso), o projeto e a IA local (Ollama + Gemma 4).
+# macOS / Linux: sobe o Docker Desktop (se preciso), o projeto e a IA local (Ollama + Gemma 4).
+# No Windows usa-se ligar.bat (mesmo comportamento).
 # Uso:
 #   ./ligar.sh           # app + IA automática
 #   ./ligar.sh --sem-ia  # só app (regra local; ou LM Studio / chave no .env)
