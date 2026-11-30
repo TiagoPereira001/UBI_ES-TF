@@ -2,7 +2,7 @@
 
 [Índice](../README.md) · [← User stories](../01-produto/user-stories.md) · [Requisitos não funcionais →](requisitos-nao-funcionais.md)
 
-O enunciado obriga a levantar os requisitos com o Character.ai. Cada membro da equipa entrevistou uma persona a 17 de outubro, com o mesmo guião (`docs/sprint-2/entrevistas_character_ai.pdf`). As capturas e o texto das conversas estão no cartão [EDS-55](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-55).
+O enunciado obriga a levantar os requisitos com o Character.ai. Cada membro da equipa entrevistou uma persona a 17 de outubro, com o mesmo guião (`docs/entregaveis/sprint-2/entrevistas_character_ai.pdf`). As capturas e o texto das conversas estão no cartão [EDS-55](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-55).
 
 | Persona | Quem entrevistou | O que mudou por causa da entrevista |
 |---|---|---|

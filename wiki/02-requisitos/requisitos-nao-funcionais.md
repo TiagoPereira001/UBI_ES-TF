@@ -17,7 +17,7 @@ Proposta para o Sprint 3 ([EDS-159](https://ubi-team-ebw5rr6y.atlassian.net/brow
 | Manutenibilidade | Testes automáticos em cada pull request; pelo menos 60% de cobertura no back-end | Equipa | GitHub Actions |
 | Portabilidade | Arranca em qualquer máquina da equipa seguindo o README | Equipa | Um colega que não montou o ambiente experimenta |
 
-A versão para entregar, com a especificação das user stories do primeiro incremento (entradas, regras e erros), está em LaTeX: `docs/sprint-3/requisitos_nao_funcionais.tex`.
+A versão para entregar, com a especificação das user stories do primeiro incremento (entradas, regras e erros), está em LaTeX: `docs/entregaveis/sprint-3/requisitos_nao_funcionais.tex`.
 
 Estes requisitos justificam as decisões da [arquitetura](../04-arquitetura/arquitetura.md).
 

@@ -7,7 +7,7 @@
 - Mensagens de commit no formato da secção [Mensagens de commit](#mensagens-de-commit), mais abaixo.
 - Depois do push, um colega revê o trabalho. Não usamos pull requests.
 - Corre os testes antes do push; depois dele, o GitHub Actions tem de ficar verde.
-- Se a IA ajudou, acrescenta uma linha ao registo de uso de IA (`docs/registo-ia/registo_uso_ia.tex`).
+- Se a IA ajudou, acrescenta uma linha ao registo de uso de IA (`docs/entregaveis/registo-ia/registo_uso_ia.tex`).
 - Palavras-passe e chaves nunca entram no repositório.
 
 A definição de concluído completa está no epic [EDS-158](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-158).

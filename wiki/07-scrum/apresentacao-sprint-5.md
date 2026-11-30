@@ -7,7 +7,7 @@ No máximo cinco minutos, com o projeto do princípio ao fim e o Sprint 5. Os di
 ## Onde estão os ficheiros
 
 ```
-docs/sprint-5/apresentacao/
+docs/entregaveis/sprint-5/apresentacao/
   apresentacao_final.tex   os 9 diapositivos
   imagens/                 capturas da aplicação (ecra-*) e o diagrama da arquitetura
 ```
@@ -16,7 +16,7 @@ A pasta pode ir inteira para o Overleaf.
 
 ## Como compilar
 
-1. Fazer um zip da pasta `docs/sprint-5/apresentacao/`.
+1. Fazer um zip da pasta `docs/entregaveis/sprint-5/apresentacao/`.
 2. No Overleaf: **New Project → Upload Project** e escolher o zip.
 3. **Compiler: pdfLaTeX** e **Main document: apresentacao_final.tex**.
 4. **Recompile**. O PDF fica em 16:9.

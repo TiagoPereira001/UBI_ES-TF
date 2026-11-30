@@ -7,7 +7,7 @@ Os wireframes estão no [Figma](https://www.figma.com/design/VGH6pNIEVkvzY6QtVo8
 - **Baixa Fidelidade**: os 15 ecrãs só com caixas e X, sem texto. É a versão que conta como wireframe.
 - **Alta Fidelidade**: a versão anterior, em estilo de quadro Scrum.
 
-Os 15 ecrãs também estão exportados em imagem, para quem não tem acesso ao Figma: `docs/sprint-3/wireframes/` (01-entrar.png a 15-carga-das-equipas.png).
+Os 15 ecrãs também estão exportados em imagem, para quem não tem acesso ao Figma: `docs/entregaveis/sprint-3/wireframes/` (01-entrar.png a 15-carga-das-equipas.png).
 
 No Sprint 5 juntou-se o ecrã **00 Boas-vindas**, por cima do 01 nas duas páginas: quem ainda não entrou vê para que serve o sistema (os quatro passos, do pedido à entrega) e escolhe Entrar ou Criar conta.
 

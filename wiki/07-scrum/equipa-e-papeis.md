@@ -22,7 +22,7 @@ Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo 
 | 4 | Marcus Fernandes | Felipe Fogaça |
 | 5 | Rui Machado | Tiago Pereira |
 
-O contrato de equipa está em `docs/contrato/`. O registo no Jira é o [EDS-25](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-25).
+O contrato de equipa está em `docs/entregaveis/contrato/`. O registo no Jira é o [EDS-25](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-25).
 
 ## Ver também
 

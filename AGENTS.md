@@ -43,7 +43,7 @@ cd frontend && npm run dev
 - **Trabalha-se na única branch, `main`.** Antes de começar, faz `git pull`; cada pessoa faz commit e push do seu trabalho com a sua conta. Não se fazem commits em nome de outra pessoa. Depois do push, um colega revê o trabalho. Não usamos pull requests. Ver [Git e versões](wiki/06-codigo/git.md).
 - **Mensagens de commit no formato `tipo(âmbito): descrição`**, sem emojis ([Conventional Commits](https://www.conventionalcommits.org/pt-br)). Por exemplo: `feat(pedidos): aviso de pedidos parecidos`. A tabela dos tipos está em [Git e versões](wiki/06-codigo/git.md#mensagens-de-commit).
 - **Cada sprint fecha com uma versão** (tag `v0.<sprint>.0` e release no GitHub). Ver [Versões](wiki/06-codigo/git.md#versões).
-- **Regista o uso de IA.** Se uma ferramenta de IA escreveu ou mudou alguma coisa, acrescenta-se uma linha a `docs/registo-ia/registo_uso_ia.tex`.
+- **Regista o uso de IA.** Se uma ferramenta de IA escreveu ou mudou alguma coisa, acrescenta-se uma linha a `docs/entregaveis/registo-ia/registo_uso_ia.tex`.
 - **Atualiza o [estado atual](wiki/currentstate.md)** quando acabares algo que mude o que lá está.
 
 ## Onde está cada coisa

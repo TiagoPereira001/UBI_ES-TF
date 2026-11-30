@@ -2,7 +2,7 @@
 
 [Índice](../README.md) · [← Casos de uso](casos-de-uso.md) · [Diagramas de sequência →](sequencia.md)
 
-O FigJam não faz diagramas de classes, por isso este fica em Mermaid (o GitHub mostra-o como imagem). Bate com o modelo de dados do [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41), diagrama 7. Os ficheiros fonte estão em `docs/sprint-3/modelacao/08-classes*.mmd`.
+O FigJam não faz diagramas de classes, por isso este fica em Mermaid (o GitHub mostra-o como imagem). Bate com o modelo de dados do [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41), diagrama 7. Os ficheiros fonte estão em `docs/entregaveis/sprint-3/modelacao/08-classes*.mmd`.
 
 «no código» quer dizer que a classe já existe (`backend/contas/models.py` e `backend/pedidos/models.py`). «desenho» quer dizer que entra nos próximos sprints. O autor do pedido e o autor da mudança de estado aparecem como ligações a Utilizador ("submete" e "faz").
 

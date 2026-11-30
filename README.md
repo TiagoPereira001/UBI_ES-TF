@@ -101,7 +101,7 @@ Para uma equipa de cinco pessoas e um semestre, um só servidor é mais simples 
 
 ## Modelação
 
-Todos os diagramas estão no [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41), com a fonte em Mermaid em [`docs/sprint-3/modelacao/`](docs/sprint-3/modelacao/) e a explicação na [wiki](wiki/05-modelacao/casos-de-uso.md).
+Todos os diagramas estão no [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41), com a fonte em Mermaid em [`docs/entregaveis/sprint-3/modelacao/`](docs/entregaveis/sprint-3/modelacao/) e a explicação na [wiki](wiki/05-modelacao/casos-de-uso.md).
 
 ### Por persona
 
@@ -261,14 +261,14 @@ Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo 
 | `.github/workflows/` | Integração contínua: corre os testes em cada push e pull request |
 | `wiki/` | Documentação em Markdown: produto, requisitos, protótipo, arquitetura, modelação, código e Scrum. Começa no [índice](wiki/README.md) |
 | `AGENTS.md` | Regras para quem trabalha no repositório, pessoas ou ferramentas de IA |
-| `docs/contrato/` | Contrato de equipa (o `.tex` é a versão de referência) |
-| `docs/sprint-1/` | Análise do produto: papéis, sete áreas, personas, cenários e user stories |
-| `docs/sprint-2/` | Guião das entrevistas no Character.ai e primeiros rascunhos dos ecrãs |
-| `docs/sprint-3/` | Wireframes em PNG, diagramas em Mermaid e requisitos não funcionais |
-| `docs/sprint-5/apresentacao/` | Diapositivos da apresentação final em LaTeX (Beamer), prontos para o Overleaf |
+| `docs/entregaveis/contrato/` | Contrato de equipa (o `.tex` é a versão de referência) |
+| `docs/entregaveis/sprint-1/` | Análise do produto: papéis, sete áreas, personas, cenários e user stories |
+| `docs/entregaveis/sprint-2/` | Guião das entrevistas no Character.ai e primeiros rascunhos dos ecrãs |
+| `docs/entregaveis/sprint-3/` | Wireframes em PNG, diagramas em Mermaid e requisitos não funcionais |
+| `docs/entregaveis/sprint-5/apresentacao/` | Diapositivos da apresentação final em LaTeX (Beamer), prontos para o Overleaf |
 | `docs/imagens/` | Imagens deste README |
-| `docs/guia-jira/` | Guia para usar o nosso Jira |
-| `docs/registo-ia/` | Onde registamos o uso de IA |
+| `docs/entregaveis/guia-jira/` | Guia para usar o nosso Jira |
+| `docs/entregaveis/registo-ia/` | Onde registamos o uso de IA |
 | `certificados-scrum/` | Print do Certiprof de cada um |
 
 As personas, os cenários e as user stories revistas depois das entrevistas estão no Jira, nos epics Personas (EDS-150), Cenários (EDS-151) e User stories (EDS-152), com as capturas e o texto de cada conversa no cartão EDS-55. Os `.tex` compilam no Overleaf com pdfLaTeX (duas vezes, para os números de página ficarem certos).
@@ -290,7 +290,7 @@ As mensagens de commit seguem os [Conventional Commits](https://www.conventional
 git commit -m "feat(pedidos): aviso de pedidos parecidos"
 ```
 
-Palavras-passe reais e chaves de API não entram no repositório. Se a IA ajudou, regista-se em `docs/registo-ia/registo_uso_ia.tex`. A tabela dos tipos está em [Git e versões](wiki/06-codigo/git.md#mensagens-de-commit).
+Palavras-passe reais e chaves de API não entram no repositório. Se a IA ajudou, regista-se em `docs/entregaveis/registo-ia/registo_uso_ia.tex`. A tabela dos tipos está em [Git e versões](wiki/06-codigo/git.md#mensagens-de-commit).
 
 Cada sprint fecha com uma versão numerada: uma tag no Git (`v0.3.0`, `v0.4.0`...) e uma release no GitHub com o que entrou. Ver [Versões](wiki/06-codigo/git.md#versões).
 

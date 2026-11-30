@@ -19,7 +19,7 @@ Requisitos não funcionais refeitos, arquitetura justificada, modelação UML, w
 | [EDS-163](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-163) | Mockups | 3 | [mockups](../03-prototipo/mockups.md) |
 | [EDS-164](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-164) | Repositório e ambiente | 3 | [como correr](../06-codigo/como-correr.md) |
 | [EDS-165](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-165) | Integração contínua | 3 | [testes](../06-codigo/testes.md) |
-| [EDS-172](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-172) | Usar e registar a IA | 1 | `docs/registo-ia/` |
+| [EDS-172](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-172) | Usar e registar a IA | 1 | `docs/entregaveis/registo-ia/` |
 | [EDS-173](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-173) | Apresentação | 2 | [apresentação](apresentacao-sprint-3.md) |
 
 Passaram para o Sprint 4: [EDS-161](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-161) e [EDS-166](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-166) a [EDS-171](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-171).
