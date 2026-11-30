@@ -31,8 +31,8 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 
 - Registos das cerimónias e das presenças (Sprints 1 a 5).
 - Confirmar o acesso dos docentes ao Jira.
-- Recompilar o PDF do contrato no Overleaf e anexá-lo ao [EDS-1](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-1).
-- Compilar no Overleaf o RNF e a apresentação; fechar a `v1.0.0` quando o código estiver na `main` e o CI verde.
+- Anexar o PDF do contrato ao [EDS-1](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-1).
+- Fechar a `v1.0.0` quando o código estiver na `main` e o CI verde.
 
 ## Decisões em aberto
 

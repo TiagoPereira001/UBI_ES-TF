@@ -33,7 +33,7 @@ Verificado a 23 de novembro contra o `SE_Project.pdf` e o código.
 | Product Backlog, To Do, In Progress, Done | Cumprido: backlog e as colunas A fazer, Fazendo, Feito |
 | Artifacts: links para wireframes, mockups, diagramas, GitHub e documentos | Cumprido: epic [EDS-2](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-2) |
 | SCRUM: provas de daily, planning, review e retrospetiva | **Falta** (só a equipa): preencher os registos das cerimónias dos Sprints 1 a 5. Vale 15 % da nota (C1) |
-| Team Contract | Cumprido no `.tex` e no Confluence. **Falta** (só a equipa): recompilar o PDF no Overleaf |
+| Team Contract | Cumprido no `.tex` e no Confluence. PDF recompilado a 23/11 |
 
 ### Funcionalidades das sete áreas
 
@@ -56,13 +56,13 @@ Verificado a 23 de novembro contra o `SE_Project.pdf` e o código.
 | Protótipo (wireframes) | Cumprido |
 | Arquitetura e desenho de software | Cumprido |
 | Modelação: casos de uso, classes, atividades, sequência | Cumprido |
-| Mockups | Cumprido no Figma; falta acertar os mockups 08, 09, 10, 11, 13, 14 e 15 com o que o código mostra |
+| Mockups | Cumprido no Figma; os mockups 04, 05, 08 a 11 e 13 a 15 foram acertados a 23/11 com o que a aplicação mostra |
 | Programação e refactoring | Cumprido: três refactorings com o antes e o depois ([EDS-192](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-192)) |
 | Testes, integração e entrega contínuas | Cumprido: testes e CI; deploy automático no código ([EDS-196](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-196)), valida-se no push |
 
 ### O que só a equipa pode fechar
 
-Registos das cerimónias e das presenças (Sprints 1 a 5), acesso dos docentes ao Jira, PDF do contrato no Overleaf e os pushes de cada um com a sua conta.
+Registos das cerimónias e das presenças (Sprints 1 a 5), acesso dos docentes ao Jira e os pushes de cada um com a sua conta.
 
 ## Sprint backlog
 
