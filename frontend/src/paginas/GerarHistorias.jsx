@@ -10,7 +10,8 @@ export default function GerarHistorias({ utilizador }) {
   const [pedidos, setPedidos] = useState(null);
   const [escolhido, setEscolhido] = useState("");
   const [dados, setDados] = useState(null);
-  const [gerado, setGerado] = useState(null);
+  const [ultimaGerada, setGerado] = useState(null);
+  const [aGerar, setAGerar] = useState(false);
   const [aEditar, setAEditar] = useState(null);
   const [vista, setVista] = useState(null);
   const [erro, setErro] = useState("");
@@ -26,16 +27,26 @@ export default function GerarHistorias({ utilizador }) {
     if (!escolhido) return;
     setGerado(null);
     setVista(null);
-    api.historias(escolhido).then(setDados).catch(() => setErro("Não foi possível carregar as user stories."));
+    let atual = true;
+    api.historias(escolhido)
+      .then((r) => atual && setDados(r))
+      .catch(() => atual && setErro("Não foi possível carregar as user stories."));
+    return () => { atual = false; };
   }, [escolhido]);
+
+  // A IA demora: se entretanto se escolher outro pedido, as propostas que chegam não são dele.
+  const gerado = ultimaGerada?.pedido === escolhido ? ultimaGerada : null;
 
   async function gerar() {
     setErro("");
+    setAGerar(true);
     try {
       const r = await api.propostas(escolhido);
-      setGerado({ ...r, propostas: r.propostas.map((p, i) => ({ ...p, chave: i })) });
+      setGerado({ ...r, pedido: escolhido, propostas: r.propostas.map((p, i) => ({ ...p, chave: i })) });
     } catch (falha) {
       setErro(falha.dados?.erro || "Não foi possível gerar propostas.");
+    } finally {
+      setAGerar(false);
     }
   }
 
@@ -76,7 +87,7 @@ export default function GerarHistorias({ utilizador }) {
         <select className="filtro" aria-label="Pedido" value={escolhido} onChange={(e) => setEscolhido(e.target.value)}>
           {pedidos.map((p) => <option key={p.id} value={p.id}>{p.titulo}</option>)}
         </select>
-        {eProductOwner && <button onClick={gerar}>{gerado ? "Gerar de novo" : "Gerar propostas"}</button>}
+        {eProductOwner && <button onClick={gerar} disabled={aGerar}>{aGerar ? "A gerar..." : gerado ? "Gerar de novo" : "Gerar propostas"}</button>}
       </Cabecalho>
       {erro && <p role="alert">{erro}</p>}
       {gerado && (

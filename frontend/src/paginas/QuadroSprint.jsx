@@ -24,7 +24,12 @@ export default function QuadroSprint({ utilizador }) {
   }, []);
 
   useEffect(() => {
-    if (sprint) api.quadro(sprint.id, equipa).then(setQuadro).catch(() => setErro("Não foi possível carregar o quadro."));
+    if (!sprint) return;
+    let atual = true;
+    api.quadro(sprint.id, equipa)
+      .then((r) => atual && setQuadro(r))
+      .catch(() => atual && setErro("Não foi possível carregar o quadro."));
+    return () => { atual = false; };
   }, [sprint, equipa, utilizador]);
 
   async function mudar(pedido, para) {

@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-route
 import Icone from "./componentes/Icone.jsx";
 import { iniciais, nomeDoPapel } from "./componentes/formatos.js";
 import { api } from "./api.js";
+import Cabecalho from "./componentes/Cabecalho.jsx";
 import BoasVindas from "./paginas/BoasVindas.jsx";
 import Entrar from "./paginas/Entrar.jsx";
 import Pedidos from "./paginas/Pedidos.jsx";
@@ -36,6 +37,15 @@ export const AREAS = [
 const PREFIXOS = { Pedidos: "/pedidos", Backlog: "/sprint", Roadmap: "/roadmap", Requisitos: "/requisitos", Dashboard: "/dashboard" };
 const estaNaArea = (a, caminho) =>
   a.ecras.some(([c]) => c === caminho) || (PREFIXOS[a.area] && caminho.startsWith(PREFIXOS[a.area]));
+
+function NaoEncontrada() {
+  return (
+    <section>
+      <Cabecalho titulo="Página não encontrada" sub="Este endereço não existe ou mudou de sítio." />
+      <Link to="/pedidos">Ir para os pedidos</Link>
+    </section>
+  );
+}
 
 export default function App() {
   // undefined enquanto ainda não se sabe se há sessão; null quando não há.
@@ -128,6 +138,7 @@ export default function App() {
           <Route path="/equipa" element={<EspacoEquipa utilizador={utilizador} />} />
           <Route path="/dashboard" element={<Dashboard utilizador={utilizador} />} />
           <Route path="/dashboard/carga" element={<CargaEquipas utilizador={utilizador} />} />
+          <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
     </div>

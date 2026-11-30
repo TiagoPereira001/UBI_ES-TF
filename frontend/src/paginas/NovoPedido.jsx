@@ -13,6 +13,8 @@ export default function NovoPedido({ utilizador }) {
   const [categorias, setCategorias] = useState([]);
   const [parecidos, setParecidos] = useState([]);
   const [erros, setErros] = useState({});
+  const [criado, setCriado] = useState(null);
+  const [aEnviar, setAEnviar] = useState(false);
   const navegar = useNavigate();
 
   useEffect(() => {
@@ -40,12 +42,16 @@ export default function NovoPedido({ utilizador }) {
 
   async function submeter(e) {
     e.preventDefault();
+    setAEnviar(true);
     try {
-      const pedido = await api.criarPedido(dados);
+      // Se só as etiquetas falharem, voltar a submeter não pode criar o pedido outra vez.
+      const pedido = criado ?? (await api.criarPedido(dados));
+      setCriado(pedido);
       if (etiquetas.trim()) await api.classificar(pedido.id, { etiquetas: etiquetas.split(",") });
       navegar(`/pedidos/${pedido.id}`);
     } catch (falha) {
       setErros(falha.dados || { geral: "Não foi possível submeter." });
+      setAEnviar(false);
     }
   }
 
@@ -97,9 +103,10 @@ export default function NovoPedido({ utilizador }) {
               </select>
             </>
           )}
+          {erros.etiquetas && <p role="alert">O pedido ficou criado, mas cada etiqueta só pode ter até 30 caracteres.</p>}
           {erros.geral && <p role="alert">{erros.geral}</p>}
           <div className="botoes">
-            <button type="submit">Submeter pedido</button>
+            <button type="submit" disabled={aEnviar}>Submeter pedido</button>
             <Link className="botao secundario" to="/pedidos">Cancelar</Link>
           </div>
         </form>

@@ -28,6 +28,7 @@ export default function Priorizacao({ utilizador }) {
   const [mudou, setMudou] = useState(false);
   const [razao, setRazao] = useState("");
   const [sugestao, setSugestao] = useState(null);
+  const [aPedir, setAPedir] = useState(false);
   const [historico, setHistorico] = useState(null);
   const [erro, setErro] = useState("");
 
@@ -42,7 +43,11 @@ export default function Priorizacao({ utilizador }) {
   }
 
   useEffect(() => {
-    api.priorizacao({ ordem }).then(mostrar).catch(() => setErro("Não foi possível carregar a priorização."));
+    let atual = true;
+    api.priorizacao({ ordem })
+      .then((r) => atual && mostrar(r))
+      .catch(() => atual && setErro("Não foi possível carregar a priorização."));
+    return () => { atual = false; };
   }, [ordem]);
 
   async function tentar(acao, mensagem) {
@@ -67,7 +72,11 @@ export default function Priorizacao({ utilizador }) {
       if (historico) setHistorico(await api.historicoOrdem());
     }, "Não foi possível guardar a ordem.");
 
-  const pedirSugestao = () => tentar(async () => setSugestao(await api.sugestao()), "Não foi possível pedir a sugestão.");
+  async function pedirSugestao() {
+    setAPedir(true);
+    await tentar(async () => setSugestao(await api.sugestao()), "Não foi possível pedir a sugestão.");
+    setAPedir(false);
+  }
 
   const verHistorico = () =>
     tentar(async () => setHistorico(historico ? null : await api.historicoOrdem()), "Não foi possível ver o histórico.");
@@ -176,7 +185,7 @@ export default function Priorizacao({ utilizador }) {
               <label htmlFor="razao">Razão (fica no histórico)</label>
               <textarea id="razao" rows={3} value={razao} onChange={(e) => setRazao(e.target.value)} />
               {!sugestao ? (
-                <button className="secundario largo" onClick={pedirSugestao}>Pedir sugestão da IA</button>
+                <button className="secundario largo" onClick={pedirSugestao} disabled={aPedir}>{aPedir ? "A pedir..." : "Pedir sugestão da IA"}</button>
               ) : (
                 <>
                   <button className="largo" onClick={() => guardar(true)}>Aceitar as sugestões</button>

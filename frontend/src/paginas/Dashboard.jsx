@@ -33,7 +33,11 @@ export default function Dashboard({ utilizador }) {
   }
 
   useEffect(() => {
-    api.metricas(periodo).then(setDados).catch(() => setErro("Não foi possível carregar as métricas."));
+    let atual = true;
+    api.metricas(periodo)
+      .then((r) => atual && setDados(r))
+      .catch(() => atual && setErro("Não foi possível carregar as métricas."));
+    return () => { atual = false; };
   }, [periodo]);
 
   if (!dados) return erro ? <p role="alert">{erro}</p> : <p>A carregar...</p>;

@@ -5,7 +5,7 @@ function lerCookie(nome) {
   return par ? decodeURIComponent(par.split("=")[1]) : "";
 }
 
-async function pedir(caminho, { metodo = "GET", corpo } = {}) {
+async function enviar(caminho, { metodo = "GET", corpo } = {}) {
   const resposta = await fetch("/api" + caminho, {
     method: metodo,
     credentials: "same-origin",
@@ -23,6 +23,18 @@ async function pedir(caminho, { metodo = "GET", corpo } = {}) {
     throw erro;
   }
   return dados;
+}
+
+// Um duplo clique pede a mesma alteração duas vezes: a segunda fica à espera da primeira em vez de a repetir.
+const aDecorrer = new Map();
+
+function pedir(caminho, opcoes = {}) {
+  if (!opcoes.metodo) return enviar(caminho);
+  const chave = JSON.stringify([caminho, opcoes]);
+  if (!aDecorrer.has(chave)) {
+    aDecorrer.set(chave, enviar(caminho, opcoes).finally(() => aDecorrer.delete(chave)));
+  }
+  return aDecorrer.get(chave);
 }
 
 export const api = {

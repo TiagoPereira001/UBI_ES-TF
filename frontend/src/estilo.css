@@ -130,7 +130,7 @@ textarea { resize: vertical; }
 input::placeholder, textarea::placeholder { color: #8a8b83; }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--postit); outline-offset: 0; border-color: var(--tinta); }
 input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--tinta); flex: none; }
-select.filtro, select.pequeno { width: auto; padding: 6px 30px 6px 12px; font-weight: 600; font-size: 0.85rem; border-color: var(--tinta); }
+select.filtro, select.pequeno { width: auto; max-width: 100%; padding: 6px 30px 6px 12px; font-weight: 600; font-size: 0.85rem; border-color: var(--tinta); }
 select.pequeno { padding: 4px 26px 4px 8px; font-weight: 500; border-color: var(--linha-forte); }
 .opcao { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 400; font-size: 0.9rem; color: var(--tinta); }
 .campos-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
@@ -329,7 +329,6 @@ tr.fora:hover td { background: var(--aviso-fundo); }
 .fita-release.em_curso { background: var(--postit); }
 .roadmap-milestones { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; font-size: 0.85rem; }
 .fita-release:hover { box-shadow: 0 2px 6px rgba(28, 28, 28, 0.18); }
-.marco { position: absolute; top: 46px; display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--tinta-2); white-space: nowrap; }
 .linha-hoje { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--regra); z-index: 2; }
 .linha-hoje em { position: absolute; top: -2px; left: 6px; font-family: var(--letra-mao); font-weight: 700; color: var(--regra); font-style: normal; font-size: 0.9rem; }
 

@@ -23,6 +23,15 @@ describe("api", () => {
     expect(JSON.parse(opcoes.body)).toEqual({ titulo: "Exportar" });
   });
 
+  it("um duplo clique manda a alteração uma vez só, e a seguir pode repetir-se", async () => {
+    const fetchFalso = responder(201, { id: 9 });
+    const respostas = await Promise.all([api.comentar(1, "Olá"), api.comentar(1, "Olá"), api.comentar(1, "Outro")]);
+    expect(respostas).toHaveLength(3);
+    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    await api.comentar(1, "Olá");
+    expect(fetchFalso).toHaveBeenCalledTimes(3);
+  });
+
   it("os filtros vão no endereço e um GET não leva corpo", async () => {
     const fetchFalso = responder(200, []);
     await api.pedidos({ q: "relatórios", estado: "aprovado" });

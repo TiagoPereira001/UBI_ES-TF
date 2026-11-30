@@ -29,6 +29,16 @@ describe("boas-vindas (ecrã 00)", () => {
     expect(screen.queryByText("Os pedidos de todos, num só quadro.")).toBeNull();
   });
 
+  it("um endereço que não existe mostra uma mensagem e um caminho de volta", async () => {
+    simularApi({
+      "/contas/eu/": { autenticado: true, utilizador: { username: "ricardo", papel: "product_owner" } },
+      "/colaboracao/notificacoes/": { por_ler: 0, itens: [] },
+    });
+    render(<MemoryRouter initialEntries={["/nada"]}><App /></MemoryRouter>);
+    expect(await screen.findByRole("heading", { name: "Página não encontrada" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Ir para os pedidos" }).getAttribute("href")).toBe("/pedidos");
+  });
+
   it("Criar conta abre o ecrã 01 já no registo", () => {
     render(<MemoryRouter initialEntries={["/entrar?modo=registar"]}><Entrar aoEntrar={() => {}} /></MemoryRouter>);
     expect(screen.getByRole("heading", { name: "Criar conta" })).toBeTruthy();

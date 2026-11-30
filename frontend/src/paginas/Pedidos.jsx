@@ -35,10 +35,12 @@ export default function Pedidos({ utilizador }) {
   }, []);
 
   useEffect(() => {
+    let atual = true;
     api
       .pedidos(Object.fromEntries(params))
-      .then(setResposta)
-      .catch(() => setErro("Não foi possível carregar os pedidos."));
+      .then((r) => atual && setResposta(r))
+      .catch(() => atual && setErro("Não foi possível carregar os pedidos."));
+    return () => { atual = false; };
   }, [params]);
 
   function filtrar(campo, valor) {

@@ -49,6 +49,25 @@ describe("gerar user stories", () => {
     });
   });
 
+  it("propostas que chegam depois de mudar de pedido não aparecem no pedido novo", async () => {
+    const outro = { ...PEDIDO, id: 4, titulo: "Login com Google" };
+    let chegar;
+    const propostas = new Promise((r) => { chegar = () => r(PROPOSTAS); });
+    const corpos = {
+      "/requisitos/pedidos/": [PEDIDO, outro],
+      "/requisitos/pedidos/3/historias/": HISTORIAS,
+      "/requisitos/pedidos/4/historias/": { pedido: outro, historias: [] },
+      "/requisitos/pedidos/3/propostas/": propostas,
+    };
+    globalThis.fetch = async (url) => ({ ok: true, status: 200, json: () => Promise.resolve(corpos[url.replace("/api", "")]) });
+    render(<MemoryRouter><GerarHistorias utilizador={{ username: "x", papel: "product_owner" }} /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole("button", { name: "Gerar propostas" }));
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "4" } });
+    chegar();
+    expect(await screen.findByRole("button", { name: "Gerar propostas" })).toBeTruthy();
+    expect(screen.queryByText("Como cliente, quero ser avisado, para começar a usar.")).toBeNull();
+  });
+
   it("rejeitar tira a proposta sem a guardar", async () => {
     const fetchFalso = abrir("product_owner");
     fireEvent.click(await screen.findByRole("button", { name: "Gerar propostas" }));

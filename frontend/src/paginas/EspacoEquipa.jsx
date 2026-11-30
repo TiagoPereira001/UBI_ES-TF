@@ -21,7 +21,12 @@ export default function EspacoEquipa({ utilizador }) {
   }, []);
 
   useEffect(() => {
-    if (escolhida) api.espacoEquipa(escolhida).then(setEspaco).catch(() => setErro("Não foi possível carregar a equipa."));
+    if (!escolhida) return;
+    let atual = true;
+    api.espacoEquipa(escolhida)
+      .then((r) => atual && setEspaco(r))
+      .catch(() => atual && setErro("Não foi possível carregar a equipa."));
+    return () => { atual = false; };
   }, [escolhida, utilizador]);
 
   useEffect(() => {
