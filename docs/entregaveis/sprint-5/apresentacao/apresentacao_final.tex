@@ -1,14 +1,6 @@
-% Apresentação final: o projeto e o Sprint 5, em 5 minutos (EDS-197).
-%
-% Como compilar (explicado também em wiki/07-scrum/apresentacao-sprint-5.md):
-%   1. Fazer um zip da pasta docs/entregaveis/sprint-5/apresentacao/ (este ficheiro e a pasta imagens/).
-%   2. No Overleaf: New Project > Upload Project > escolher o zip.
-%   3. Menu > Compiler: pdfLaTeX. Main document: apresentacao_final.tex. Recompile.
-%
-% São 9 diapositivos para 5 minutos. O rodapé diz quem fala e quanto tempo tem.
-% O que ainda não aconteceu está dentro de \atualizar{...} e sai a laranja no PDF.
-% Antes de apresentar: confirmar cada um, corrigir o texto se for preciso e, no fim,
-% trocar a cor "laranja" pela "tinta" na linha marcada mais abaixo, para sair tudo a preto.
+% Apresentação final (EDS-197). Máximo 5 minutos.
+% Overleaf: pdfLaTeX · Main document: apresentacao_final.tex
+% Zipar esta pasta (tex + imagens/) e carregar no Overleaf.
 
 \documentclass[aspectratio=169,11pt]{beamer}
 
@@ -22,21 +14,15 @@
 \usepackage{tabularx}
 \usepackage{graphicx}
 
-\graphicspath{{imagens/}{../../comum/}{../comum/}}
+\graphicspath{{imagens/}}
 
-% ---------------------------------------------------------------- cores
-% As mesmas do aspeto da aplicação (parede, quadro, tinta e post-it).
+% Cores da aplicação
 \definecolor{parede}{HTML}{ECEDE8}
 \definecolor{quadro}{HTML}{FBFBF8}
 \definecolor{tinta}{HTML}{1F1F1C}
 \definecolor{cinza}{HTML}{6B6B66}
 \definecolor{postit}{HTML}{F3D84F}
-\definecolor{laranja}{HTML}{D9643A}
 
-% No fim, trocar "laranja" por "tinta" aqui:
-\newcommand{\atualizar}[1]{\textcolor{tinta}{#1}}
-
-% ---------------------------------------------------------------- aspeto
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{background canvas}{bg=parede}
 \setbeamercolor{normal text}{fg=tinta}
@@ -46,9 +32,8 @@
 \setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \setbeamerfont{title}{size=\huge,series=\bfseries}
 \setbeamertemplate{itemize item}{\textcolor{tinta}{\rule[0.35ex]{0.55ex}{0.55ex}}}
-\setbeamertemplate{enumerate item}{\textbf{\insertenumlabel.}}
 
-% Quem fala e quanto tempo tem, no rodapé de cada diapositivo.
+% Rodapé: quem fala e tempo
 \newcommand{\quemfala}{}
 \newcommand{\fala}[2]{\renewcommand{\quemfala}{#1 · #2}}
 \setbeamertemplate{footline}{%
@@ -56,181 +41,182 @@
   \hfill{\footnotesize\color{cinza}\insertframenumber/\inserttotalframenumber}\hspace{1.2em}}%
   \vskip0.7em}
 
-% Caixa clara, como os cartões da aplicação, e etiqueta amarela, como os post-its.
 \newcommand{\cartao}[1]{\colorbox{quadro}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}}
 \newcommand{\postit}[1]{\colorbox{postit}{\strut\,#1\,}}
 
 \title{Pedidos de funcionalidades e roadmap}
-\subtitle{Apresentação final: o projeto e o Sprint 5}
-\institute{Engenharia de Software 2026/27, Universidade da Beira Interior}
-\date{\atualizar{11 de dezembro de 2026}}
+\subtitle{Apresentação final · Sprint 5}
+\institute{Engenharia de Software 2026/27 · UBI}
+\date{11 de dezembro de 2026}
 
 \begin{document}
 
-% ---------------------------------------------------------------- 1
+% 1 · Título
 \fala{Rui}{10 s}
-% fundo branco, porque o logótipo da UBI tem fundo branco
 {\setbeamercolor{background canvas}{bg=white}
 \begin{frame}[plain]
   \centering
   \vfill
-  \includegraphics[width=0.4\textwidth]{brasao-ubi.jpg}\\[0.8em]
-  \postit{\atualizar{v1.0.0}}\par\bigskip
+  \includegraphics[width=0.38\textwidth]{brasao-ubi.jpg}\\[0.7em]
+  \postit{v1.0.0}\par\bigskip
   {\usebeamerfont{title}\inserttitle}\par\medskip
-  {\large\color{cinza}\insertsubtitle}\par\vspace{1.2em}
-  {\small Felipe Fogaça --- 53394 · João Vitor --- 53396 · Marcus Fernandes --- 52822}\\[0.3em]
+  {\large\color{cinza}\insertsubtitle}\par\vspace{1em}
+  {\small Felipe Fogaça --- 53394 · João Vitor --- 53396 · Marcus Fernandes --- 52822}\\[0.25em]
   {\small Rui Machado --- 53867 · Tiago Pereira --- 55019}\par\smallskip
-  {\small\color{cinza}\insertdate}
+  {\small\color{cinza}\insertdate · Docentes: Nuno Pombo e Carlos Cunha}
   \vfill
 \end{frame}
 }
 
-% ---------------------------------------------------------------- 2
+% 2 · Problema (enunciado)
 \fala{Rui}{30 s}
 \begin{frame}{O problema e o que fizemos}
   \begin{columns}[T]
-    \column{0.5\textwidth}
-    Os pedidos de funcionalidades chegam por emails, folhas de cálculo e mensagens. Repetem-se, as prioridades mudam sem se saber porquê e ninguém sabe quando uma funcionalidade sai.
-    \column{0.46\textwidth}
-    \cartao{\small Fizemos o \emph{Feature Request \& Product Roadmap Management System} do enunciado: os clientes pedem e votam, a equipa de produto prioriza (com ajuda de IA), planeia sprints e releases, gera user stories e acompanha tudo em métricas.}
+    \column{0.48\textwidth}
+    \small
+    Pedidos em emails, folhas de cálculo e chats: duplicados, prioridades sem rasto e pouca visão do produto.
+    \column{0.48\textwidth}
+    \cartao{\small Fizemos o \emph{Feature Request \& Product Roadmap Management System}: pedir, votar, priorizar (com IA), backlog, roadmap, requisitos, colaboração e métricas.}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 3
+% 3 · Scrum (C1)
 \fala{Rui}{35 s}
-\begin{frame}{Como trabalhámos}
+\begin{frame}{Como trabalhámos (Scrum)}
   \begin{columns}[T]
-    \column{0.6\textwidth}
-    \footnotesize\setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l l@{}}
+    \column{0.58\textwidth}
+    \footnotesize\setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X l l@{}}
       \toprule
-      & \textbf{Datas} & \textbf{Product Owner} & \textbf{Scrum Master} \\
+      & \textbf{Datas} & \textbf{PO} & \textbf{SM} \\
       \midrule
-      1 & 21 set a 14 out & Tiago & Rui \\
-      2 & 12 a 23 out & Felipe & João \\
-      3 & 23 a 26 out & João & Marcus \\
-      4 & 2 a 16 nov & Marcus & Felipe \\
-      5 & 17 nov a 11 dez & Rui & Tiago \\
+      1 & 21 set--14 out & Tiago & Rui \\
+      2 & 12--23 out & Felipe & João \\
+      3 & 23--26 out & João & Marcus \\
+      4 & 2--16 nov & Marcus & Felipe \\
+      5 & 17 nov--11 dez & Rui & Tiago \\
       \bottomrule
     \end{tabularx}
-    \column{0.37\textwidth}
+    \column{0.4\textwidth}
     \small
     \begin{itemize}
-      \item Scrum em cinco sprints; cada um foi Product Owner e Scrum Master uma vez.
-      \item Jira com backlog, sprints, story points, versões e os registos das cerimónias.
-      \item Requisitos levantados em entrevistas às cinco personas no Character.ai.
+      \item 5 sprints; cada um foi PO e SM uma vez.
+      \item Jira: backlog, board, artifacts, SCRUM, contrato.
+      \item Requisitos com Character.ai (5 personas).
     \end{itemize}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 4
+% 4 · Artefactos esperados (C2/C3)
 \fala{Rui}{25 s}
-\begin{frame}{Dos requisitos ao protótipo}
+\begin{frame}{Dos requisitos à modelação}
   \begin{columns}[c]
     \column{0.3\textwidth}
-    \cartao{\textbf{Requisitos}\par\smallskip\small 5 personas, 6 cenários, 29 user stories com critérios de aceitação, requisitos não funcionais.}
+    \cartao{\textbf{Requisitos}\par\smallskip\footnotesize Personas, cenários, 29 user stories, RNF.}
     \column{0.3\textwidth}
-    \cartao{\textbf{Protótipo}\par\smallskip\small 15 wireframes no Figma, corrigidos com o que as personas pediram; depois os mockups.}
+    \cartao{\textbf{Protótipo}\par\smallskip\footnotesize 15 wireframes e mockups no Figma.}
     \column{0.3\textwidth}
-    \cartao{\textbf{Modelação}\par\smallskip\small Casos de uso por ator, classes por persona, atividades, sequência e estados.}
+    \cartao{\textbf{Modelação}\par\smallskip\footnotesize Casos de uso, classes, estados, atividades, sequência.}
   \end{columns}
-  \vspace{1.2em}
-  \small Os estados de um pedido têm os mesmos nomes no Jira, nos diagramas, no código e nos ecrãs.
+  \vspace{1em}
+  \small Arquitetura justificada (monólito modular) + desenho por módulos. Os estados US-12 são iguais no Jira, nos diagramas, no código e nos ecrãs.
 \end{frame}
 
-% ---------------------------------------------------------------- 5
+% 5 · Arquitetura (C3)
 \fala{Tiago}{40 s}
-\begin{frame}{Arquitetura: um monólito modular}
+\begin{frame}{Arquitetura}
   \begin{columns}[c]
-    \column{0.52\textwidth}
-    \includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{diagrama-01-arquitetura.png}
-    \column{0.45\textwidth}
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{diagrama-01-arquitetura.png}
+    \column{0.47\textwidth}
     \small
     \begin{itemize}
-      \item React no browser, uma API em Django REST e PostgreSQL, tudo em Docker.
-      \item Um módulo por área do enunciado; as regras ficam nos serviços.
-      \item Um só deploy chega para uma equipa de cinco; microserviços eram peças a mais.
-      \item A IA corre em local (Gemma~4 no LM Studio), atrás do mesmo cliente. Sem o modelo a correr, ou se falhar, usamos uma regra local e a aplicação continua.
+      \item React + Django REST + PostgreSQL, em Docker.
+      \item Um módulo por área do enunciado.
+      \item Um só deploy: microserviços eram excesso.
+      \item IA local (Gemma~4); se falhar, regra local.
     \end{itemize}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 6
+% 6 · Demo visual (C2)
 \fala{Tiago}{45 s}
-\begin{frame}{O sistema}
+\begin{frame}{O sistema (14 ecrãs na API)}
   \begin{columns}[T]
     \column{0.49\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{ecra-05-priorizacao.png}\par
-    \footnotesize Priorização com sugestão da IA\par\medskip
-    \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{ecra-07-quadro.png}\par
+    \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{ecra-05-priorizacao.png}\par
+    \footnotesize Priorização · sugestão de IA\par\medskip
+    \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{ecra-07-quadro.png}\par
     \footnotesize Quadro do sprint
     \column{0.49\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{ecra-08-roadmap.png}\par
-    \footnotesize \atualizar{Roadmap, com a release em risco}\par\medskip
-    \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{ecra-14-dashboard.png}\par
-    \footnotesize \atualizar{Dashboard: aprovados, lead time e cycle time}
+    \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{ecra-08-roadmap.png}\par
+    \footnotesize Roadmap · release em risco\par\medskip
+    \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{ecra-14-dashboard.png}\par
+    \footnotesize Dashboard · lead e cycle time
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 7
+% 7 · Sprint 5 e 7 áreas
 \fala{Rui}{35 s}
-\begin{frame}{O Sprint 5}
+\begin{frame}{Sprint 5 · sete áreas cobertas}
   \begin{columns}[T]
-    \column{0.5\textwidth}
+    \column{0.48\textwidth}
     \small
-    Objetivo: as sete áreas cobertas e entregar a \atualizar{\texttt{v1.0.0}}.\par\medskip
-    \cartao{\small 14 ecrãs ligados à API, além do login (o enunciado pede pelo menos 8).\par
-      63 pontos planeados, todos feitos.}
-    \column{0.46\textwidth}
+    Objetivo: \texttt{v1.0.0}.\par\medskip
+    \cartao{\footnotesize 14 ecrãs além do login (o enunciado pede $\geq$~8).\par
+      63 pontos · todos feitos.}
+    \vspace{0.6em}
+    \footnotesize Pedidos · Priorização · Backlog · Roadmap · Requisitos · Colaboração · Dashboards.
+    \column{0.48\textwidth}
     \footnotesize
     \begin{tabularx}{\linewidth}{@{}l X@{}}
       \toprule
-      \textbf{Quem} & \textbf{O quê} \\
+      \textbf{Quem} & \textbf{Módulo} \\
       \midrule
-      Rui & Roadmap, releases, milestones \\
-      Marcus & User stories geradas, rastreabilidade \\
-      João & Espaço de equipa, refactoring, manual \\
-      Felipe & Métricas e carga das equipas \\
-      Tiago & IA local (Gemma~4), versões, deploy \\
+      Rui & Roadmap, milestones \\
+      Marcus & User stories, rastreio \\
+      João & Equipa, refactoring, manual \\
+      Felipe & Métricas e carga \\
+      Tiago & IA local, versões, deploy \\
       \bottomrule
     \end{tabularx}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 8
+% 8 · Qualidade, CI/CD, IA (restrições + C3)
 \fala{Tiago}{30 s}
-\begin{frame}{Qualidade e versões}
+\begin{frame}{Qualidade, CI/CD e IA}
   \begin{columns}[T]
     \column{0.5\textwidth}
     \small
-    Em cada push, o GitHub Actions corre o ruff, os testes do servidor (falha abaixo de 90\,\% de cobertura), os testes do front-end e a build. \atualizar{Com tudo verde, publica as imagens Docker.}
+    Em cada push: ruff, testes (cobertura $\geq$~90\,\%), build do front-end. Com verde, o CI publica imagens Docker.
     \column{0.46\textwidth}
-    \cartao{\small
-      \atualizar{225} testes no servidor, \atualizar{80} no front-end\par
-      Cobertura: \atualizar{96\,\%}\par
-      Uma versão por sprint: \texttt{v0.3.0}, \texttt{v0.4.0}, \atualizar{\texttt{v1.0.0}}\par
-      Usámos IA para programar (registo de uso de IA); quem faz o commit reviu e explica}
+    \cartao{\footnotesize
+      225 testes servidor · 80 front-end\par
+      Cobertura 96\,\%\par
+      Versões: \texttt{v0.3.0}, \texttt{v0.4.0}, \texttt{v1.0.0}\par
+      IA a programar: Claude Code (+ Cursor); Character.ai nos requisitos; registo de uso de IA}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 9
+% 9 · Reflexão (C2)
 \fala{Tiago}{30 s}
 \begin{frame}{O que aprendemos}
   \begin{columns}[T]
     \column{0.48\textwidth}
     \textbf{Correu mal}
     \begin{itemize}\small
-      \item Começámos pelo produto errado (o exercício do Lab03).
-      \item Os registos das cerimónias no Jira ficaram atrasados.
+      \item Produto inicial errado (Lab03).
+      \item Cerimónias no Jira em atraso.
     \end{itemize}
     \column{0.48\textwidth}
     \textbf{Correu bem}
     \begin{itemize}\small
-      \item Testes e integração contínua desde o Sprint 3.
-      \item Um módulo por pessoa: cada um explica a sua parte.
-      \item O feedback do professor entrou sempre no sprint seguinte.
+      \item Testes e CI desde o Sprint 3.
+      \item Um módulo por pessoa.
+      \item Feedback do professor no sprint seguinte.
     \end{itemize}
   \end{columns}
   \vspace{1em}
