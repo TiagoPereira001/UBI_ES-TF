@@ -61,7 +61,6 @@ class Preferencias(models.Model):
     }
 
     def quer(self, tipo):
-        """quer."""
         return getattr(self, self.QUER[tipo])
 
     def __str__(self):

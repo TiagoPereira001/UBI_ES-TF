@@ -40,7 +40,6 @@ class SemPermissao(Exception):
 
 
 def exigir_papel(autor, papeis, mensagem):
-    """exigir papel."""
     if autor.papel not in papeis:
         raise SemPermissao(mensagem)
 
@@ -48,7 +47,6 @@ def exigir_papel(autor, papeis, mensagem):
 @transaction.atomic
 def criar_pedido(*, autor, titulo, descricao, categoria, origem=Origem.SISTEMA):
     # Só quem gere pedidos pode registar um pedido que chegou por outro caminho.
-    """criar pedido."""
     if not autor.gere_pedidos:
         origem = Origem.SISTEMA
     pedido = Pedido.objects.create(
@@ -67,7 +65,6 @@ def estados_seguintes(pedido, utilizador):
 
 @transaction.atomic
 def mudar_estado(*, pedido, para, autor, motivo=""):
-    """mudar estado."""
     if para not in TRANSICOES[Estado(pedido.estado)]:
         raise RegraViolada(f"Não se pode passar de {pedido.get_estado_display()} para {Estado(para).label}.")
     if autor.papel not in QUEM_PODE[(pedido.estado, para)]:

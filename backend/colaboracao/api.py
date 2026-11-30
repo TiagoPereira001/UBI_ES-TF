@@ -97,7 +97,6 @@ class PreferenciasView(APIView):
         return Response(PreferenciasSerializer(servicos.preferencias(request.user)).data)
 
     def put(self, request):
-        """put."""
         entrada = PreferenciasSerializer(servicos.preferencias(request.user), data=request.data)
         entrada.is_valid(raise_exception=True)
         entrada.save()

@@ -126,5 +126,4 @@ def sugerir(itens):
 
 
 def como_dict(sugestao):
-    """como dict."""
     return asdict(sugestao)

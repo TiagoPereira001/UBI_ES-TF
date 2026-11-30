@@ -21,7 +21,6 @@ MENCAO = re.compile(r"@([\w.+-]+)")
 
 
 def preferencias(utilizador):
-    """preferencias."""
     return Preferencias.objects.get_or_create(utilizador=utilizador)[0]
 
 
@@ -51,7 +50,6 @@ def notificar(*, utilizadores, pedido, tipo, texto, exceto=None):
 
 
 def mencionados(texto):
-    """mencionados."""
     nomes = {nome.rstrip(".") for nome in MENCAO.findall(texto)}
     return get_user_model().objects.filter(username__in=nomes)
 
@@ -90,7 +88,6 @@ def _so_o_autor(comentario, utilizador):
 
 @transaction.atomic
 def editar(*, comentario, autor, texto):
-    """editar."""
     _so_o_autor(comentario, autor)
     if not texto.strip():
         raise RegraViolada("O comentário está vazio.")
@@ -102,7 +99,6 @@ def editar(*, comentario, autor, texto):
 
 @transaction.atomic
 def apagar(*, comentario, autor):
-    """apagar."""
     _so_o_autor(comentario, autor)
     comentario.delete()
 
@@ -119,7 +115,6 @@ def marcar_lidas(*, utilizador, ids=None):
 
 
 def membros(equipa):
-    """membros."""
     return get_user_model().objects.filter(equipas__equipa=equipa).order_by("username")
 
 
@@ -131,13 +126,11 @@ def pode_escrever(utilizador, equipa):
 
 
 def pode_gerir(utilizador):
-    """pode gerir."""
     return utilizador.is_authenticated and utilizador.papel == Papel.GESTOR_PROJETO
 
 
 @transaction.atomic
 def escrever_na_equipa(*, equipa, autor, texto):
-    """escrever na equipa."""
     if not pode_escrever(autor, equipa):
         raise SemPermissao("Só os membros da equipa e o gestor de projeto escrevem aqui.")
     texto = texto.strip()

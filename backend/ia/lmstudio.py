@@ -22,13 +22,13 @@ _abrir = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
 
 
 def disponivel():
-    """disponivel."""
+    """Indica se o LM Studio local está acessível."""
     endereco = urlsplit(settings.LMSTUDIO_URL)
     return endereco.scheme == "http" and endereco.hostname in LOCAIS
 
 
 def pedir(instrucoes, texto, esquema):
-    """pedir."""
+    """Chama o modelo local e devolve o texto da resposta."""
     cabecalhos = {"Content-Type": "application/json"}
     if os.environ.get("LMSTUDIO_API_KEY"):
         cabecalhos["Authorization"] = f"Bearer {os.environ['LMSTUDIO_API_KEY']}"

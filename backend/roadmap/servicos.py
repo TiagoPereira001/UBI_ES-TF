@@ -27,7 +27,6 @@ ESTADOS_EM_CURSO = {Estado.EM_DESENVOLVIMENTO, Estado.EM_REVISAO, Estado.CONCLUI
 
 
 def estado(release, hoje=None):
-    """estado."""
     hoje = hoje or date.today()
     if release.lancada_em:
         return "lancada"
@@ -35,7 +34,6 @@ def estado(release, hoje=None):
 
 
 def exigir_release_nao_lancada(release):
-    """exigir release nao lancada."""
     if release.lancada_em:
         raise RegraViolada("Esta release já foi lançada.")
 
@@ -73,7 +71,6 @@ def estado_milestone(milestone):
 
 @transaction.atomic
 def criar_release(*, autor, nome, inicio, data_prevista, objetivo=""):
-    """criar release."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode criar releases.")
     if data_prevista <= inicio:
         raise RegraViolada("A data prevista tem de ser depois do início.")
@@ -86,7 +83,6 @@ def criar_release(*, autor, nome, inicio, data_prevista, objetivo=""):
 
 @transaction.atomic
 def por_na_release(*, release, pedido, autor):
-    """por na release."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode planear releases.")
     exigir_release_nao_lancada(release)
     if pedido.estado not in ESTADOS_QUE_ENTRAM:
@@ -96,7 +92,6 @@ def por_na_release(*, release, pedido, autor):
 
 @transaction.atomic
 def tirar_da_release(*, release, pedido, autor):
-    """tirar da release."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode planear releases.")
     exigir_release_nao_lancada(release)
     release.pedidos.remove(pedido)
@@ -131,7 +126,6 @@ def pedidos_que_entram():
 
 @transaction.atomic
 def criar_milestone(*, autor, nome, data, release=None, pedidos=None):
-    """criar milestone."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode criar milestones.")
     milestone = Milestone.objects.create(nome=nome.strip(), data=data, release=release)
     if pedidos:
@@ -141,7 +135,6 @@ def criar_milestone(*, autor, nome, data, release=None, pedidos=None):
 
 @transaction.atomic
 def mudar_milestone(*, milestone, autor, nome=None, data=None, limpar_release=False, release=None, pedidos=None):
-    """mudar milestone."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode mudar milestones.")
     campos = []
     if nome is not None:
@@ -165,21 +158,18 @@ def mudar_milestone(*, milestone, autor, nome=None, data=None, limpar_release=Fa
 
 @transaction.atomic
 def apagar_milestone(*, milestone, autor):
-    """apagar milestone."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode apagar milestones.")
     milestone.delete()
 
 
 @transaction.atomic
 def por_no_milestone(*, milestone, pedido, autor):
-    """por no milestone."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode mudar milestones.")
     milestone.pedidos.add(pedido)
 
 
 @transaction.atomic
 def tirar_do_milestone(*, milestone, pedido, autor):
-    """tirar do milestone."""
     exigir_papel(autor, {Papel.PRODUCT_MANAGER}, "Só o product manager pode mudar milestones.")
     milestone.pedidos.remove(pedido)
 
@@ -218,7 +208,6 @@ def _ha_caminho(*, de, ate):
 
 @transaction.atomic
 def criar_dependencia(*, pedido, depende_de, autor):
-    """criar dependencia."""
     exigir_papel(autor, QUEM_DEPENDENCIA, "Só o programador ou o product manager registam dependências.")
     if pedido.id == depende_de.id:
         raise RegraViolada("Um pedido não pode depender de si próprio.")
@@ -237,7 +226,6 @@ def criar_dependencia(*, pedido, depende_de, autor):
 
 @transaction.atomic
 def apagar_dependencia(*, dependencia, autor):
-    """apagar dependencia."""
     exigir_papel(autor, QUEM_DEPENDENCIA, "Só o programador ou o product manager apagam dependências.")
     dependencia.delete()
 

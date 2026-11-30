@@ -83,7 +83,6 @@ def paradas(agora):
 
 
 def metricas(dias=90, agora=None):
-    """metricas."""
     agora = agora or timezone.now()
     desde = agora - timedelta(days=dias)
     mudancas = MudancaEstado.objects.filter(quando__gte=desde)

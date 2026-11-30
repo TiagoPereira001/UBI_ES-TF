@@ -17,7 +17,6 @@ COLUNAS = [Estado.APROVADO, Estado.EM_DESENVOLVIMENTO, Estado.EM_REVISAO, Estado
 
 
 def esforco_de(item):
-    """esforco de."""
     estimativa = getattr(item.pedido, "estimativa", None)
     return estimativa.esforco if estimativa else None
 
@@ -55,7 +54,6 @@ def pronto_para_sprint(item):
 
 @transaction.atomic
 def criar_sprint(*, autor, nome, objetivo, inicio, fim, capacidade):
-    """criar sprint."""
     exigir_papel(autor, {Papel.PRODUCT_OWNER}, "Só o Product Owner pode criar sprints.")
     if fim <= inicio:
         raise RegraViolada("O sprint tem de acabar depois de começar.")
@@ -67,12 +65,10 @@ def criar_sprint(*, autor, nome, objetivo, inicio, fim, capacidade):
 
 
 def pontos(sprint):
-    """pontos."""
     return sum(esforco_de(i) or 0 for i in _itens().filter(sprint=sprint))
 
 
 def aviso_capacidade(sprint):
-    """aviso capacidade."""
     usados = pontos(sprint)
     if usados > sprint.capacidade:
         return f"O sprint tem {usados} pontos e a capacidade é {sprint.capacidade}."
@@ -95,7 +91,6 @@ def por_no_sprint(*, item, sprint, autor):
 
 @transaction.atomic
 def tirar_do_sprint(*, item, autor):
-    """tirar do sprint."""
     exigir_papel(autor, {Papel.PRODUCT_OWNER}, "Só o Product Owner pode planear o sprint.")
     item.sprint = None
     item.save(update_fields=["sprint"])
@@ -103,7 +98,6 @@ def tirar_do_sprint(*, item, autor):
 
 @transaction.atomic
 def comecar_sprint(*, sprint, autor):
-    """comecar sprint."""
     exigir_papel(autor, {Papel.PRODUCT_OWNER}, "Só o Product Owner pode começar o sprint.")
     if Sprint.objects.filter(estado=EstadoSprint.EM_CURSO).exclude(pk=sprint.pk).exists():
         raise RegraViolada("Já há um sprint em curso. Fecha-o antes de começar outro.")
@@ -159,7 +153,6 @@ def itens_da_equipa(equipa):
 
 @transaction.atomic
 def mudar_capacidade(*, equipa, autor, capacidade):
-    """mudar capacidade."""
     exigir_papel(autor, {Papel.GESTOR_PROJETO}, "Só o gestor de projeto pode mudar a capacidade de uma equipa.")
     equipa.capacidade = capacidade
     equipa.save(update_fields=["capacidade"])

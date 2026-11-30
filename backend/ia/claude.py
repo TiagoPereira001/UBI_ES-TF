@@ -8,12 +8,12 @@ from .erros import RespostaInvalida
 
 
 def disponivel():
-    """disponivel."""
+    """Indica se há chave do Claude configurada."""
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
 def pedir(instrucoes, texto, esquema):
-    """pedir."""
+    """Envia o pedido ao Claude e devolve texto JSON."""
     import anthropic  # só se importa quando há chave, para o resto não depender do pacote
 
     cliente = anthropic.Anthropic(timeout=settings.IA_TEMPO_LIMITE, max_retries=0)

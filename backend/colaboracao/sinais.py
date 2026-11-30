@@ -12,7 +12,6 @@ from .models import TipoNotificacao
 @receiver(post_save, sender=MudancaEstado, dispatch_uid="colaboracao_avisa_mudanca_de_estado")
 def avisar_mudanca_de_estado(sender, instance, created, **kwargs):
     # A primeira linha do histórico (o pedido a nascer Novo) não é uma mudança.
-    """avisar mudanca de estado."""
     if not created or not instance.de:
         return
     pedido = instance.pedido
