@@ -44,16 +44,13 @@
 
 \section*{Estado deste documento}
 
-Este é o documento de base do Sprint 1 e vai ser revisto pela equipa. Contém a visão do produto, os papéis que o enunciado nomeia, as sete áreas de funcionalidade, as personas, os cenários, as user stories com critérios de aceitação, os requisitos não funcionais e as interfaces candidatas.
+Base do Sprint 1: produto, papéis do enunciado, sete áreas, personas, cenários, user stories, requisitos não funcionais e interfaces. A equipa ainda tem de o rever.
 
-Duas coisas têm de ficar claras:
+O enunciado não traz personas escritas. As que estão aqui (e os cenários, as histórias e as prioridades) são uma \textbf{primeira proposta}: partiram do \texttt{SE\_Project.pdf} (secção \textit{Project Proposal}) e foram escritas com apoio de IA (Claude Code). Os nomes são inventados; os papéis e as funcionalidades vêm do enunciado.
 
-\begin{itemize}
-\item As personas, os cenários, as histórias e as prioridades são uma \textbf{primeira proposta}. O enunciado não traz nenhuma persona escrita. Partiram do texto do enunciado (\texttt{SE\_Project.pdf}, secção \textit{Project Proposal}) e foram escritas com apoio de IA (Claude, via Claude Code). As pessoas são inventadas, só os papéis e as funcionalidades vêm do enunciado.
-\item O enunciado obriga a levantar os requisitos com o Character.ai. Esse levantamento \textbf{ainda não foi feito}. Quando for, os resultados entram aqui para confirmar, corrigir ou cortar o que está escrito. Até lá, nada disto está validado.
-\end{itemize}
+O levantamento com o Character.ai, que o enunciado pede, fez-se a 17 de outubro: cada um de nós entrevistou uma persona (EDS-55). O que as entrevistas mudaram está nas personas, nos cenários e nas user stories do Jira. Este documento fica como a primeira proposta, a do Sprint 1.
 
-A prioridade de cada história é uma proposta (método MoSCoW). Quem decide a ordem do backlog é o Product Owner, depois de ouvir a equipa.
+A prioridade de cada história (MoSCoW) é só uma proposta. A ordem do backlog fica com o Product Owner, depois de ouvir a equipa.
 
 \section{Visão e âmbito}
 
@@ -323,7 +320,7 @@ Formato das aulas: como \textit{persona}, quero \textit{objetivo}, para \textit{
 \item Cada perfil só acede às funcionalidades que lhe dizem respeito.
 \item A palavra-passe não se guarda em texto simples.}
 
-\subsection{Resumo}
+\subsection{Contagem}
 
 \begin{center}
 \begin{tabular}{lccc}
@@ -344,23 +341,23 @@ Total & 15 & 15 & 30 \\
 \end{tabular}
 \end{center}
 
-Nenhuma história está como \textit{Could} ou \textit{Won't} para já. Essa decisão é do Product Owner.
+Ainda não há \textit{Could} nem \textit{Won't}. Se fizer falta, decide o Product Owner.
 
 \section{Requisitos não funcionais}
 
-Valores propostos e por confirmar com a equipa. O enunciado pede arquitetura justificada, modularidade e escalabilidade.
+Números e regras por fechar com a equipa. O enunciado pede arquitetura justificada e código modular.
 
 \begin{itemize}
-\item \textbf{Usabilidade.} Submeter um pedido não deve exigir mais do que um ecrã. A interface funciona em portátil e em telemóvel.
-\item \textbf{Desempenho.} A pesquisa e as listas respondem em menos de 2 segundos com alguns milhares de pedidos.
-\item \textbf{Segurança.} Autenticação, perfis com permissões por papel, palavras-passe com hash e protegidas, e proteção contra os erros mais comuns (injeção, XSS).
-\item \textbf{Rastreabilidade e auditoria.} Mudanças de estado, de prioridade e de versão ficam registadas com autor e data.
-\item \textbf{Privacidade.} Só se guardam os dados pessoais necessários e cumpre-se o RGPD.
-\item \textbf{Fiabilidade.} Se a IA ou um serviço externo falhar, o resto do sistema continua a funcionar.
-\item \textbf{Manutenção.} Código modular, testes automáticos e integração contínua na \texttt{main}, como o contrato diz.
-\item \textbf{Escalabilidade.} Arquitetura que permita crescer em utilizadores e em equipas sem refazer tudo.
-\item \textbf{Acessibilidade.} Contraste, navegação por teclado e textos alternativos.
-\item \textbf{Idioma.} Interface em português; a estrutura deve permitir acrescentar inglês.
+\item \textbf{Usabilidade.} Submeter um pedido num só ecrã. A interface tem de servir em portátil e em telemóvel.
+\item \textbf{Desempenho.} Pesquisa e listas em menos de 2 segundos com alguns milhares de pedidos.
+\item \textbf{Segurança.} Login, permissões por papel, palavras-passe com hash, e cuidado com injeção e XSS.
+\item \textbf{Rastreabilidade.} Mudanças de estado, prioridade e versão ficam com autor e data.
+\item \textbf{Privacidade.} Só os dados pessoais que fazem falta; alinhado com o RGPD.
+\item \textbf{Fiabilidade.} Se a IA ou um serviço externo cair, o resto do sistema continua.
+\item \textbf{Manutenção.} Módulos separados, testes automáticos e CI na \texttt{main}, como no contrato.
+\item \textbf{Crescimento.} Mais utilizadores e mais equipas sem ter de reescrever a aplicação.
+\item \textbf{Acessibilidade.} Contraste, teclado e textos alternativos nas imagens.
+\item \textbf{Idioma.} Interface em português; dá para acrescentar inglês mais tarde.
 \end{itemize}
 
 \section{Interfaces candidatas}
@@ -399,20 +396,20 @@ Todos & US-03, US-04, US-30 \\
 
 \section{Apresentação dos Sprints 1 e 2}
 
-A apresentação oral do Sprint 1 e a do Sprint 2 fazem-se juntas. É o mesmo produto e o mesmo tema. Não são dois trabalhos (combinado da equipa, não vem do enunciado).
+A oral do Sprint 1 e a do Sprint 2 vão juntas: mesmo produto, mesmo tema (combinado da equipa).
 
-Para o Sprint 1 já temos: produto, problema, papéis, sete áreas, personas, cenários, user stories com critérios, requisitos não funcionais e interfaces candidatas. Para o Sprint 2 ficam os wireframes e a escolha da arquitetura. Falta o levantamento com o Character.ai.
+No Sprint 1 cabem produto, problema, papéis, sete áreas, personas, cenários, user stories, RNF e interfaces. No Sprint 2 entram os wireframes e a arquitetura.
 
-\section{Pendente e limites}
+\section{O que ainda falta}
 
 \begin{itemize}
-\item \textbf{Character.ai.} Falta o levantamento. Quando houver, confirmar personas, cenários e histórias.
-\item \textbf{Validação pela equipa.} Ninguém além de quem escreveu leu este documento.
-\item \textbf{Prioridades.} São uma proposta. O Product Owner decide.
-\item \textbf{Escalas e números.} A escala de impacto e esforço, os tempos de resposta e os estados são valores propostos.
-\item \textbf{O enunciado.} A página 3 é um esquema do percurso da cadeira (SWEBOK v4 e SFIA 9), não uma lista de ecrãs. As datas do enunciado (21/09 a 02/10 e seguintes) não são as do grupo, que estão no contrato e no Jira.
-\item \textbf{Lab03.} O Smart Campus (\texttt{ENGENHARIA DE SOFTWARE.txt}) é o exercício da aula, usado só para o método. Nenhuma persona nem história dali entra aqui.
-\item \textbf{Terminologia.} O enunciado chama Team Captain ao Scrum Master. No contrato e na equipa continua Scrum Master.
+\item \textbf{Character.ai.} Feito a 17 de outubro. As versões revistas das personas, dos cenários e das histórias estão no Jira.
+\item \textbf{Leitura da equipa.} Até agora só quem escreveu é que leu.
+\item \textbf{Prioridades.} Proposta; o Product Owner manda na ordem.
+\item \textbf{Números.} Escala de impacto e esforço, tempos de resposta e estados ainda são rascunho.
+\item \textbf{Enunciado.} A página 3 é o percurso da cadeira (SWEBOK / SFIA), não ecrãs. As datas do PDF do professor não são as nossas (contrato e Jira).
+\item \textbf{Lab03.} O Smart Campus (\texttt{ENGENHARIA DE SOFTWARE.txt}) foi só o exercício de aula. Nada dali entra neste produto.
+\item \textbf{Nomes.} O enunciado diz Team Captain; nós dizemos Scrum Master, como no contrato.
 \end{itemize}
 
 \end{document}
