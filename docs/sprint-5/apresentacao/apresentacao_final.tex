@@ -74,7 +74,7 @@
   {\usebeamerfont{title}\inserttitle}\par\medskip
   {\large\color{cinza}\insertsubtitle}\par\vspace{2em}
   {\small Felipe Fogaça · João Vitor · Marcus Fernandes · Rui Machado · Tiago Pereira}\par\smallskip
-  {\small\color{cinza}\insertinstitute\quad·\quad\insertdate}
+  {\small\color{cinza}\insertinstitute\par\smallskip\insertdate}
   \vfill
 \end{frame}
 
@@ -93,9 +93,9 @@
 \fala{Rui}{35 s}
 \begin{frame}{Como trabalhámos}
   \begin{columns}[T]
-    \column{0.55\textwidth}
-    \footnotesize
-    \begin{tabularx}{\linewidth}{@{}l X l l@{}}
+    \column{0.6\textwidth}
+    \footnotesize\setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l l@{}}
       \toprule
       & \textbf{Datas} & \textbf{Product Owner} & \textbf{Scrum Master} \\
       \midrule
@@ -106,7 +106,7 @@
       5 & 17 nov a 11 dez & Rui & Tiago \\
       \bottomrule
     \end{tabularx}
-    \column{0.41\textwidth}
+    \column{0.37\textwidth}
     \small
     \begin{itemize}
       \item Scrum em cinco sprints; cada um foi Product Owner e Scrum Master uma vez.

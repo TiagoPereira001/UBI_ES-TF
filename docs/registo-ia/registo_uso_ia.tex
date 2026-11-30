@@ -58,7 +58,7 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{N}[1]{>{\raggedright\arraybackslash\sffamily\bfseries}p{#1}}
-\newcommand{\th}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+\renewcommand{\th}[1]{\textcolor{white}{\sffamily\bfseries #1}}
 
 \tcbset{
   caixa/.style={colback=white, colframe=azul, coltitle=white, colbacktitle=azul,
@@ -97,6 +97,10 @@
     \end{tabularx}
   \end{tcolorbox}%
 }
+
+% Um título de secção nunca fica sozinho no fundo da página.
+\usepackage{needspace}
+\preto\section{\needspace{7\baselineskip}}
 
 \begin{document}
 \thispagestyle{primeira}
@@ -390,7 +394,7 @@ Este ficheiro cumpre o que combinámos no Contrato de Equipa: dizer, de forma si
 \begin{itemize}
   \item Tudo o que a IA tenha influenciado naquilo que entregamos: texto, código, diagramas, requisitos, personas, testes.
   \item Em cada linha: a data, onde foi usada, a ferramenta, para quê e quem reviu o resultado.
-  \item Quando for código, juntamos a ligação para o \textit{pull request}.
+  \item Quando for código, juntamos os commits no cartão do Jira.
   \item Dúvidas pontuais e pesquisas que não mudaram nada no que entregamos não precisam de linha.
 \end{itemize}
 

@@ -61,7 +61,7 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{N}[1]{>{\raggedright\arraybackslash\sffamily\bfseries}p{#1}}
-\newcommand{\th}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+\renewcommand{\th}[1]{\textcolor{white}{\sffamily\bfseries #1}}
 
 % nome de botão ou menu do Jira
 \newcommand{\btn}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{azulclaro}{\sffamily\small\strut #1}}}
@@ -84,6 +84,10 @@
 }
 \newtcolorbox{codigo}{colback=black!4, colframe=black!25, boxrule=0.4pt, arc=2pt,
   left=8pt, right=8pt, top=4pt, bottom=4pt, fontupper=\ttfamily\small}
+
+% Um título de secção nunca fica sozinho no fundo da página.
+\usepackage{needspace}
+\preto\section{\needspace{7\baselineskip}}
 
 \begin{document}
 \thispagestyle{primeira}
