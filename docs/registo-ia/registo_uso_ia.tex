@@ -25,6 +25,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{tcolorbox}
+\usepackage{graphicx}
+\input{../comum/capa}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -103,17 +105,7 @@
 \preto\section{\needspace{7\baselineskip}}
 
 \begin{document}
-\thispagestyle{primeira}
-
-% ---------- cabeçalho do documento ----------
-\begin{tcolorbox}[colback=azul, colframe=azul, coltext=white, arc=3pt, boxrule=0pt,
-    left=16pt, right=16pt, top=14pt, bottom=14pt]
-  \sffamily
-  {\footnotesize\bfseries\MakeUppercase{Universidade da Beira Interior}}\\[2pt]
-  {\footnotesize Faculdade de Engenharia \textperiodcentered{} Departamento de Informática}\\[16pt]
-  {\fontsize{28}{32}\selectfont\bfseries Registo de Uso de IA}\\[4pt]
-  {\large Onde e para quê usamos IA no projeto \textperiodcentered{} Engenharia de Software 2026/27}
-\end{tcolorbox}
+\fazercapa{Registo de Uso de IA\\[0.4em]\large Onde e para quê usamos IA no projeto}{23 de novembro de 2026}
 
 Este ficheiro cumpre o que combinámos no Contrato de Equipa: dizer, de forma simples, onde e para quê usamos ferramentas de IA no projeto. Vamos atualizá-lo sempre que usarmos IA em algo novo. Está ligado no quadro Jira, na secção \textit{Artifacts}.
 
@@ -359,6 +351,14 @@ Este ficheiro cumpre o que combinámos no Contrato de Equipa: dizer, de forma si
   {Aspeto dos ecrãs e manual} % onde
   {Antigravity (Google)} % ferramenta
   {Percorreu os ecrãs no browser em duas larguras e fez a lista do que estava mal. Escreveu o manual e tirou as capturas (EDS-193), entregues ao João para rever e fazer commit.} % para quê
+  {} % revisto por (fica {} até alguém rever)
+  {} % data da revisão (fica {} até alguém rever)
+
+\entrada%
+  {24/11/2026} % data
+  {Revisão final do código e capas dos documentos} % onde
+  {Claude Code, Codex, Antigravity e Cursor} % ferramenta
+  {O Codex e o Antigravity procuraram erros no código e na aplicação. O Claude Code corrigiu o que se confirmou, com testes, e atualizou as dependências. O Cursor fez a capa comum dos documentos.} % para quê
   {} % revisto por (fica {} até alguém rever)
   {} % data da revisão (fica {} até alguém rever)
 
