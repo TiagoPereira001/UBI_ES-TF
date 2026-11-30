@@ -58,11 +58,11 @@ Verificado a 23 de novembro contra o `SE_Project.pdf` e o código.
 | Modelação: casos de uso, classes, atividades, sequência | Cumprido |
 | Mockups | Cumprido no Figma; os mockups 04, 05, 08 a 11 e 13 a 15 foram acertados a 23/11 com o que a aplicação mostra |
 | Programação e refactoring | Cumprido: três refactorings com o antes e o depois ([EDS-192](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-192)) |
-| Testes, integração e entrega contínuas | Cumprido: testes e CI; deploy automático no código ([EDS-196](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-196)), valida-se no push |
+| Testes, integração e entrega contínuas | Cumprido: testes e CI; deploy automático validado no CI, com as imagens públicas no ghcr.io ([EDS-196](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-196)) |
 
 ### O que só a equipa pode fechar
 
-Registos das cerimónias e das presenças (Sprints 1 a 5), acesso dos docentes ao Jira e os pushes de cada um com a sua conta.
+Registos das cerimónias e das presenças (Sprints 1 a 5) e acesso dos docentes ao Jira. Os pushes de cada um, com a sua conta, já estão feitos.
 
 ## Sprint backlog
 

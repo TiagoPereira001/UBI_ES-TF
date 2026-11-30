@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [Visão do produto →](01-produto/visao.md)
 
-Última atualização: 23 de novembro de 2026, Sprint 5.
+Última atualização: 30 de novembro de 2026, Sprint 5.
 
 Esta página diz onde o projeto está. Quem mexe no projeto (pessoa ou agente de IA) atualiza-a quando alguma coisa muda.
 
@@ -26,13 +26,14 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 - Sprint 4: oito ecrãs na API (01 a 07 e 12), priorização com IA, backlog, quadro, colaboração. Ver [desenho](04-arquitetura/desenho.md).
 - Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA com modelo local (Gemma 4 / LM Studio); deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
 - Diapositivos da apresentação final em `docs/entregaveis/sprint-5/apresentacao/`.
+- Todos fizeram push do seu módulo com a sua conta (Rui, Marcus, João, Felipe) e o CI ficou verde; as imagens Docker estão publicadas e públicas no ghcr.io. Versão `v1.0.0` fechada a 30 de novembro.
+- Manual de utilização em [manual](08-entrega/manual.md).
 
 ## Por fazer
 
 - Registos das cerimónias e das presenças (Sprints 1 a 5).
 - Confirmar o acesso dos docentes ao Jira.
-- Anexar o PDF do contrato ao [EDS-1](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-1).
-- Fechar a `v1.0.0` quando o código estiver na `main` e o CI verde.
+- Ensaiar a apresentação (máximo 5 minutos).
 
 ## Decisões em aberto
 
@@ -45,7 +46,7 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 | Trabalho do dia a dia | [Jira, projeto EDS](https://ubi-team-ebw5rr6y.atlassian.net/jira/software/projects/EDS/boards/3) |
 | Wireframes | [Figma](https://www.figma.com/design/VGH6pNIEVkvzY6QtVo8gcr), página Baixa Fidelidade |
 | Diagramas | [FigJam](https://www.figma.com/board/czxBO7U14mX4uEDGr29P41) |
-| Documentos entregues (PDF, LaTeX) | `docs/` |
+| Documentos entregues (PDF, LaTeX) | `docs/entregaveis/` |
 | Código | `backend/` e `frontend/` |
 | Esta documentação | `wiki/` |
 
