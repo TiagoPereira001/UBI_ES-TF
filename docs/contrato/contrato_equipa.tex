@@ -26,6 +26,7 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{tcolorbox}
+\usepackage{graphicx}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -67,18 +68,10 @@
     left=9pt, right=9pt, top=6pt, bottom=6pt}
 }
 
-\begin{document}
-\thispagestyle{primeira}
+\input{../comum/capa}
 
-% ---------- cabeçalho do documento ----------
-\begin{tcolorbox}[colback=azul, colframe=azul, coltext=white, arc=3pt, boxrule=0pt,
-    left=16pt, right=16pt, top=14pt, bottom=14pt]
-  \sffamily
-  {\footnotesize\bfseries\MakeUppercase{Universidade da Beira Interior}}\\[2pt]
-  {\footnotesize Faculdade de Engenharia \textperiodcentered{} Departamento de Informática}\\[16pt]
-  {\fontsize{28}{32}\selectfont\bfseries Contrato de Equipa}\\[4pt]
-  {\large Team Contract \textperiodcentered{} Engenharia de Software 2026/27}
-\end{tcolorbox}
+\begin{document}
+\fazercapa{Contrato de Equipa\\[0.4em]\large Team Contract \textperiodcentered{} Engenharia de Software 2026/27}{21 de setembro de 2026}
 
 Este contrato regista o que combinámos para trabalhar juntos no projeto de Engenharia de Software (cinco sprints a partir de 21 de setembro de 2026). É para evitar mal-entendidos, para cada um saber o que se espera de si e para termos um sítio a que recorrer quando houver dúvidas. Também está no Jira, na secção \textit{Team Contract}.
 

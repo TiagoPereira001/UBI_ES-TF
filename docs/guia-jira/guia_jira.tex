@@ -28,6 +28,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{tcolorbox}
+\usepackage{graphicx}
+\input{../comum/capa}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -90,17 +92,7 @@
 \preto\section{\needspace{7\baselineskip}}
 
 \begin{document}
-\thispagestyle{primeira}
-
-% ---------- cabeçalho do documento ----------
-\begin{tcolorbox}[colback=azul, colframe=azul, coltext=white, arc=3pt, boxrule=0pt,
-    left=16pt, right=16pt, top=14pt, bottom=14pt]
-  \sffamily
-  {\footnotesize\bfseries\MakeUppercase{Universidade da Beira Interior}}\\[2pt]
-  {\footnotesize Faculdade de Engenharia \textperiodcentered{} Departamento de Informática}\\[16pt]
-  {\fontsize{28}{32}\selectfont\bfseries Guia de Jira}\\[4pt]
-  {\large Como começar a usar o nosso Jira \textperiodcentered{} Engenharia de Software 2026/27}
-\end{tcolorbox}
+\fazercapa{Guia de Jira\\[0.4em]\large Como começar a usar o nosso Jira}{23 de novembro de 2026}
 
 O Jira da equipa já está montado. Este guia é para quem vai usá-lo todos os dias e nunca o tinha visto: como entrar, onde está cada coisa, o que fazer em cada situação e o que tem de ficar escrito lá para o Scrum contar na avaliação. Não precisas de ler tudo. Faz primeiro os «primeiros 15 minutos» e volta aqui sempre que tiveres uma dúvida.
 

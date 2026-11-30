@@ -20,8 +20,9 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{graphicx}
 
-\graphicspath{{imagens/}}
+\graphicspath{{imagens/}{../../comum/}{../comum/}}
 
 % ---------------------------------------------------------------- cores
 % As mesmas do aspeto da aplicação (parede, quadro, tinta e post-it).
@@ -68,15 +69,21 @@
 
 % ---------------------------------------------------------------- 1
 \fala{Rui}{10 s}
+% fundo branco, porque o logótipo da UBI tem fundo branco
+{\setbeamercolor{background canvas}{bg=white}
 \begin{frame}[plain]
+  \centering
   \vfill
+  \includegraphics[width=0.4\textwidth]{brasao-ubi.jpg}\\[0.8em]
   \postit{\atualizar{v1.0.0}}\par\bigskip
   {\usebeamerfont{title}\inserttitle}\par\medskip
-  {\large\color{cinza}\insertsubtitle}\par\vspace{2em}
-  {\small Felipe Fogaça · João Vitor · Marcus Fernandes · Rui Machado · Tiago Pereira}\par\smallskip
-  {\small\color{cinza}\insertinstitute\par\smallskip\insertdate}
+  {\large\color{cinza}\insertsubtitle}\par\vspace{1.2em}
+  {\small Felipe Fogaça --- 53394 · João Vitor --- 53396 · Marcus Fernandes --- 52822}\\[0.3em]
+  {\small Rui Machado --- 53867 · Tiago Pereira --- 55019}\par\smallskip
+  {\small\color{cinza}\insertdate}
   \vfill
 \end{frame}
+}
 
 % ---------------------------------------------------------------- 2
 \fala{Rui}{30 s}
@@ -201,8 +208,8 @@
     Em cada push, o GitHub Actions corre o ruff, os testes do servidor (falha abaixo de 90\,\% de cobertura), os testes do front-end e a build. \atualizar{Com tudo verde, publica as imagens Docker.}
     \column{0.46\textwidth}
     \cartao{\small
-      \atualizar{225} testes no servidor, \atualizar{77} no front-end\par
-      Cobertura: \atualizar{97\,\%}\par
+      \atualizar{225} testes no servidor, \atualizar{80} no front-end\par
+      Cobertura: \atualizar{96\,\%}\par
       Uma versão por sprint: \texttt{v0.3.0}, \texttt{v0.4.0}, \atualizar{\texttt{v1.0.0}}\par
       Usámos IA para programar (registo de uso de IA); quem faz o commit reviu e explica}
   \end{columns}
