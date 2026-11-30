@@ -1,105 +1,352 @@
-% Apresentação oral · 5 minutos · Overleaf: pdfLaTeX · Main: este ficheiro
+% Apresentacao final rapida e essencial (7 diapositivos, ~5-6 min)
+% Overleaf: Menu -> Compiler -> pdfLaTeX | Main document: sprint-5-apresentacao/apresentacao_final.tex
 
-\documentclass[aspectratio=169,12pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{lmodern}
+\fi
 \usepackage[portuguese]{babel}
-\usepackage{lmodern}
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\usepackage{tikz}
 
-\graphicspath{{imagens/}}
+\graphicspath{{imagens/}{sprint-5-apresentacao/imagens/}}
 
+% ---------- Paleta oficial do DESIGN.md ----------
 \definecolor{parede}{HTML}{ECEDE8}
-\definecolor{tinta}{HTML}{1F1F1C}
-\definecolor{cinza}{HTML}{6B6B66}
+\definecolor{painel}{HTML}{FBFBF8}
+\definecolor{borda}{HTML}{D8D9D1}
+\definecolor{tinta}{HTML}{1C1C1C}
+\definecolor{tinta2}{HTML}{45463F}
+\definecolor{cinza}{HTML}{6A6B64}
+\definecolor{amarelo}{HTML}{F2D64B}
+\definecolor{azul}{HTML}{BFD6EF}
+\definecolor{menta}{HTML}{9AD0C2}
+\definecolor{coral}{HTML}{E58A6B}
+\definecolor{vermelho}{HTML}{D0473D}
+\definecolor{fita}{HTML}{E6DCC0}
+\definecolor{neutro}{HTML}{E3E3DC}
 
+\newcommand{\sep}{\,\ensuremath{\cdot}\,}
+
+% ---------- Tema Beamer limpo ----------
 \setbeamertemplate{navigation symbols}{}
 \setbeamercolor{background canvas}{bg=parede}
 \setbeamercolor{normal text}{fg=tinta}
 \setbeamercolor{frametitle}{fg=tinta}
-\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
-\setbeamertemplate{itemize item}{\textcolor{tinta}{\rule[0.35ex]{0.6ex}{0.6ex}}}
+\setbeamercolor{framesubtitle}{fg=cinza}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize}
+\setbeamertemplate{itemize item}{\textcolor{vermelho}{\rule[0.25ex]{0.48ex}{0.48ex}}}
+\setlength{\leftmargini}{1.05em}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
 
-\newcommand{\quem}{}
-\newcommand{\fala}[2]{\renewcommand{\quem}{#1 · #2}}
+\newcommand{\etiqueta}{}
+\newcommand{\tempo}{}
+\newcommand{\secinfo}[2]{\renewcommand{\etiqueta}{#1}\renewcommand{\tempo}{#2}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.12cm}
+  \noindent{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}%
+  \hfill{\tiny\colorbox{fita}{\strut\hspace{0.3em}\textbf{\color{tinta}\etiqueta}\hspace{0.3em}}}%
+  \ifx\insertframesubtitle\empty\else
+    \\[-0.02cm]{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}%
+  \fi
+  \vspace{0.08cm}\hrule height 0.5pt \color{borda}
+}
+
 \setbeamertemplate{footline}{%
-  \hfill{\footnotesize\color{cinza}\quem\quad\insertframenumber/\inserttotalframenumber}\hspace{1em}\vskip0.6em}
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.72\paperwidth,ht=1.8ex,dp=0.9ex,leftskip=0.55cm]{}%
+      {\tiny\color{cinza}Pedidos e Roadmap \sep Engenharia de Software \sep UBI 2026/27 \sep \texttt{v1.0.0}}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.28\paperwidth,ht=1.8ex,dp=0.9ex,rightskip=0.55cm]{}%
+      \hfill{\tiny\color{cinza}\textbf{\tempo}\quad\textbar\quad\textbf{\insertframenumber/\inserttotalframenumber}}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ---------- Caixas reutilizaveis ----------
+\newtcolorbox{ficha}[2][vermelho]{%
+  colback=painel,
+  colframe=borda,
+  boxrule=0.55pt,
+  arc=2pt,
+  before skip=1pt,
+  after skip=2.5pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  before upper={\textbf{\footnotesize\color{tinta}#2}\par\vspace{1.5pt}{\color{#1}\hrule height 1.1pt}\par\vspace{3pt}}
+}
+
+\newtcolorbox{postit}[2][amarelo]{%
+  colback=#1,
+  colframe=borda,
+  boxrule=0.45pt,
+  arc=0pt,
+  before skip=2pt,
+  after skip=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fontupper=\scriptsize\color{tinta2},
+  before upper={\textbf{\color{tinta}#2}\par\vspace{1pt}}
+}
+
+\newcommand{\badge}[2]{\colorbox{#1}{\strut\hspace{0.3em}\scriptsize\textbf{\color{tinta}#2}\hspace{0.3em}}}
+\newcommand{\imgframe}[2]{%
+  \begin{tcolorbox}[colback=painel,colframe=borda,boxrule=0.55pt,arc=2pt,before skip=0pt,after skip=2pt,left=2pt,right=2pt,top=2pt,bottom=2pt,halign=center]
+    \includegraphics[#1]{#2}
+  \end{tcolorbox}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
 
-% Título
-\fala{Rui}{15 s}
+% ============================================================================
+% SLIDE 1 — CAPA
+% ============================================================================
 {\setbeamercolor{background canvas}{bg=white}
 \begin{frame}[plain]
-\centering\vspace{1.2em}
-\includegraphics[width=0.32\textwidth]{brasao-ubi.jpg}\\[0.8em]
-{\LARGE\bfseries Pedidos e Roadmap}\\[0.4em]
-{\large\color{cinza}Apresentação final · \texttt{v1.0.0}}\\[1em]
-{\small Felipe · João · Marcus · Rui · Tiago}\\[0.3em]
-{\small\color{cinza}Engenharia de Software · UBI · 11 dez 2026}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[tinta]   (current page.north west) rectangle ([yshift=-0.30cm]current page.north east);
+  \fill[amarelo] ([xshift=-0.35cm,yshift=-0.30cm]current page.north east) rectangle ([yshift=-2.04cm]current page.north east);
+  \fill[azul]    ([xshift=-0.35cm,yshift=-2.04cm]current page.north east) rectangle ([yshift=-3.78cm]current page.north east);
+  \fill[menta]   ([xshift=-0.35cm,yshift=-3.78cm]current page.north east) rectangle ([yshift=-5.52cm]current page.north east);
+  \fill[coral]   ([xshift=-0.35cm,yshift=-5.52cm]current page.north east) rectangle ([yshift=-7.26cm]current page.north east);
+  \fill[fita]    ([xshift=-0.35cm,yshift=-7.26cm]current page.north east) rectangle (current page.south east);
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\hspace{0.2cm}\includegraphics[height=1.25cm]{brasao-ubi.jpg}\\[0.4cm]
+\hspace{0.2cm}\badge{fita}{APRESENTAÇÃO FINAL \sep v1.0.0}\\[0.28cm]
+\hspace{0.2cm}{\fontsize{26}{30}\selectfont\bfseries\color{tinta} Pedidos e Roadmap}\\[0.14cm]
+\hspace{0.2cm}{\normalsize\color{tinta2} Feature Request \& Product Roadmap Management System}\\[0.24cm]
+\hspace{0.2cm}{\color{vermelho}\rule{13.4cm}{1.4pt}}\\[0.28cm]
+\hspace{0.2cm}\badge{menta}{Django REST 5.2}\hspace{0.12cm}\badge{azul}{React 18}\hspace{0.12cm}\badge{fita}{PostgreSQL 16}\hspace{0.12cm}\badge{neutro}{Docker}\hspace{0.12cm}\badge{amarelo}{IA Local \sep Gemma 4}\hspace{0.12cm}\badge{menta}{305 testes \sep 96\%}\\[0.48cm]
+\hspace{0.2cm}{\scriptsize\bfseries Felipe Fogaça (53394) \sep João Vitor (53396) \sep Marcus Fernandes (52822) \sep Rui Machado (53867) \sep Tiago Pereira (55019)}\\[0.14cm]
+\hspace{0.2cm}{\scriptsize\color{cinza} Engenharia de Software \sep UBI 2026/27 \sep Docentes: Nuno Pombo e Carlos Cunha \sep 11 dez 2026}
 \end{frame}}
 
-% O que é
-\fala{Rui}{40 s}
-\begin{frame}{O que é}
-\begin{itemize}
-  \item Sistema do enunciado: pedidos de funcionalidades e roadmap.
-  \item Clientes pedem e votam; a equipa prioriza, planeia e mede.
-  \item React + Django + PostgreSQL, tudo em Docker.
-\end{itemize}
-\end{frame}
+% ============================================================================
+% SLIDE 2 — PRODUTO & ENGENHARIA DE REQUISITOS (T03 & T04)
+% ============================================================================
+\secinfo{PRODUTO \& REQUISITOS \sep T03 \& T04}{\textasciitilde{}0:55}
+\begin{frame}[t]{Produto e Engenharia de Requisitos}{Das entrevistas no Character.ai até 14 ecrãs ligados à API nas 7 áreas do enunciado}
+\begin{center}
+  \vspace{-0.12cm}
+  \badge{fita}{Character.ai} $\rightarrow$
+  \badge{azul}{5 Personas} $\rightarrow$
+  \badge{neutro}{6 Cenários} $\rightarrow$
+  \badge{amarelo}{29 User Stories} $\rightarrow$
+  \badge{menta}{15 Wireframes Figma}
+  \vspace{-0.04cm}
+\end{center}
 
-% Método
-\fala{Rui}{50 s}
-\begin{frame}{Como trabalhámos}
-\begin{itemize}
-  \item 5 sprints Scrum · cada um foi Product Owner e Scrum Master.
-  \item Jira · Character.ai · Figma · GitHub.
-  \item Sprint 5: fechámos as 7 áreas e a \texttt{v1.0.0}.
-\end{itemize}
-\end{frame}
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.48\textwidth}
+  \begin{ficha}[vermelho]{Âmbito funcional (7 áreas \sep 14 ecrãs na API)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{1.2pt}\setlength\parskip{0pt}
+      \item \textbf{Clientes (Sofia):} pedidos (com aviso de parecidos), votos anónimos e estado.
+      \item \textbf{Produto (Marta, Ricardo):} triagem, priorização (Fibonacci + IA opcional), backlog, roadmap e US.
+      \item \textbf{Equipa e Gestão (Diogo, Helena):} quadro de sprint, rastreabilidade, métricas e carga.
+    \end{itemize}
+  \end{ficha}
+  \begin{ficha}[azul]{Requisitos Não Funcionais (ISO/IEC 25010 \sep T04)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{1.2pt}\setlength\parskip{0pt}
+      \item \textbf{Fiabilidade:} IA com fallback local ($<10$\,s); decisão sempre humana (\textit{Automação vs Controlo}).
+      \item \textbf{Segurança e Privacidade:} hash de passwords, papéis no servidor (403) e votos anónimos.
+      \item \textbf{Manutenibilidade:} CI em cada push com cobertura $\ge 90\%$ (96\%).
+    \end{itemize}
+  \end{ficha}
 
-% Entrega
-\fala{Tiago}{50 s}
-\begin{frame}{O que entregámos}
-\begin{itemize}
-  \item 14 ecrãs na API (o enunciado pede 8).
-  \item 7 áreas: pedidos, priorização, backlog, roadmap, requisitos, colaboração, métricas.
-  \item IA local (Gemma 4) · 225+80 testes · CI e Docker.
-\end{itemize}
-\vspace{0.5em}
-\centering
-\includegraphics[height=0.36\textheight,keepaspectratio]{ecra-05-priorizacao.png}
-\end{frame}
-
-% Divisão
-\fala{Tiago}{45 s}
-\begin{frame}{Quem fez o quê (Sprint 5)}
-\begin{itemize}
-  \item \textbf{Rui} --- roadmap e releases
-  \item \textbf{Marcus} --- user stories e rastreabilidade
-  \item \textbf{João} --- espaço de equipa, refactoring, manual
-  \item \textbf{Felipe} --- métricas e carga
-  \item \textbf{Tiago} --- IA local, versões, deploy
-\end{itemize}
-\end{frame}
-
-% Fecho
-\fala{Tiago}{40 s}
-\begin{frame}{Fecho}
-\begin{columns}[c]
-\column{0.48\textwidth}
-\centering
-\includegraphics[height=0.45\textheight,keepaspectratio]{ecra-08-roadmap.png}\\
-{\footnotesize Roadmap}
-\column{0.48\textwidth}
-\centering
-\includegraphics[height=0.45\textheight,keepaspectratio]{ecra-14-dashboard.png}\\
-{\footnotesize Dashboard}
+  \column{0.50\textwidth}
+  \imgframe{width=0.98\linewidth,height=4.35cm,keepaspectratio}{ecra-02-pedidos.png}
+  \centering{\tiny\itshape\color{cinza} Ecrã 02 -- Lista de pedidos: pesquisa, filtros por estado/categoria e estética de quadro Scrum.}
 \end{columns}
-\vspace{0.8em}
-\centering{\Large\bfseries Obrigado. Perguntas?}
+\end{frame}
+
+% ============================================================================
+% SLIDE 3 — PROCESSO: AGILE & SCRUM (T02)
+% ============================================================================
+\secinfo{PROCESSO \sep T02 (SCRUM)}{\textasciitilde{}0:45}
+\begin{frame}[t]{Processo iterativo e incremental com Scrum}{Equipa auto-organizada de 5 elementos, rotação de PO/SM e entregas incrementais}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l l l l Y@{}}
+  \rowcolor{tinta}\textcolor{white}{\textbf{Sprint}} & \textcolor{white}{\textbf{Datas}} & \textcolor{white}{\textbf{Product Owner}} & \textcolor{white}{\textbf{Scrum Master}} & \textcolor{white}{\textbf{Incremento entregue}} \\
+  \rowcolor{painel}\textbf{S1} & 21 set--14 out & Tiago Pereira & Rui Machado & Contrato, Jira, visão do produto, 1.\textsuperscript{a} proposta de personas e US \\
+  \rowcolor{neutro}\textbf{S2} & 12--23 out & Felipe Fogaça & João Vitor & Entrevistas Character.ai, 29 US revistas, 15 wireframes Figma \\
+  \rowcolor{painel}\textbf{S3} & 23--26 out & João Vitor & Marcus Fernandes & NFRs, arquitetura, UML, base do código, CI e Docker (\texttt{v0.3.0}) \\
+  \rowcolor{neutro}\textbf{S4} & 2--16 nov & Marcus Fernandes & Felipe Fogaça & 8 ecrãs na API, priorização IA, backlog, quadro, Ruff (\texttt{v0.4.0}) \\
+  \rowcolor{painel}\textbf{S5} & 17 nov--11 dez & Rui Machado & Tiago Pereira & 7 áreas (14 ecrãs), IA local Gemma 4, refactoring, CD (\texttt{v1.0.0}) \\
+\end{tabularx}
+
+\vspace{0.25cm}
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.49\textwidth}
+  \begin{ficha}[azul]{Gestão Scrum (T02 \sep C1)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2pt}\setlength\parskip{0pt}
+      \item \textbf{Dimensão ideal (5--8):} 5 elementos certificados (\textit{Certiprof SFPC}), rotação completa de PO e SM.
+      \item \textbf{Jira:} Product/Sprint Backlog (63 pts no S5), estimação relativa em Fibonacci (1--13) e cerimónias.
+    \end{itemize}
+  \end{ficha}
+
+  \column{0.49\textwidth}
+  \begin{ficha}[menta]{Práticas técnicas ágeis (T02)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2pt}\setlength\parskip{0pt}
+      \item \textbf{Git em \texttt{main}:} push individual por conta, revisão por pares e \textit{Conventional Commits}.
+      \item \textbf{Automação:} testes em cada cartão e tags/releases no fecho de sprint (\texttt{v0.3.0} $\rightarrow$ \texttt{v1.0.0}).
+    \end{itemize}
+  \end{ficha}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 4 — MODELACAO UML & MDRE (T05, T07, T08)
+% ============================================================================
+\secinfo{MODELAÇÃO \sep T05, T07 \& T08}{\textasciitilde{}0:50}
+\begin{frame}[t]{MDRE e Modelação UML nas 4 perspetivas}{Modelos em Mermaid e FigJam para reduzir ambiguidade e manter rastreabilidade até ao código}
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.37\textwidth}
+  \begin{ficha}[azul]{4 perspetivas aplicadas}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2.2pt}\setlength\parskip{0pt}
+      \item \textbf{Interação (T07):} Casos de Uso por persona (2a--2e) e Sequência (submissão + IA).
+      \item \textbf{Processo (T07):} Atividades da triagem de pedidos.
+      \item \textbf{Comportamento (T08):} Máquina de Estados do \texttt{Pedido} (7 estados US-12).
+      \item \textbf{Estrutura (T08):} Classes por persona (8a--8e) e Modelo de Dados.
+    \end{itemize}
+  \end{ficha}
+  \begin{postit}[azul]{Consistência MDRE (T05)}
+    Os 7 estados (\textit{Novo, Em análise, Aprovado, Rejeitado, Em desenvolvimento, Em revisão, Concluído}) são idênticos no Jira, UML, API e UI.
+  \end{postit}
+
+  \column{0.23\textwidth}
+  \imgframe{width=0.95\linewidth,height=5.0cm,keepaspectratio}{diagrama-06-estados.png}
+  \centering{\tiny\textbf{Estados do Pedido (US-12)}}
+
+  \column{0.38\textwidth}
+  \imgframe{width=0.97\linewidth,height=5.0cm,keepaspectratio}{diagrama-03-sequencia-ia.png}
+  \centering{\tiny\textbf{Sequência: Sugestão e fallback da IA}}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 5 — ARQUITETURA & DECISOES (T06)
+% ============================================================================
+\secinfo{ARQUITETURA \sep T06}{\textasciitilde{}0:55}
+\begin{frame}[t]{Arquitetura de software e decisões (ADRs)}{Monólito modular, cliente-servidor REST em camadas e trade-offs documentados (D1--D9)}
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.52\textwidth}
+  \imgframe{width=0.98\linewidth,height=4.85cm,keepaspectratio}{diagrama-01-arquitetura.png}
+  \centering{\tiny\itshape\color{cinza} React (SPA) $\leftrightarrow$ Django REST (8 módulos + \texttt{ia/}) $\leftrightarrow$ PostgreSQL em 3 contentores Docker.}
+
+  \column{0.46\textwidth}
+  \begin{ficha}[vermelho]{Decisões e trade-offs essenciais (T06)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{3.2pt}\setlength\parskip{0pt}
+      \item \textbf{D1 \sep Monólito Modular (vs Microserviços):} menos complexidade operacional, 1 deploy e fronteiras limpas por módulo para 5 pessoas.
+      \item \textbf{3 camadas por módulo:} \texttt{api.py} (HTTP) $\rightarrow$ \texttt{servicos.py} (regras) $\rightarrow$ \texttt{models.py} (dados), sem ciclos.
+      \item \textbf{D2/D3 \sep REST + SQL:} HTTP/JSON; PostgreSQL (Docker) para dados relacionais partilhados, SQLite na CI.
+      \item \textbf{D4/D8/D9 \sep Substituibilidade:} adaptador \texttt{ia/cliente.py} (Gemma 4 local $\rightarrow$ Gemini/Claude $\rightarrow$ regra local).
+    \end{itemize}
+  \end{ficha}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 6 — PADROES, REFACTORING & QUALITY GATES (T08 & T09)
+% ============================================================================
+\secinfo{QUALIDADE \& REFACTORING \sep T08 \& T09}{\textasciitilde{}0:55}
+\begin{frame}[t]{Padrões, Refactoring e Quality Gates (CI/CD)}{Código sustentável, eliminação de code smells (EDS-192) e pipeline Shift-Left no GitHub Actions}
+\begin{center}
+  \vspace{-0.12cm}
+  \badge{fita}{1. Push $\rightarrow$ main} $\rightarrow$
+  \badge{azul}{2. Lint (Ruff)} $\rightarrow$
+  \badge{menta}{3. 225+80 Testes \sep Gate $\ge 90\%$ (96\%)} $\rightarrow$
+  \badge{amarelo}{4. CD Docker (\texttt{ghcr.io})}
+  \vspace{-0.02cm}
+\end{center}
+
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.49\textwidth}
+  \begin{ficha}[azul]{Padrões de desenho e Refactoring (T08 / T09)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2.5pt}\setlength\parskip{0pt}
+      \item \textbf{Padrões:} Service Layer (\texttt{servicos.py}), Observer (Django Signals em \texttt{colaboracao/sinais.py}), Adapter+Fallback (\texttt{ia/}) e Rule Table (\texttt{QUEM\_PODE}).
+      \item \textbf{Duplicated Code (EDS-192):} centralização em \texttt{config/erros.py} (400/403), \texttt{exigir\_papel} (5 módulos) e guarda de release.
+      \item \textbf{Duplicação back/front:} API envia \texttt{pode\_mudar\_para} (remove regras repetidas no React).
+      \item \textbf{Dead Code:} remoção da permissão obsoleta \texttt{GerePedidos}.
+    \end{itemize}
+  \end{ficha}
+
+  \column{0.49\textwidth}
+  \begin{ficha}[menta]{Testes automáticos e Quality Gates (T09)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2.2pt}\setlength\parskip{0pt}
+      \item \textbf{225 testes back-end (96\% cobertura):} regras de negócio, permissões (403), votos anónimos, CSRF e IA com mocks.
+      \item \textbf{80 testes front-end:} os 15 ecrãs e cliente único \texttt{api.js}.
+      \item \textbf{Shift-Left:} Ruff + testes correm em cada push; cobertura $<90\%$ bloqueia a publicação de imagens Docker.
+    \end{itemize}
+  \end{ficha}
+  \begin{postit}[neutro]{Portabilidade (Docker Compose)}
+    \raggedright\texttt{docker compose up --build} levanta \texttt{db}, \texttt{backend} e \texttt{frontend} em \texttt{http://localhost:5173}.
+  \end{postit}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 7 — PRODUTO ENTREGUE, EQUIPA & DEMO
+% ============================================================================
+\secinfo{ENTREGA v1.0.0 \& DEMO}{\textasciitilde{}0:45}
+\begin{frame}[t]{Produto entregue (\texttt{v1.0.0}), equipa e demonstração}{Divisão vertical por módulo no Sprint 5 e aplicação pronta a demonstrar}
+\begin{columns}[T,totalwidth=\textwidth]
+  \column{0.58\textwidth}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \column{0.49\linewidth}
+    \imgframe{width=0.98\linewidth,height=2.2cm,keepaspectratio}{ecra-05-priorizacao.png}
+    \centering{\tiny\textbf{05 -- Priorização + IA}}\\[0.1cm]
+    \imgframe{width=0.98\linewidth,height=2.2cm,keepaspectratio}{ecra-08-roadmap.png}
+    \centering{\tiny\textbf{08 -- Roadmap \& Releases}}
+
+    \column{0.49\linewidth}
+    \imgframe{width=0.98\linewidth,height=2.2cm,keepaspectratio}{ecra-07-quadro.png}
+    \centering{\tiny\textbf{07 -- Quadro de Sprint}}\\[0.1cm]
+    \imgframe{width=0.98\linewidth,height=2.2cm,keepaspectratio}{ecra-14-dashboard.png}
+    \centering{\tiny\textbf{14 -- Dashboard de Métricas}}
+  \end{columns}
+
+  \column{0.40\textwidth}
+  \begin{ficha}[amarelo]{Divisão no Sprint 5 (63 pts)}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{1.4pt}\setlength\parskip{0pt}
+      \item \textbf{Rui (PO):} roadmap, releases e milestones (08, 09).
+      \item \textbf{Marcus:} user stories IA e rastreabilidade (10, 11).
+      \item \textbf{João:} espaço de equipa, refactoring e manual (13).
+      \item \textbf{Felipe:} métricas e carga das equipas (14, 15).
+      \item \textbf{Tiago (SM):} IA Gemma 4, versões, CI/CD e \texttt{v1.0.0}.
+    \end{itemize}
+  \end{ficha}
+  \begin{tcolorbox}[colback=tinta,colframe=tinta,arc=3pt,before skip=2pt,after skip=0pt,left=6pt,right=6pt,top=6pt,bottom=6pt,halign=center]
+    {\large\bfseries\color{white} Obrigado! Perguntas?}\\[0.25em]
+    {\tiny\color{amarelo} \texttt{docker compose up --build}}\\[-0.1em]
+    {\tiny\color{neutro} Conta demo: \texttt{ricardo} / \texttt{ricardo123}}
+  \end{tcolorbox}
+\end{columns}
 \end{frame}
 
 \end{document}

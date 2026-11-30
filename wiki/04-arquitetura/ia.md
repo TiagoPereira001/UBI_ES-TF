@@ -17,7 +17,7 @@ ecrã 05 (Priorização)  ──►  priorizacao/ia.py  ──►  ia/cliente.py
 | Peça | O que faz |
 |---|---|
 | `backend/ia/cliente.py` | Escolhe o serviço e devolve a resposta já em JSON. É o único sítio que sabe que serviços existem. |
-| `backend/ia/lmstudio.py` | Faz o pedido ao modelo local no LM Studio, com o esquema JSON da resposta. Só aceita endereços do próprio computador. |
+| `backend/ia/lmstudio.py` | Faz o pedido ao modelo local (Ollama no Docker ou LM Studio), com o esquema JSON da resposta. Só aceita endereços locais / contentor `ollama`. |
 | `backend/ia/gemini.py` | Faz o pedido ao Gemini pela API REST, só com a biblioteca padrão do Python. A chave vai num cabeçalho, nunca no endereço. |
 | `backend/ia/claude.py` | Faz o pedido ao Claude pelo pacote `anthropic`, com saída estruturada. |
 | `backend/priorizacao/ia.py` | Monta o pedido (instruções, dados dos pedidos e esquema da resposta), valida a resposta e, se alguma coisa falhar, usa a regra local. |
@@ -30,24 +30,32 @@ Qualquer módulo que precise de IA faz o mesmo que a priorização: chama `pedir
 | Variável definida | Serviço |
 |---|---|
 | Nenhuma | Nenhum: regra local, sem rede e sem custos |
-| `LMSTUDIO_URL` | Gemma 4 no LM Studio, no próprio computador (é o que usamos) |
+| `LMSTUDIO_URL` | Gemma 4 local (Ollama no Docker ou LM Studio no computador) |
 | `GEMINI_API_KEY` | Gemini |
 | `ANTHROPIC_API_KEY` | Claude |
 | Várias | O local, depois o Gemini, depois o Claude. `IA_FORNECEDOR` obriga a um deles |
 
-O modelo de cada serviço também se escolhe por variável: `LMSTUDIO_MODELO` (por omissão `google/gemma-4-e4b`), `GEMINI_MODELO` e `IA_MODELO` (por omissão `claude-opus-5-5`).
+O modelo de cada serviço também se escolhe por variável: `LMSTUDIO_MODELO` (por omissão `google/gemma-4-e4b`; com Ollama no Compose: `gemma4:e4b`), `GEMINI_MODELO` e `IA_MODELO` (por omissão `claude-opus-5-5`).
 
-## Usar o Gemma 4 no LM Studio
+## Usar o Gemma 4 automático (recomendado)
 
-Não precisa de chave e os dados não saem do computador ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)).
+Não precisa de chave, nem de LM Studio, nem de `.env`. O comando principal sobe o Ollama, descarrega o `gemma4:e4b` e liga o back-end sozinho ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)):
+
+```bash
+./ligar.sh
+```
+
+A primeira vez descarrega cerca de 10 GB para o volume `ollama` (nas seguintes já está lá). Entrar como `ricardo`, pedir a sugestão: o post-it diz "Sugestão feita pelo Gemma 4 (local)". Em Mac com Docker Desktop a inferência costuma ser mais lenta do que no LM Studio (lá o modelo usa a Metal do computador); o limite sobe para 120 s.
+
+## Usar o Gemma 4 no LM Studio (alternativa, mais rápida no Mac)
 
 1. Instalar o [LM Studio](https://lmstudio.ai) (no macOS, `brew install --cask lm-studio`) e abri-lo uma vez.
-2. Descarregar o modelo (cerca de 7 GB): `~/.lmstudio/bin/lms get google/gemma-4-e4b`. É o mesmo Gemma 4 E4B que o Ollama tem como `gemma4`; escolhemos este tamanho porque cabe num computador com 16 GB.
+2. Descarregar o modelo (cerca de 7 GB): `~/.lmstudio/bin/lms get google/gemma-4-e4b`. É o mesmo Gemma 4 E4B que o Ollama tem como `gemma4:e4b`.
 3. Ligar o servidor, só no próprio computador: `~/.lmstudio/bin/lms server start --port 1234 --bind 127.0.0.1`.
 4. No `.env` da raiz: `LMSTUDIO_URL=http://host.docker.internal:1234` (sem Docker, `http://localhost:1234`).
-5. `docker compose up --build`, entrar como `ricardo` e pedir a sugestão. O post-it diz "Sugestão feita pelo Gemma 4 (local, no LM Studio)".
+5. `./ligar.sh --sem-ia` (usa o LM Studio no computador em vez do Ollama no Docker).
 
-Num Mac M1 Pro com 16 GB, a primeira sugestão demorou 35 segundos (o modelo ainda não estava carregado) e as seguintes 4 a 7. Por isso o limite é de 60 segundos (`LMSTUDIO_TEMPO_LIMITE`). O servidor só aceita endereços locais em `LMSTUDIO_URL`.
+Num Mac M1 Pro com 16 GB, a primeira sugestão demorou 35 segundos (o modelo ainda não estava carregado) e as seguintes 4 a 7. Por isso o limite é de 60 segundos (`LMSTUDIO_TEMPO_LIMITE`). O servidor só aceita endereços locais (ou o contentor `ollama`) em `LMSTUDIO_URL`.
 
 ## Segurança das chaves
 
@@ -68,7 +76,7 @@ Para o Gemini usamos por omissão o `gemini-3.5-flash-lite`: é o modelo mais ba
    GEMINI_API_KEY=a-chave-que-a-google-deu
    ```
 
-3. Arrancar como sempre: `docker compose up --build`. O Docker lê o `.env` e passa a chave ao contentor `backend`.
+3. Arrancar como sempre: `./ligar.sh` (ou `./ligar.sh --sem-ia` se não quiseres o Ollama). O Docker lê o `.env` e passa a chave ao contentor `backend`.
 4. Entrar como `ricardo` (Product Owner), abrir a Priorização e carregar em **Pedir sugestão da IA**. O post-it diz "Sugestão feita pelo Gemini (Google)". Se disser "regra local", a chave não chegou ou o serviço falhou; o motivo aparece no terminal do back-end.
 
 Sem Docker, basta exportar a variável no terminal antes do `runserver`: `export GEMINI_API_KEY=...`.

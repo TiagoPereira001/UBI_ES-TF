@@ -1,8 +1,9 @@
-"""Modelo local (Gemma 4) no LM Studio, pela API compatível com a da OpenAI. Só a biblioteca padrão do Python.
+"""Modelo local (Gemma 4) pela API compatível com a da OpenAI. Só a biblioteca padrão do Python.
 
-Corre no computador da equipa: não precisa de chave e os dados não saem daqui. Por isso só se aceitam
-endereços locais em LMSTUDIO_URL. Se no LM Studio se ligar a autenticação, o token vai em
-LMSTUDIO_API_KEY (no .env) e segue só no cabeçalho.
+Pode ser o LM Studio no computador ou o Ollama num contentor Docker (`docker-compose.ia.yml`).
+Não precisa de chave e os dados não saem daqui. Por isso só se aceitam endereços locais (ou o
+nome do contentor `ollama` na rede Docker) em LMSTUDIO_URL. Se no LM Studio se ligar a
+autenticação, o token vai em LMSTUDIO_API_KEY (no .env) e segue só no cabeçalho.
 """
 
 import json
@@ -14,15 +15,16 @@ from django.conf import settings
 
 from .erros import RespostaInvalida
 
-# host.docker.internal é o próprio computador, visto de dentro de um contentor.
-LOCAIS = {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
+# host.docker.internal = o computador, visto de dentro de um contentor.
+# ollama = contentor do docker-compose.ia.yml, na mesma rede.
+LOCAIS = {"localhost", "127.0.0.1", "::1", "host.docker.internal", "ollama"}
 
 # Sem proxies: com um proxy configurado, o pedido (e o token) podiam sair do computador.
 _abrir = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
 
 
 def disponivel():
-    """Indica se o LM Studio local está acessível."""
+    """Indica se o servidor local (LM Studio ou Ollama) está configurado com um endereço aceite."""
     endereco = urlsplit(settings.LMSTUDIO_URL)
     return endereco.scheme == "http" and endereco.hostname in LOCAIS
 

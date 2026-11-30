@@ -1,7 +1,8 @@
-# O projeto inteiro em Docker, com um comando:  docker compose up --build
+# Comando principal:  ./ligar.sh  (abre Docker se preciso, sobe app + IA, abre o browser)
 # Front-end em http://localhost:5173, API em http://localhost:8000/api/
-# Três contentores na mesma rede: base de dados (PostgreSQL), back-end (Django) e front-end (React).
+# Contentores na mesma rede: base de dados (PostgreSQL), back-end (Django) e front-end (React).
 # O código está montado nos contentores: ao guardar um ficheiro, o servidor recarrega sozinho.
+# IA (Ollama + Gemma 4): incluída no ./ligar.sh via docker-compose.ia.yml
 
 services:
   db:

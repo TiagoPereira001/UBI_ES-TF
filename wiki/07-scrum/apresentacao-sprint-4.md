@@ -4,7 +4,7 @@
 
 Falam o Product Owner (Marcus) e o Scrum Master (Felipe). Os outros três estão presentes para responder sobre o módulo que fizeram. O cartão é o [EDS-183](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-183).
 
-Antes de começar: `docker compose down -v` e depois `docker compose up --build`, para os dados de exemplo virem limpos (três pedidos aprovados, um backlog e o Sprint 4 por começar).
+Antes de começar: `docker compose down -v` e depois `./ligar.sh`, para os dados de exemplo virem limpos (três pedidos aprovados, um backlog e o Sprint 4 por começar).
 
 | # | Parte | Quem | Tempo | O que mostrar |
 |---|---|---|---|---|

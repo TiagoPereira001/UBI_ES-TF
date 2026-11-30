@@ -20,8 +20,8 @@ backend/
     api.py           endpoints /api/priorizacao/
     tests/           testes das regras, da IA (sem a chamar) e da API
   ia/                ligação aos serviços de IA; ver 04-arquitetura/ia.md
-    cliente.py       escolhe LM Studio (Gemma 4), Gemini ou Claude e devolve JSON
-    lmstudio.py      modelo local (Gemma 4) no LM Studio
+    cliente.py       escolhe modelo local (Gemma 4), Gemini ou Claude e devolve JSON
+    lmstudio.py      modelo local (Gemma 4: Ollama no Docker ou LM Studio)
     gemini.py        Gemini (Google), pela API REST
     claude.py        Claude (Anthropic), pelo pacote anthropic
     tests/           testes da escolha do serviço sem chamar a rede

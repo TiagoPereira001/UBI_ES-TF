@@ -2,29 +2,36 @@
 
 [Índice](../README.md) · [← Estados e atividades](../05-modelacao/estados-e-atividades.md) · [Estrutura do código →](estrutura.md)
 
-## Com Docker (a forma mais simples)
+## Comando principal: `./ligar.sh`
 
-Só precisas do Docker Desktop aberto. Na pasta do repositório:
+Na pasta do repositório:
 
 ```bash
-docker compose up --build
+./ligar.sh
 ```
 
-O `docker-compose.yml` levanta o projeto inteiro, em três contentores na mesma rede:
+Abre o Docker Desktop se for preciso, sobe a app e a IA local (Ollama + Gemma 4) e abre o browser em http://localhost:5173.
+
+| Opção | O que faz |
+|---|---|
+| `./ligar.sh` | App + IA automática |
+| `./ligar.sh --sem-ia` | Só a app (regra local; ou LM Studio / chave no `.env`) |
+| `./ligar.sh --parar` | Para os contentores |
+
+Contentores na mesma rede:
 
 | Contentor | O que é | Endereço |
 |---|---|---|
 | `db` | PostgreSQL 16 | só dentro da rede do Docker |
 | `backend` | Django com a API | http://localhost:8000/api/ |
 | `frontend` | React (Vite) | http://localhost:5173 |
+| `ollama` | Gemma 4 local (com `./ligar.sh`) | só dentro da rede; porta 11434 no computador |
 
-Cada contentor chega aos outros pelo nome (`db`, `backend`). Ao arrancar, o back-end espera que o PostgreSQL esteja pronto, prepara a base de dados e cria os dados de exemplo. Os dados ficam num volume, por isso não se perdem ao parar.
+Cada contentor chega aos outros pelo nome (`db`, `backend`, `ollama`). Ao arrancar, o back-end espera que o PostgreSQL esteja pronto, prepara a base de dados e cria os dados de exemplo. Os dados ficam num volume. O código está montado: ao guardar um ficheiro em `backend/` ou `frontend/`, o servidor recarrega sozinho.
 
-O código está montado dentro dos contentores: quando se guarda um ficheiro em `backend/` ou `frontend/`, o servidor recarrega sozinho e não é preciso reconstruir.
-
-- Parar: `Ctrl+C`, ou `docker compose down` noutro terminal.
-- Recomeçar do zero, com a base de dados limpa: `docker compose down -v` e depois `docker compose up --build`.
-- Só é preciso `--build` outra vez quando mudam as dependências (`requirements.txt` ou `package.json`).
+- Parar: `Ctrl+C`, ou `./ligar.sh --parar` noutro terminal.
+- Recomeçar do zero (base limpa): `docker compose down -v` e depois `./ligar.sh`.
+- A primeira vez com IA descarrega ~10 GB do modelo para o volume `ollama`. Detalhe em [IA no sistema](../04-arquitetura/ia.md).
 
 Com os contentores a correr, noutro terminal:
 

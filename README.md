@@ -57,22 +57,24 @@ Catorze ecrãs além do login falam com a API (02 a 15): pedidos, priorização,
 
 ## Como correr
 
-O projeto corre todo em Docker. Só é preciso ter o Docker Desktop aberto e, na pasta do projeto:
+Na pasta do projeto:
 
 ```bash
-docker compose up --build
+./ligar.sh
 ```
 
-Sobem três contentores na mesma rede: a base de dados (PostgreSQL), o back-end (Django) e o front-end (React). Depois abre-se **http://localhost:5173**. O código está montado nos contentores, por isso ao guardar um ficheiro a aplicação recarrega sozinha.
+É o comando principal. Abre o Docker Desktop se for preciso, sobe a app e a IA local (Ollama + Gemma 4) e abre **http://localhost:5173**. Opções: `./ligar.sh --sem-ia` (só a app) e `./ligar.sh --parar`.
 
-Para parar usa-se `Ctrl+C`, e `docker compose down -v` apaga a base de dados para recomeçar do zero. Os testes também correm dentro dos contentores:
+Sobem a base de dados (PostgreSQL), o back-end (Django), o front-end (React) e, por omissão, o Ollama. O código está montado nos contentores: ao guardar um ficheiro a aplicação recarrega sozinha. `Ctrl+C` para; `./ligar.sh --parar` também. `docker compose down -v` apaga a base de dados para recomeçar do zero.
+
+Testes (com a app a correr):
 
 ```bash
 docker compose exec backend python manage.py test
 docker compose exec frontend npm test
 ```
 
-Ao arrancar são criadas contas de teste, uma por papel. A palavra-passe é o nome seguido de `123`:
+Contas de teste (palavra-passe = nome + `123`):
 
 | Utilizador | Palavra-passe | Papel |
 |---|---|---|
@@ -83,13 +85,9 @@ Ao arrancar são criadas contas de teste, uma por papel. A palavra-passe é o no
 | `helena` | `helena123` | Gestor de projeto |
 | `admin` | `admin123` | Administrador (painel em `/admin/`) |
 
-São contas só para desenvolvimento.
+A sugestão de prioridade usa o Gemma 4 local (já ligado pelo `./ligar.sh`). Alternativas: LM Studio no computador, ou Gemini/Claude com chave no `.env` (nunca vai para o Git). Sem modelo, usa a regra local. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
 
-A sugestão de prioridade usa primeiro o modelo local (Gemma 4 no LM Studio, se estiver a correr). Também pode usar Gemini ou Claude se houver chave no `.env` (que nunca vai para o Git). Sem modelo nem chave, usa uma regra local e a aplicação funciona na mesma. Ver [IA no sistema](wiki/04-arquitetura/ia.md).
-
-Como se usa cada ecrã, por papel, está no [manual de utilizador](wiki/08-entrega/manual.md).
-
-Para correr sem Docker (com SQLite) e para mais comandos, ver [como correr](wiki/06-codigo/como-correr.md) e [testes](wiki/06-codigo/testes.md).
+Manual por ecrã: [manual de utilizador](wiki/08-entrega/manual.md). Detalhe e correr sem Docker: [como correr](wiki/06-codigo/como-correr.md) e [testes](wiki/06-codigo/testes.md).
 
 ## Arquitetura
 

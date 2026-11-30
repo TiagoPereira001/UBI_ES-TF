@@ -2,7 +2,7 @@
 
 from unittest import mock
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from backlog.tests.base import Dados
 from ia import cliente as servico_ia
@@ -64,6 +64,7 @@ class ComIA(Dados, TestCase):
         self.assertEqual(fonte, "modelo local")
         self.assertEqual(len(propostas), 2)
 
+    @override_settings(IA_FORNECEDOR="", LMSTUDIO_URL="")
     @mock.patch.dict("os.environ", {}, clear=True)
     def test_sem_chave_usa_o_modelo_local_sem_avisos(self):
         with self.assertNoLogs("requisitos.gerar", level="WARNING"):

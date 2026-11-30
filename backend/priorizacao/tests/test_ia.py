@@ -2,7 +2,7 @@
 
 from unittest import mock
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 from ia import cliente as servico_ia
 from priorizacao import ia
@@ -55,6 +55,7 @@ class ComIA(SimpleTestCase):
 
 
 class SemChave(SimpleTestCase):
+    @override_settings(IA_FORNECEDOR="", LMSTUDIO_URL="")
     @mock.patch.dict("os.environ", {}, clear=True)
     def test_sem_chave_usa_a_regra_local_sem_avisos(self):
         with self.assertNoLogs("priorizacao.ia", level="WARNING"):

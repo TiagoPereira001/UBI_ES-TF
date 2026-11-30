@@ -12,7 +12,7 @@ const PAPEIS = {
 
 // Quem fez a sugestão da IA, com o nome que o servidor devolve em "servico".
 export const SERVICOS_IA = {
-  lmstudio: "Gemma 4 (local, no LM Studio)",
+  lmstudio: "Gemma 4 (local)",
   gemini: "Gemini (Google)",
   claude: "Claude (Anthropic)",
 };

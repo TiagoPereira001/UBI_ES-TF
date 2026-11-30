@@ -102,6 +102,7 @@ class LMStudio(SimpleTestCase):
         for url, aceite in [
             ("http://host.docker.internal:1234", True),
             ("http://127.0.0.1:1234", True),
+            ("http://ollama:11434", True),
             ("", False),
             ("https://exemplo.com", False),
             ("http://localhost.exemplo.com:1234", False),

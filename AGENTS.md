@@ -7,7 +7,7 @@ Regras para quem trabalha neste repositório, seja uma pessoa da equipa ou um ag
 1. Lê o [estado atual](wiki/currentstate.md): o que está feito e o que falta (entrega `v1.0.0` fechada a 30/11).
 2. Abre o cartão do Jira da tarefa. O trabalho só começa a partir de um cartão.
 3. Se a tarefa for de código, lê [como correr](wiki/06-codigo/como-correr.md) e a [estrutura do código](wiki/06-codigo/estrutura.md).
-4. **Tudo corre em Docker.** Não uses Node/Python no host como caminho principal, salvo pedido explícito.
+4. **Tudo corre em Docker.** O comando principal é `./ligar.sh`. Não uses Node/Python no host como caminho principal, salvo pedido explícito.
 
 ## O projeto em duas linhas
 
@@ -16,8 +16,7 @@ Sistema de gestão de pedidos de funcionalidades e roadmap (o produto do enuncia
 ## Comandos
 
 ```bash
-# o projeto inteiro (PostgreSQL, back-end e front-end) em Docker
-docker compose up --build
+./ligar.sh                                          # comando principal: Docker + app + IA
 docker compose exec backend python manage.py test
 docker compose exec frontend npm test
 ```

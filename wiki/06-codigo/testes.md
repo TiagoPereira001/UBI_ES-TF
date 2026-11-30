@@ -4,7 +4,7 @@
 
 ## Correr
 
-Com Docker (ver [como correr](como-correr.md)):
+Com Docker, depois de `./ligar.sh` (ver [como correr](como-correr.md)):
 
 ```bash
 docker compose exec backend python manage.py test

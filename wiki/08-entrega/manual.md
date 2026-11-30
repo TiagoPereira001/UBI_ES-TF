@@ -2,7 +2,9 @@
 
 [Índice](../README.md) · [← Apresentação final](../07-scrum/apresentacao-sprint-5.md)
 
-Guia curto do sistema de gestão de pedidos de funcionalidades e roadmap, organizado por papel. A palavra-passe de cada conta de teste é o nome seguido de `123` (por exemplo, `sofia123`) (ver [Como correr o projeto](../06-codigo/como-correr.md)).
+Guia curto do sistema de gestão de pedidos de funcionalidades e roadmap, organizado por papel. A palavra-passe de cada conta de teste é o nome seguido de `123` (por exemplo, `sofia123`).
+
+Para abrir a aplicação: `./ligar.sh` (ver [Como correr o projeto](../06-codigo/como-correr.md)).
 
 ## Primeiros passos (todos os papéis)
 
