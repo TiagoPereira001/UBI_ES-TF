@@ -1,3 +1,4 @@
+/* Utilitário: formatos.test.js. */
 import { describe, expect, it } from "vitest";
 import { iniciais, nomeDoPapel, quando } from "../componentes/formatos.js";
 

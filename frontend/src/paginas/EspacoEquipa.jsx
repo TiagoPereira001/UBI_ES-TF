@@ -1,3 +1,4 @@
+/* Ecrã: EspacoEquipa. */
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Cabecalho from "../componentes/Cabecalho.jsx";

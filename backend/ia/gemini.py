@@ -16,6 +16,7 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generate
 
 
 def disponivel():
+    """disponivel."""
     return bool(os.environ.get("GEMINI_API_KEY"))
 
 

@@ -1,3 +1,4 @@
+"""Painel de administração do módulo pedidos."""
 from django.contrib import admin
 
 from .models import Categoria, Etiqueta, MudancaEstado, Pedido, VersaoPedido, Voto

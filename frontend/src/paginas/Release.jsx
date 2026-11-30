@@ -1,3 +1,4 @@
+/* Ecrã: Release. */
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, ESTADOS } from "../api.js";

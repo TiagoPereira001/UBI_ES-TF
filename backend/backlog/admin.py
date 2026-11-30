@@ -1,3 +1,4 @@
+"""Painel de administração do módulo backlog."""
 from django.contrib import admin
 
 from .models import Equipa, ItemBacklog, Sprint

@@ -1,3 +1,4 @@
+"""Serializers do módulo roadmap."""
 from rest_framework import serializers
 
 from . import servicos

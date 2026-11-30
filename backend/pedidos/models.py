@@ -1,3 +1,4 @@
+"""Modelos do módulo pedidos."""
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -25,6 +26,7 @@ class Origem(models.TextChoices):
 
 
 class Categoria(models.Model):
+    """Nome da categoria de um pedido."""
     nome = models.CharField(max_length=60, unique=True)
 
     class Meta:
@@ -47,6 +49,7 @@ class Etiqueta(models.Model):
 
 
 class Pedido(models.Model):
+    """Pedido de funcionalidade submetido por um cliente."""
     titulo = models.CharField(max_length=120)
     descricao = models.TextField()
     categoria = models.ForeignKey(Categoria, on_delete=models.PROTECT, related_name="pedidos")
@@ -65,6 +68,7 @@ class Pedido(models.Model):
 
 
 class Voto(models.Model):
+    """Voto de um utilizador num pedido (US-07)."""
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="votos")
     utilizador = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="votos")
     criado_em = models.DateTimeField(auto_now_add=True)

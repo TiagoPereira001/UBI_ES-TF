@@ -1,3 +1,4 @@
+"""Serializers do módulo backlog."""
 from rest_framework import serializers
 
 from pedidos import servicos as regras_pedidos

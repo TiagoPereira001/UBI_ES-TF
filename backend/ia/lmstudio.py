@@ -22,11 +22,13 @@ _abrir = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
 
 
 def disponivel():
+    """disponivel."""
     endereco = urlsplit(settings.LMSTUDIO_URL)
     return endereco.scheme == "http" and endereco.hostname in LOCAIS
 
 
 def pedir(instrucoes, texto, esquema):
+    """pedir."""
     cabecalhos = {"Content-Type": "application/json"}
     if os.environ.get("LMSTUDIO_API_KEY"):
         cabecalhos["Authorization"] = f"Bearer {os.environ['LMSTUDIO_API_KEY']}"

@@ -1,3 +1,4 @@
+"""Painel de administração do módulo colaboracao."""
 from django.contrib import admin
 
 from .models import Comentario, MembroEquipa, MensagemEquipa, Notificacao, Preferencias

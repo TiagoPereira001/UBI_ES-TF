@@ -1,3 +1,5 @@
+/* Título e subtítulo comuns a cada ecrã. */
+
 // Topo de cada ecrã, como nos mockups: título a marcador, uma linha de contexto e as ações à direita.
 export default function Cabecalho({ titulo, sub, children }) {
   return (

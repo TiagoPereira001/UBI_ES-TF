@@ -1,3 +1,4 @@
+"""Serializers do módulo colaboracao."""
 from rest_framework import serializers
 
 from .models import Comentario, MensagemEquipa, Notificacao, Preferencias

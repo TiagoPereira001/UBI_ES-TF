@@ -1,3 +1,4 @@
+/* Ecrã: Pedidos. */
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, ESTADOS } from "../api.js";

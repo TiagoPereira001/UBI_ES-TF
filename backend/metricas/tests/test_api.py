@@ -1,3 +1,4 @@
+"""Testes do módulo metricas."""
 from django.test import TestCase
 
 from backlog.tests.base import Dados

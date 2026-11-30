@@ -1,3 +1,4 @@
+/* Ecrã: BoasVindas. */
 import { Link } from "react-router-dom";
 
 const PASSOS = [

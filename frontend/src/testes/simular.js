@@ -1,3 +1,4 @@
+/* Utilitário: simular.js. */
 import { vi } from "vitest";
 
 // Substitui o fetch: cada teste diz o que a API responde a cada caminho.

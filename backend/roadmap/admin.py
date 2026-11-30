@@ -1,3 +1,4 @@
+"""Painel de administração do módulo roadmap."""
 from django.contrib import admin
 
 from .models import Dependencia, Milestone, Release

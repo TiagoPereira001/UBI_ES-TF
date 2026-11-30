@@ -1,3 +1,4 @@
+/* Ecrã: DetalhePedido. */
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, ESTADOS } from "../api.js";

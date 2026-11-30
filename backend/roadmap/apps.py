@@ -1,3 +1,4 @@
+"""Configuração Django do módulo roadmap."""
 from django.apps import AppConfig
 
 

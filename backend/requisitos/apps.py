@@ -1,3 +1,4 @@
+"""Configuração Django do módulo requisitos."""
 from django.apps import AppConfig
 
 

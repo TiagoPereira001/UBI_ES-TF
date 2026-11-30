@@ -1,3 +1,4 @@
+"""Testes do módulo contas."""
 from rest_framework.test import APITestCase
 
 from contas.models import Papel, Utilizador

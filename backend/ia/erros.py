@@ -1,3 +1,4 @@
+"""Erros da pasta de IA."""
 class SemIA(Exception):
     """Não há nenhum serviço de IA configurado."""
 

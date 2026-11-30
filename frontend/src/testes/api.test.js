@@ -1,3 +1,4 @@
+/* Utilitário: api.test.js. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api.js";
 

@@ -55,6 +55,7 @@ ESQUEMA = {
 
 @dataclass
 class Sugestao:
+    """Estrutura devolvida pela IA com ordem sugerida."""
     pedido_id: int
     nivel: str
     razao: str
@@ -125,4 +126,5 @@ def sugerir(itens):
 
 
 def como_dict(sugestao):
+    """como dict."""
     return asdict(sugestao)

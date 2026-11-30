@@ -1,3 +1,4 @@
+"""Rotas URL do módulo priorizacao."""
 from django.urls import path
 
 from . import api

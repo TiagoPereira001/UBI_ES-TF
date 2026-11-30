@@ -1,3 +1,4 @@
+"""Painel de administração do módulo priorizacao."""
 from django.contrib import admin
 
 from .models import AlteracaoOrdem, Estimativa

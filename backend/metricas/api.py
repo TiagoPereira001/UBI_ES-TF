@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo metricas."""
 import csv
 
 from django.http import HttpResponse

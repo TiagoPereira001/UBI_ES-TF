@@ -1,3 +1,4 @@
+"""Rotas URL do módulo pedidos."""
 from django.urls import path
 
 from . import api

@@ -1,3 +1,4 @@
+"""Configuração Django do módulo colaboracao."""
 from django.apps import AppConfig
 
 

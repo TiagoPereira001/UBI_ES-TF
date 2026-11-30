@@ -1,3 +1,4 @@
+"""Configuração Django do módulo pedidos."""
 from django.apps import AppConfig
 
 

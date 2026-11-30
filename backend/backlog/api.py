@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo backlog."""
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -19,10 +20,12 @@ from .serializers import (
 
 
 def itens(lista, request):
+    """Itens do sprint para o quadro Kanban."""
     return ItemSerializer(lista, many=True, context={"request": request}).data
 
 
 class EquipaLista(generics.ListAPIView):
+    """Lista das equipas de desenvolvimento."""
     permission_classes = []
     queryset = Equipa.objects.all()
     serializer_class = EquipaSerializer
@@ -44,6 +47,7 @@ class ProductBacklog(APIView):
 
 
 class AtribuirEquipa(APIView):
+    """Atribui um pedido do backlog a uma equipa."""
     permission_classes = [IsAuthenticated]
 
     def patch(self, request, pedido):
@@ -98,12 +102,14 @@ class SprintLista(generics.ListAPIView):
 
 
 def detalhe_do_sprint(sprint, request):
+    """Detalhe serializado de um sprint."""
     dados = SprintSerializer(sprint).data
     dados["itens"] = itens(sprint.itens.select_related("pedido__estimativa", "equipa"), request)
     return dados
 
 
 class SprintDetalhe(APIView):
+    """Detalhe de um sprint e itens que tem."""
     def get(self, request, pk):
         return Response(detalhe_do_sprint(generics.get_object_or_404(Sprint, pk=pk), request))
 
@@ -129,6 +135,7 @@ class ItensDoSprint(APIView):
 
 
 class ComecarSprint(APIView):
+    """Passa o sprint de planeado para em curso."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
@@ -138,6 +145,7 @@ class ComecarSprint(APIView):
 
 
 class FecharSprint(APIView):
+    """Fecha o sprint e arquiva o trabalho."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):

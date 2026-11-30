@@ -1,3 +1,4 @@
+"""Testes do módulo colaboracao."""
 from django.test import TestCase
 
 from backlog import servicos as backlog

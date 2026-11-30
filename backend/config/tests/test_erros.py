@@ -1,3 +1,4 @@
+"""Testes do módulo config."""
 from unittest.mock import patch
 
 from rest_framework.exceptions import ValidationError

@@ -1,3 +1,4 @@
+"""Serializers do módulo priorizacao."""
 from rest_framework import serializers
 
 from .models import ESFORCOS, AlteracaoOrdem, Impacto

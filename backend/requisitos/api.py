@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo requisitos."""
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -62,6 +63,7 @@ class Rastreabilidade(APIView):
 
 
 class LigacoesDaHistoria(APIView):
+    """Liga commits ou PRs a uma user story."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):

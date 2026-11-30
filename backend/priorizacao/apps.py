@@ -1,3 +1,4 @@
+"""Configuração Django do módulo priorizacao."""
 from django.apps import AppConfig
 
 

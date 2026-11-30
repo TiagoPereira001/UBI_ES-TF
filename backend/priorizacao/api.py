@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo priorizacao."""
 from django.conf import settings
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -21,6 +22,7 @@ def capacidade_do_pedido(request):
 
 
 def resposta_da_lista(request):
+    """Monta a lista ordenada para o ecrã de priorização."""
     capacidade = capacidade_do_pedido(request)
     itens, aviso = servicos.lista(request.query_params.get("ordem", "manual"), capacidade)
     return {

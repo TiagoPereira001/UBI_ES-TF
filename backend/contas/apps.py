@@ -1,3 +1,4 @@
+"""Configuração Django do módulo contas."""
 from django.apps import AppConfig
 
 

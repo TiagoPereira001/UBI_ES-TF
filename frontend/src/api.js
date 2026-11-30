@@ -1,10 +1,14 @@
+/* Cliente HTTP único para chamar a API do servidor. */
+
 // Única porta de saída para o servidor. Os ecrãs não chamam fetch diretamente.
 
+/** Lê um cookie pelo nome (CSRF). */
 function lerCookie(nome) {
   const par = document.cookie.split("; ").find((c) => c.startsWith(nome + "="));
   return par ? decodeURIComponent(par.split("=")[1]) : "";
 }
 
+/** Faz o pedido HTTP à API e devolve JSON (ou lança erro). */
 async function enviar(caminho, { metodo = "GET", corpo } = {}) {
   const resposta = await fetch("/api" + caminho, {
     method: metodo,
@@ -28,6 +32,7 @@ async function enviar(caminho, { metodo = "GET", corpo } = {}) {
 // Um duplo clique pede a mesma alteração duas vezes: a segunda fica à espera da primeira em vez de a repetir.
 const aDecorrer = new Map();
 
+/** Evita pedidos iguais em paralelo (duplo clique). */
 function pedir(caminho, opcoes = {}) {
   if (!opcoes.metodo) return enviar(caminho);
   const chave = JSON.stringify([caminho, opcoes]);

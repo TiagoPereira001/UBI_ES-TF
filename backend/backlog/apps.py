@@ -1,3 +1,4 @@
+"""Configuração Django do módulo backlog."""
 from django.apps import AppConfig
 
 

@@ -1,3 +1,4 @@
+"""Rotas URL do módulo colaboracao."""
 from django.urls import path
 
 from . import api

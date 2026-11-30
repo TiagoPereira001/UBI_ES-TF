@@ -25,7 +25,8 @@ O Sprint 4 fechou a 16 de novembro com a apresentação e a versão `v0.4.0`.
 - Testes e CI (ruff, cobertura mínima 90 %). Números: 225 no servidor, 80 no front-end, cobertura 96 %.
 - Sprint 4: oito ecrãs na API (01 a 07 e 12), priorização com IA, backlog, quadro, colaboração. Ver [desenho](04-arquitetura/desenho.md).
 - Sprint 5: ecrãs 08 a 11 e 13 a 15 na API; edição e versões (US-03); roadmap com milestones e dependências; requisitos e rastreabilidade; espaço de equipa; métricas e carga; IA com modelo local (Gemma 4 / LM Studio); deploy no workflow. Ver [Sprint 5](07-scrum/sprint-5.md).
-- Apresentação final em LaTeX (Beamer) em `docs/entregaveis/sprint-5/apresentacao/`: pasta autocontida para Overleaf, PDF compilado e validado; ~4 min 40 s.
+- Apresentação final em LaTeX (Beamer) em `docs/entregaveis/sprint-5/apresentacao/`: **6 diapositivos**, ~4 min, pasta autocontida para Overleaf, PDF compilado.
+- Código documentado: cabeçalhos nos módulos e docstrings curtas nas funções/classes principais.
 - Todos fizeram push do seu módulo com a sua conta (Rui, Marcus, João, Felipe); documentos finais e auditoria na `main`; CI verde; imagens Docker públicas no ghcr.io.
 - Release [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) publicada a 30 de novembro.
 - Manual de utilização em [manual](08-entrega/manual.md).

@@ -1,3 +1,4 @@
+/* Rotas e menu da aplicação React. */
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Icone from "./componentes/Icone.jsx";

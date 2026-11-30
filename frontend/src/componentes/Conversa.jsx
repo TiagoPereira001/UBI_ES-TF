@@ -1,3 +1,4 @@
+/* Componente: Conversa. */
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Icone from "./Icone.jsx";

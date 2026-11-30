@@ -1,8 +1,10 @@
+"""Modelos do módulo contas."""
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
 class Papel(models.TextChoices):
+    """Papéis possíveis na plataforma (PO, PM, dev, cliente)."""
     CLIENTE = "cliente", "Cliente"
     PRODUCT_MANAGER = "product_manager", "Product manager"
     PRODUCT_OWNER = "product_owner", "Product Owner"

@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo pedidos."""
 from django.db.models import Count, Q
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -18,6 +19,7 @@ from .serializers import (
 
 
 def pedidos_com_votos():
+    """Pedidos com contagem de votos para listagens."""
     return (
         Pedido.objects.select_related("autor", "categoria")
         .prefetch_related("etiquetas", "votos")
@@ -27,17 +29,20 @@ def pedidos_com_votos():
 
 
 def detalhe(pk, request):
+    """Dados serializados de um pedido para a API."""
     pedido = pedidos_com_votos().prefetch_related("historico__autor").get(pk=pk)
     return PedidoDetalheSerializer(pedido, context={"request": request}).data
 
 
 class CategoriaLista(generics.ListAPIView):
+    """Lista de categorias para formulários e filtros."""
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
     pagination_class = None
 
 
 class EtiquetaLista(APIView):
+    """Lista de etiquetas já usadas nos pedidos."""
     permission_classes = []
 
     def get(self, request):
@@ -80,6 +85,7 @@ class PedidoLista(generics.ListCreateAPIView):
 
 
 class PedidoDetalhe(APIView):
+    """Lê ou edita um pedido (ecrã de detalhe)."""
     permission_classes = []
 
     def get(self, request, pk):
@@ -129,6 +135,7 @@ class Parecidos(APIView):
 
 
 class Votar(APIView):
+    """Alterna o voto do utilizador num pedido."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):

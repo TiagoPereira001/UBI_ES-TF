@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo contas."""
 from django.contrib.auth import authenticate, login, logout
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -22,6 +23,7 @@ class EuView(APIView):
 
 
 class RegistarView(APIView):
+    """Cria uma conta nova."""
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -33,6 +35,7 @@ class RegistarView(APIView):
 
 
 class EntrarView(APIView):
+    """Inicia sessão com nome e palavra-passe."""
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -49,6 +52,7 @@ class EntrarView(APIView):
 
 
 class SairView(APIView):
+    """Termina a sessão atual."""
     def post(self, request):
         logout(request)
         return Response(status=status.HTTP_204_NO_CONTENT)

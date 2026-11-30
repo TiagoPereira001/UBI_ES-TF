@@ -1,3 +1,4 @@
+"""Código do módulo backlog: base.py."""
 from datetime import date
 
 from backlog import servicos

@@ -28,6 +28,7 @@ def pedidos_com_historias():
 
 
 def propor(*, pedido, autor):
+    """propor."""
     exigir_papel(autor, {Papel.PRODUCT_OWNER}, "Só o Product Owner pode gerar user stories.")
     _aprovado(pedido)
     return gerar.propor(pedido)
@@ -51,6 +52,7 @@ def aceitar(*, pedido, autor, texto, criterios, origem=Origem.MANUAL):
 
 @transaction.atomic
 def marcar_criterio(*, criterio, autor, cumprido):
+    """marcar criterio."""
     exigir_papel(autor, {Papel.PRODUCT_OWNER}, "Só o Product Owner pode marcar critérios.")
     criterio.cumprido = cumprido
     criterio.save(update_fields=["cumprido"])

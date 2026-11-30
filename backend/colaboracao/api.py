@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo colaboracao."""
 from django.contrib.auth import get_user_model
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -77,6 +78,7 @@ class Notificacoes(APIView):
 
 
 class MarcarLidas(APIView):
+    """Marca notificações como lidas."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -95,6 +97,7 @@ class PreferenciasView(APIView):
         return Response(PreferenciasSerializer(servicos.preferencias(request.user)).data)
 
     def put(self, request):
+        """put."""
         entrada = PreferenciasSerializer(servicos.preferencias(request.user), data=request.data)
         entrada.is_valid(raise_exception=True)
         entrada.save()
@@ -102,6 +105,7 @@ class PreferenciasView(APIView):
 
 
 def espaco(equipa, utilizador):
+    """Dados do espaço colaborativo de uma equipa."""
     return {
         "equipa": {"id": equipa.id, "nome": equipa.nome},
         "membros": MembroSerializer(servicos.membros(equipa), many=True).data,
@@ -120,6 +124,7 @@ class EspacoEquipa(APIView):
 
 
 class MensagensEquipa(APIView):
+    """Publica uma mensagem no espaço da equipa."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
@@ -129,6 +134,7 @@ class MensagensEquipa(APIView):
 
 
 class MembrosEquipa(APIView):
+    """Adiciona um membro ao espaço da equipa."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):

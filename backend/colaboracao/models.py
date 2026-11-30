@@ -1,3 +1,4 @@
+"""Modelos do módulo colaboracao."""
 from django.conf import settings
 from django.db import models
 
@@ -21,6 +22,7 @@ class Comentario(models.Model):
 
 
 class TipoNotificacao(models.TextChoices):
+    """Tipos de notificação que a app pode gerar."""
     ESTADO = "estado", "Mudança de estado"
     MENCAO = "mencao", "Menção"
     COMENTARIO = "comentario", "Comentário"
@@ -59,6 +61,7 @@ class Preferencias(models.Model):
     }
 
     def quer(self, tipo):
+        """quer."""
         return getattr(self, self.QUER[tipo])
 
     def __str__(self):

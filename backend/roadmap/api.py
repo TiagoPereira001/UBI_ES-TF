@@ -1,3 +1,4 @@
+"""Endpoints HTTP do módulo roadmap."""
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -43,6 +44,7 @@ class Roadmap(APIView):
 
 
 class ReleaseDetalhe(APIView):
+    """Detalhe de uma release do roadmap."""
     def get(self, request, pk):
         release = generics.get_object_or_404(servicos.roadmap(), pk=pk)
         return Response(ReleaseDetalheSerializer(release).data)
@@ -71,6 +73,7 @@ class PedidosDaRelease(APIView):
 
 
 class LancarRelease(APIView):
+    """Marca uma release como lançada."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
@@ -80,6 +83,7 @@ class LancarRelease(APIView):
 
 
 class MilestoneLista(APIView):
+    """Lista e cria milestones no roadmap."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -102,6 +106,7 @@ class MilestoneLista(APIView):
 
 
 class MilestoneDetalhe(APIView):
+    """Edita ou apaga um milestone."""
     permission_classes = [IsAuthenticated]
 
     def patch(self, request, pk):
@@ -132,6 +137,7 @@ class MilestoneDetalhe(APIView):
 
 
 class PedidosDoMilestone(APIView):
+    """Associa ou remove pedidos num milestone."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request, pk):
@@ -152,6 +158,7 @@ class PedidosDoMilestone(APIView):
 
 
 class DependenciaLista(APIView):
+    """Cria dependências entre pedidos."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -167,6 +174,7 @@ class DependenciaLista(APIView):
 
 
 class DependenciaDetalhe(APIView):
+    """Remove uma dependência entre pedidos."""
     permission_classes = [IsAuthenticated]
 
     def delete(self, request, pk):

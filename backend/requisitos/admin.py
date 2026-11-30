@@ -1,3 +1,4 @@
+"""Painel de administração do módulo requisitos."""
 from django.contrib import admin
 
 from .models import Criterio, Ligacao, UserStory

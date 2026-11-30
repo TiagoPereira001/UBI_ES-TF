@@ -1,3 +1,4 @@
+"""Código do módulo priorizacao: base.py."""
 from contas.models import Papel, Utilizador
 from pedidos import servicos as pedidos
 from pedidos.models import Categoria, Estado

@@ -1,3 +1,4 @@
+"""Modelos do módulo backlog."""
 from django.db import models
 
 from pedidos.models import Pedido
@@ -17,6 +18,7 @@ class Equipa(models.Model):
 
 
 class EstadoSprint(models.TextChoices):
+    """Estados possíveis de um sprint."""
     PLANEADO = "planeado", "Planeado"
     EM_CURSO = "em_curso", "Em curso"
     FECHADO = "fechado", "Fechado"

@@ -1,3 +1,5 @@
+/* Formatação de datas, nomes e papéis para a interface. */
+
 // Pequenas regras de apresentação usadas em vários ecrãs.
 
 const PAPEIS = {

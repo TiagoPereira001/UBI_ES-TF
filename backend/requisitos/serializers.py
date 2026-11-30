@@ -1,3 +1,4 @@
+"""Serializers do módulo requisitos."""
 from django.core.validators import URLValidator
 from rest_framework import serializers
 

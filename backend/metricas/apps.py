@@ -1,3 +1,4 @@
+"""Configuração Django do módulo metricas."""
 from django.apps import AppConfig
 
 
