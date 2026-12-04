@@ -25,10 +25,12 @@ INSTRUCOES = (
     "És o assistente de priorização de uma equipa de produto. Recebes uma lista de pedidos de "
     "funcionalidades em JSON, cada um com id, título, votos dos utilizadores, impacto (1 baixo, "
     "2 médio, 3 alto ou null se não estimado) e esforço em pontos (null se não estimado). "
-    "Sugere a prioridade de cada pedido (alta, média ou baixa) e devolve-os pela ordem em que os "
-    "farias. Para cada um, escreve a razão numa frase curta em português de Portugal, a partir "
-    "dos dados (por exemplo: 'esforço baixo para o valor que traz'). Não inventes dados que não "
-    "estão na lista e inclui todos os pedidos recebidos, uma só vez."
+    "Sugere a prioridade de cada pedido (alta, média ou baixa). A lista tem de sair nesta ordem "
+    "obrigatória: primeiro todos os de prioridade alta, depois todos os de média, por fim todos "
+    "os de baixa. Dentro do mesmo nível, põe primeiro o que farias antes. Para cada um, escreve "
+    "a razão numa frase curta em português de Portugal, a partir dos dados (por exemplo: "
+    "'esforço baixo para o valor que traz'). Não inventes dados que não estão na lista e inclui "
+    "todos os pedidos recebidos, uma só vez."
 )
 
 ESQUEMA = {
@@ -98,6 +100,11 @@ def sugerir_local(itens):
     return sugestoes
 
 
+def _ordenar_por_nivel(sugestoes):
+    """Garante alta → média → baixa (o modelo local por vezes baralha a ordem)."""
+    return sorted(sugestoes, key=lambda s: NIVEIS.index(s.nivel))
+
+
 def _validar(dados, itens):
     ids = {i["id"] for i in itens}
     sugestoes = [Sugestao(int(d["pedido_id"]), d["nivel"], d["razao"].strip()) for d in dados]
@@ -105,7 +112,7 @@ def _validar(dados, itens):
         raise RespostaInvalida("A IA não devolveu cada pedido uma vez.")
     if any(s.nivel not in NIVEIS or not s.razao for s in sugestoes):
         raise RespostaInvalida("A IA devolveu uma sugestão sem nível ou sem razão.")
-    return sugestoes
+    return _ordenar_por_nivel(sugestoes)
 
 
 def sugerir(itens):

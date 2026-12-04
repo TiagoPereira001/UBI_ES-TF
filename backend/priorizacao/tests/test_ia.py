@@ -40,6 +40,17 @@ class ComIA(SimpleTestCase):
         self.assertEqual((fonte, servico), ("ia", "gemini"))
         self.assertEqual([s.pedido_id for s in sugestoes], [2, 1, 3])
 
+    def test_reordena_se_a_ia_meter_media_antes_de_alta(self):
+        baralhada = [
+            {"pedido_id": 1, "nivel": "média", "razao": "Muitos votos."},
+            {"pedido_id": 2, "nivel": "alta", "razao": "Impacto alto e esforço baixo."},
+            {"pedido_id": 3, "nivel": "baixa", "razao": "Esforço alto."},
+        ]
+        with mock.patch.object(servico_ia, "pedir_json", return_value=({"sugestoes": baralhada}, "lmstudio")):
+            sugestoes, fonte, servico = ia.sugerir(ITENS)
+        self.assertEqual((fonte, servico), ("ia", "lmstudio"))
+        self.assertEqual([(s.pedido_id, s.nivel) for s in sugestoes], [(2, "alta"), (1, "média"), (3, "baixa")])
+
     def test_se_a_ia_falhar_usa_a_regra_local(self):
         with mock.patch.object(servico_ia, "pedir_json", side_effect=TimeoutError("sem resposta")):
             with self.assertLogs("priorizacao.ia", level="WARNING"):
