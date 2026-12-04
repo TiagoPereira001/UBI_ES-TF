@@ -1,5 +1,5 @@
 """Testes do módulo roadmap."""
-from datetime import date
+from datetime import date, timedelta
 
 from django.test import TestCase
 
@@ -22,7 +22,9 @@ class ApiRoadmap(Dados, TestCase):
         self.assertIn("em_risco", resposta.data["releases"][0])
 
     def test_criar_release_so_o_product_manager(self):
-        dados = {"nome": "Release 2.0", "inicio": "2026-12-01", "data_prevista": "2026-12-18"}
+        inicio = date.today() + timedelta(days=30)  # no futuro, para continuar "planeada" seja qual for o dia
+        fim = inicio + timedelta(days=17)
+        dados = {"nome": "Release 2.0", "inicio": inicio.isoformat(), "data_prevista": fim.isoformat()}
         self.client.force_login(self.ricardo)
         self.assertEqual(self.client.post("/api/roadmap/", dados, content_type="application/json").status_code, 403)
         self.client.force_login(self.marta)
