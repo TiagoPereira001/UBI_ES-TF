@@ -1,4 +1,4 @@
-% Apresentacao final rapida e essencial (7 diapositivos, ~5-6 min)
+% Apresentacao final: 7 diapositivos, 4 min e 45 s (o maximo sao 5 min)
 % Overleaf: Menu -> Compiler -> pdfLaTeX | Main document: sprint-5-apresentacao/apresentacao_final.tex
 
 \documentclass[aspectratio=169,10pt]{beamer}
@@ -113,7 +113,7 @@
 \begin{document}
 
 % ============================================================================
-% SLIDE 1 — CAPA
+% SLIDE 1 - CAPA
 % ============================================================================
 {\setbeamercolor{background canvas}{bg=white}
 \begin{frame}[plain]
@@ -132,15 +132,15 @@
 \hspace{0.2cm}{\fontsize{26}{30}\selectfont\bfseries\color{tinta} Pedidos e Roadmap}\\[0.14cm]
 \hspace{0.2cm}{\normalsize\color{tinta2} Feature Request \& Product Roadmap Management System}\\[0.24cm]
 \hspace{0.2cm}{\color{vermelho}\rule{13.4cm}{1.4pt}}\\[0.28cm]
-\hspace{0.2cm}\badge{menta}{Django REST 5.2}\hspace{0.12cm}\badge{azul}{React 18}\hspace{0.12cm}\badge{fita}{PostgreSQL 16}\hspace{0.12cm}\badge{neutro}{Docker}\hspace{0.12cm}\badge{amarelo}{IA Local \sep Gemma 4}\hspace{0.12cm}\badge{menta}{305 testes \sep 96\%}\\[0.48cm]
+\hspace{0.2cm}\badge{menta}{Django REST 5.2}\hspace{0.12cm}\badge{azul}{React 18}\hspace{0.12cm}\badge{fita}{PostgreSQL 16}\hspace{0.12cm}\badge{neutro}{Docker}\hspace{0.12cm}\badge{amarelo}{IA Local \sep Gemma 4}\hspace{0.12cm}\badge{menta}{306 testes \sep 96\%}\\[0.48cm]
 \hspace{0.2cm}{\scriptsize\bfseries Felipe Fogaça (53394) \sep João Vitor (53396) \sep Marcus Fernandes (52822) \sep Rui Machado (53867) \sep Tiago Pereira (55019)}\\[0.14cm]
 \hspace{0.2cm}{\scriptsize\color{cinza} Engenharia de Software \sep UBI 2026/27 \sep Docentes: Nuno Pombo e Carlos Cunha \sep 11 dez 2026}
 \end{frame}}
 
 % ============================================================================
-% SLIDE 2 — PRODUTO & ENGENHARIA DE REQUISITOS (T03 & T04)
+% SLIDE 2 - PRODUTO & ENGENHARIA DE REQUISITOS (T03 & T04)
 % ============================================================================
-\secinfo{PRODUTO \& REQUISITOS \sep T03 \& T04}{\textasciitilde{}0:55}
+\secinfo{PRODUTO \& REQUISITOS \sep T03 \& T04}{\textasciitilde{}0:50}
 \begin{frame}[t]{Produto e Engenharia de Requisitos}{Das entrevistas no Character.ai até 14 ecrãs ligados à API nas 7 áreas do enunciado}
 \begin{center}
   \vspace{-0.12cm}
@@ -165,7 +165,7 @@
   \begin{ficha}[azul]{Requisitos Não Funcionais (ISO/IEC 25010 \sep T04)}
     \scriptsize
     \begin{itemize}\setlength\itemsep{1.2pt}\setlength\parskip{0pt}
-      \item \textbf{Fiabilidade:} IA com fallback local ($<10$\,s); decisão sempre humana (\textit{Automação vs Controlo}).
+      \item \textbf{Fiabilidade:} se a IA falhar ou passar o tempo limite, entra a regra local; a decisão é sempre humana (\textit{Automação vs Controlo}).
       \item \textbf{Segurança e Privacidade:} hash de passwords, papéis no servidor (403) e votos anónimos.
       \item \textbf{Manutenibilidade:} CI em cada push com cobertura $\ge 90\%$ (96\%).
     \end{itemize}
@@ -178,9 +178,9 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 3 — PROCESSO: AGILE & SCRUM (T02)
+% SLIDE 3 - PROCESSO: AGILE & SCRUM (T02)
 % ============================================================================
-\secinfo{PROCESSO \sep T02 (SCRUM)}{\textasciitilde{}0:45}
+\secinfo{PROCESSO \sep T02 (SCRUM)}{\textasciitilde{}0:40}
 \begin{frame}[t]{Processo iterativo e incremental com Scrum}{Equipa auto-organizada de 5 elementos, rotação de PO/SM e entregas incrementais}
 \scriptsize
 \renewcommand{\arraystretch}{1.18}
@@ -199,7 +199,7 @@
   \begin{ficha}[azul]{Gestão Scrum (T02 \sep C1)}
     \scriptsize
     \begin{itemize}\setlength\itemsep{2pt}\setlength\parskip{0pt}
-      \item \textbf{Dimensão ideal (5--8):} 5 elementos certificados (\textit{Certiprof SFPC}), rotação completa de PO e SM.
+      \item \textbf{Dimensão ideal (5--8):} equipa de 5, e cada um foi PO e SM uma vez.
       \item \textbf{Jira:} Product/Sprint Backlog (63 pts no S5), estimação relativa em Fibonacci (1--13) e cerimónias.
     \end{itemize}
   \end{ficha}
@@ -209,16 +209,16 @@
     \scriptsize
     \begin{itemize}\setlength\itemsep{2pt}\setlength\parskip{0pt}
       \item \textbf{Git em \texttt{main}:} push individual por conta, revisão por pares e \textit{Conventional Commits}.
-      \item \textbf{Automação:} testes em cada cartão e tags/releases no fecho de sprint (\texttt{v0.3.0} $\rightarrow$ \texttt{v1.0.0}).
+      \item \textbf{Automação:} testes e Ruff em cada push e tags/releases no fecho de sprint (\texttt{v0.3.0} $\rightarrow$ \texttt{v1.0.0}).
     \end{itemize}
   \end{ficha}
 \end{columns}
 \end{frame}
 
 % ============================================================================
-% SLIDE 4 — MODELACAO UML & MDRE (T05, T07, T08)
+% SLIDE 4 - MODELACAO UML & MDRE (T05, T07, T08)
 % ============================================================================
-\secinfo{MODELAÇÃO \sep T05, T07 \& T08}{\textasciitilde{}0:50}
+\secinfo{MODELAÇÃO \sep T05, T07 \& T08}{\textasciitilde{}0:45}
 \begin{frame}[t]{MDRE e Modelação UML nas 4 perspetivas}{Modelos em Mermaid e FigJam para reduzir ambiguidade e manter rastreabilidade até ao código}
 \begin{columns}[T,totalwidth=\textwidth]
   \column{0.37\textwidth}
@@ -246,9 +246,9 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 5 — ARQUITETURA & DECISOES (T06)
+% SLIDE 5 - ARQUITETURA & DECISOES (T06)
 % ============================================================================
-\secinfo{ARQUITETURA \sep T06}{\textasciitilde{}0:55}
+\secinfo{ARQUITETURA \sep T06}{\textasciitilde{}0:50}
 \begin{frame}[t]{Arquitetura de software e decisões (ADRs)}{Monólito modular, cliente-servidor REST em camadas e trade-offs documentados (D1--D9)}
 \begin{columns}[T,totalwidth=\textwidth]
   \column{0.52\textwidth}
@@ -269,15 +269,15 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 6 — PADROES, REFACTORING & QUALITY GATES (T08 & T09)
+% SLIDE 6 - PADROES, REFACTORING & QUALITY GATES (T08 & T09)
 % ============================================================================
-\secinfo{QUALIDADE \& REFACTORING \sep T08 \& T09}{\textasciitilde{}0:55}
-\begin{frame}[t]{Padrões, Refactoring e Quality Gates (CI/CD)}{Código sustentável, eliminação de code smells (EDS-192) e pipeline Shift-Left no GitHub Actions}
+\secinfo{QUALIDADE \& REFACTORING \sep T08 \& T09}{\textasciitilde{}0:50}
+\begin{frame}[t]{Padrões, refactoring e testes automáticos (CI/CD)}{Code smells eliminados (EDS-192) e testes a correr em cada push no GitHub Actions}
 \begin{center}
   \vspace{-0.12cm}
   \badge{fita}{1. Push $\rightarrow$ main} $\rightarrow$
   \badge{azul}{2. Lint (Ruff)} $\rightarrow$
-  \badge{menta}{3. 225+80 Testes \sep Gate $\ge 90\%$ (96\%)} $\rightarrow$
+  \badge{menta}{3. 226+80 Testes \sep Gate $\ge 90\%$ (96\%)} $\rightarrow$
   \badge{amarelo}{4. CD Docker (\texttt{ghcr.io})}
   \vspace{-0.02cm}
 \end{center}
@@ -295,12 +295,12 @@
   \end{ficha}
 
   \column{0.49\textwidth}
-  \begin{ficha}[menta]{Testes automáticos e Quality Gates (T09)}
+  \begin{ficha}[menta]{Testes automáticos (T09)}
     \scriptsize
     \begin{itemize}\setlength\itemsep{2.2pt}\setlength\parskip{0pt}
-      \item \textbf{225 testes back-end (96\% cobertura):} regras de negócio, permissões (403), votos anónimos, CSRF e IA com mocks.
+      \item \textbf{226 testes back-end (96\% cobertura):} regras de negócio, permissões (403), votos anónimos, CSRF e IA com mocks.
       \item \textbf{80 testes front-end:} os 15 ecrãs e cliente único \texttt{api.js}.
-      \item \textbf{Shift-Left:} Ruff + testes correm em cada push; cobertura $<90\%$ bloqueia a publicação de imagens Docker.
+      \item \textbf{Em cada push:} Ruff e testes; abaixo de 90\% de cobertura não se publicam as imagens Docker.
     \end{itemize}
   \end{ficha}
   \begin{postit}[neutro]{Portabilidade (Docker Compose)}
@@ -310,9 +310,9 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 7 — PRODUTO ENTREGUE, EQUIPA & DEMO
+% SLIDE 7 - PRODUTO ENTREGUE, EQUIPA & DEMO
 % ============================================================================
-\secinfo{ENTREGA v1.0.0 \& DEMO}{\textasciitilde{}0:45}
+\secinfo{ENTREGA v1.0.0 \& DEMO}{\textasciitilde{}0:40}
 \begin{frame}[t]{Produto entregue (\texttt{v1.0.0}), equipa e demonstração}{Divisão vertical por módulo no Sprint 5 e aplicação pronta a demonstrar}
 \begin{columns}[T,totalwidth=\textwidth]
   \column{0.58\textwidth}

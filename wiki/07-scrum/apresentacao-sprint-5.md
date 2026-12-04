@@ -2,30 +2,31 @@
 
 [Índice](../README.md) · [← Sprint 5](sprint-5.md)
 
-**5 a 6 minutos** (apresentação rápida e essencial). **7 diapositivos** em **LaTeX/Beamer** (pronto para Overleaf, PDF compilado sem avisos nem erros de codificação), alinhados com o repositório GitHub (`README.md`, `DESIGN.md`, `wiki/`) e com os conceitos das aulas teóricas (`T02` a `T09`). Cartão [EDS-197](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-197).
+Sete diapositivos em LaTeX (Beamer), **4 minutos e 45 segundos**. O máximo são 5. Cada diapositivo liga o que fizemos às aulas teóricas (T02 a T09). Cartão [EDS-197](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-197).
 
 ## Ficheiros
 
 ```
 docs/entregaveis/sprint-5/apresentacao/
-  apresentacao_final.tex    (Overleaf: pdfLaTeX · 7 diapositivos · ~5-6 min)
-  apresentacao_final.pdf    (PDF compilado, 0 warnings)
-  apresentacao_final.pptx   (versão alargada em PowerPoint com notas do orador)
-  imagens/                  (pasta autocontida com todas as capturas e diagramas)
+  apresentacao_final.tex    (Overleaf, compilador pdfLaTeX)
+  apresentacao_final.pdf    (o PDF compilado)
+  imagens/                  (capturas e diagramas)
 ```
 
-No Overleaf (`ES 2026-27 Documentos`): atualizar `sprint-5-apresentacao/apresentacao_final.tex`, carregar as 3 imagens novas (`ecra-02-pedidos.png`, `diagrama-06-estados.png`, `diagrama-03-sequencia-ia.png`) em `sprint-5-apresentacao/imagens/` e compilar com `pdfLaTeX`.
+## Diapositivos
 
-## 7 diapositivos essenciais (~5 min 20 s)
+Falam o Rui (Product Owner do Sprint 5) e o Tiago (Scrum Master). Os outros respondem pelo seu módulo.
 
-| # | Tópico | Ligação às aulas teóricas | Tempo |
-|---|---|---|---|
-| 1 | Capa, equipa, stack e `v1.0.0` | — | 0:15 |
-| 2 | Produto (7 áreas, 14 ecrãs) e Engenharia de Requisitos (Character.ai, 29 US, NFRs ISO 25010) | T03 & T04 | 0:55 |
-| 3 | Processo Scrum: 5 sprints, rotação PO/SM, SFPC, Jira e Git | T02 | 0:45 |
-| 4 | MDRE e Modelação UML (4 perspetivas + Estados US-12 + Sequência IA) | T05, T07 & T08 | 0:50 |
-| 5 | Arquitetura (Monólito Modular, 3 camadas, REST/SQL, Adaptador IA) | T06 | 0:55 |
-| 6 | Padrões de desenho, Refactoring (`EDS-192`) e Quality Gates Shift-Left (96 %, CI/CD) | T08 & T09 | 0:55 |
-| 7 | Produto (`v1.0.0`, 4 capturas), divisão no Sprint 5 e arranque da demo | — | 0:45 |
+| # | Tema | Aulas | Quem | Tempo |
+|---|---|---|---|---|
+| 1 | Capa: equipa, tecnologias e `v1.0.0` | | Rui | 0:10 |
+| 2 | Produto e requisitos: Character.ai, personas, 29 user stories, RNF pela ISO 25010 | T03, T04 | Rui | 0:50 |
+| 3 | Scrum: cinco sprints, rotação de PO e SM, Jira e Git | T02 | Rui | 0:40 |
+| 4 | Modelação UML: casos de uso, estados do pedido e sequência da IA | T05, T07, T08 | Tiago | 0:45 |
+| 5 | Arquitetura: monólito modular, três camadas e o adaptador da IA | T06 | Tiago | 0:50 |
+| 6 | Padrões, refactoring (EDS-192) e testes em cada push | T08, T09 | Tiago | 0:50 |
+| 7 | O que entregámos, quem fez o quê e a demonstração | | Rui | 0:40 |
 
-Se o professor pedir demo: `./ligar.sh` ou `ligar.bat` (app + LM Studio) → `http://localhost:5173`, conta `ricardo` / `ricardo123`.
+O Rui fala 2 min 20 s e o Tiago 2 min 25 s.
+
+Se o professor pedir demo: `./ligar.sh` ou `ligar.bat` (aplicação e LM Studio), depois `http://localhost:5173`, conta `ricardo` / `ricardo123`.
