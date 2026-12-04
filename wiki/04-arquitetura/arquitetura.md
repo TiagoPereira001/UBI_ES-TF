@@ -48,7 +48,7 @@ flowchart LR
 | Requisitos | 10, 11 | US-18, US-19 | Feito |
 | Colaboração | 04, 12, 13 | US-21 a US-24 | Feito (espaço de equipa no 13) |
 | Métricas | 14, 15 | US-25 a US-29 | Feito |
-| `ia/` | — | US-08, US-18 | Feito (Gemma 4 / Gemini / Claude) |
+| `ia/` | | US-08, US-18 | Feito (Gemma 4 / Gemini / Claude) |
 
 ## Ver também
 

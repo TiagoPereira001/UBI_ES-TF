@@ -11,7 +11,7 @@ Trabalho de grupo de Engenharia de Software · UBI · 2026/27 · Docentes: Nuno 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-1d63ed?logo=docker&logoColor=white)
 [![Testes](https://github.com/TiagoPereira001/UBI_ES-TF/actions/workflows/ci.yml/badge.svg)](https://github.com/TiagoPereira001/UBI_ES-TF/actions/workflows/ci.yml)
-![Testes](https://img.shields.io/badge/testes-225%20%2B%2080-2e7d32)
+![Testes](https://img.shields.io/badge/testes-226%20%2B%2080-2e7d32)
 
 [Jira](https://ubi-team-ebw5rr6y.atlassian.net/jira/software/projects/EDS/boards/3) ·
 [Confluence](https://ubi-team-ebw5rr6y.atlassian.net/wiki/spaces/EDS/overview) ·
@@ -148,7 +148,7 @@ Criadas automaticamente ao arrancar (palavra-passe = nome + `123`):
 3. **Priorização** → **Pedir sugestão da IA**. O post-it deve dizer *Sugestão feita pelo Gemma 4 (local)*. Aceita se quiseres mudar a ordem.
 4. **Requisitos → Gerar user stories**: escolhe um pedido aprovado → **Gerar propostas**.
 
-A primeira resposta pode demorar; as seguintes são mais rápidas. Se aparecer “regra local”, a IA não respondeu a tempo ou o LM Studio não ficou ligado — vê a janela do terminal / cmd onde correste o script.
+A primeira resposta pode demorar; as seguintes são mais rápidas. Se aparecer "regra local", a IA não respondeu a tempo ou o LM Studio não ficou ligado. Vê a janela do terminal (ou da linha de comandos) onde correste o script.
 
 ### 7. Testes (macOS e Windows)
 
@@ -331,7 +331,7 @@ Cada um é Product Owner uma vez e Scrum Master uma vez, nunca os dois no mesmo 
 
 | Pasta | O que é |
 |---|---|
-| `backend/` | API em Django REST Framework, um módulo por área (`contas`, `pedidos`, `priorizacao`, `backlog`, `colaboracao`, `roadmap`, `requisitos`, `metricas`) e a ligação à IA (`ia`), com 225 testes |
+| `backend/` | API em Django REST Framework, um módulo por área (`contas`, `pedidos`, `priorizacao`, `backlog`, `colaboracao`, `roadmap`, `requisitos`, `metricas`) e a ligação à IA (`ia`), com 226 testes |
 | `frontend/` | Aplicação React com os 15 ecrãs dos wireframes e 80 testes |
 | `docker-compose.yml` | Levanta o projeto inteiro: PostgreSQL, back-end e front-end na mesma rede |
 | `.github/workflows/` | Integração contínua: corre os testes em cada push e pull request |

@@ -6,7 +6,7 @@ Quem chega agora lê primeiro o [estado atual](currentstate.md). Quem vai mexer 
 
 ## Começar
 
-- Arranque: `./ligar.sh` / `ligar.bat` (app no Docker + IA no LM Studio) — [como correr](06-codigo/como-correr.md)
+- Arranque: `./ligar.sh` / `ligar.bat` (aplicação no Docker e IA no LM Studio). Ver [como correr](06-codigo/como-correr.md)
 - [Estado atual](currentstate.md)
 
 ## 1. Produto

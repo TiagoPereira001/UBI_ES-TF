@@ -24,7 +24,7 @@ Verificado a 30 de novembro contra o `SE_Project.pdf` e o código na `main` (`v1
 | Requisitos levantados com o Character.ai | Cumprido: cinco entrevistas ([EDS-55](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-55)) |
 | Pelo menos uma ferramenta de IA para programar | Cumprido: Claude Code ([EDS-12](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-12)) e o Registo de Uso de IA |
 | Rotação de Scrum Master e de Product Owner, documentada | Cumprido: contrato, [EDS-1](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-1), objetivos no Jira e [Equipa e papéis](equipa-e-papeis.md) |
-| Presença de todos nas aulas | **Falta** (só a equipa): registar as presenças nos cartões dos Sprints 1 a 5 |
+| Presença de todos nas aulas | Cumprido: EDS-19 a EDS-23, com o resumo de cada sprint; o do Sprint 5 fecha-se a 11/12 |
 
 ### Quadros do Jira
 
@@ -32,7 +32,7 @@ Verificado a 30 de novembro contra o `SE_Project.pdf` e o código na `main` (`v1
 |---|---|
 | Product Backlog, To Do, In Progress, Done | Cumprido: backlog e as colunas A fazer, Fazendo, Feito |
 | Artifacts: links para wireframes, mockups, diagramas, GitHub e documentos | Cumprido: epic [EDS-2](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-2) |
-| SCRUM: provas de daily, planning, review e retrospetiva | **Falta** (só a equipa): preencher os registos das cerimónias dos Sprints 1 a 5. Vale 15 % da nota (C1) |
+| SCRUM: provas de daily, planning, review e retrospetiva | Cumprido: registos dos Sprints 1 a 5 no epic [EDS-3](https://ubi-team-ebw5rr6y.atlassian.net/browse/EDS-3) (vale 15 % da nota, C1) |
 | Team Contract | Cumprido no `.tex` e no Confluence. PDF recompilado a 23/11 |
 
 ### Funcionalidades das sete áreas
@@ -62,7 +62,7 @@ Verificado a 30 de novembro contra o `SE_Project.pdf` e o código na `main` (`v1
 
 ### O que só a equipa pode fechar
 
-Registos das cerimónias e das presenças (Sprints 1 a 5) e acesso dos docentes ao Jira. Os pushes de cada um, com a sua conta, já estão feitos; a release [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) está publicada. Falta compilar o PDF da apresentação no Overleaf e ensaiar.
+Acesso dos docentes ao Jira (confirmar). Os pushes de cada um, com a sua conta, já estão feitos; a release [`v1.0.0`](https://github.com/TiagoPereira001/UBI_ES-TF/releases/tag/v1.0.0) está publicada; as cerimónias e as presenças estão no Jira. Falta ensaiar a apresentação oral (11/12).
 
 ## Sprint backlog
 

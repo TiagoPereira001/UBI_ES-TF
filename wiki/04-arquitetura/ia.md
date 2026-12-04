@@ -37,7 +37,7 @@ Qualquer módulo que precise de IA faz o mesmo que a priorização: chama `pedir
 
 O modelo de cada serviço também se escolhe por variável: `LMSTUDIO_MODELO` (por omissão `google/gemma-4-e4b`; com Ollama no Compose: `gemma4:e4b`), `GEMINI_MODELO` e `IA_MODELO` (por omissão `claude-opus-5-5`).
 
-## Usar o Gemma 4 no LM Studio (recomendado — fora do Docker)
+## Usar o Gemma 4 no LM Studio (recomendado, fora do Docker)
 
 Não precisa de chave nem de `.env`. O script sobe a app no Docker e liga o LM Studio no computador ([D9](decisoes.md#d9-gemma-4-no-computador-com-o-lm-studio-23112026)):
 
