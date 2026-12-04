@@ -18,13 +18,13 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
-\fazercapa{Requisitos não funcionais\\[0.4em]\large Especificação do primeiro incremento\\[0.3em]\normalsize Sprint 3 · EDS-159}{23 de outubro de 2026}
+\fazercapa{Requisitos não funcionais\\[0.4em]\large Especificação do primeiro incremento\\[0.3em]\normalsize Sprint 3 · EDS-159}{23 de outubro de 2026, revisto a 4 de dezembro}
 
 \section*{Sobre este documento}
 
 No fim do Sprint 2 a equipa achou que a primeira versão dos requisitos não funcionais estava fraca: faltava dizer de onde vinha cada requisito e como se media. Esta versão refaz o documento com essas duas coisas para cada linha, e acrescenta a especificação das user stories que entram primeiro no código.
 
-Os números são uma proposta. Fecham-se com o Product Owner do sprint.
+Os números foram uma proposta, fechada com o Product Owner de cada sprint. Na revisão de 4 de dezembro acertámos o RNF-03 e o RNF-09 com o que ficou no código e juntámos, no fim, o estado de cada requisito na entrega final.
 
 \section{Requisitos não funcionais}
 
@@ -37,13 +37,13 @@ Agrupados pelas características da norma ISO/IEC 25010. A coluna ``Vem de'' diz
 \midrule
 Usabilidade & RNF-01. Um cliente submete um pedido em 3 minutos ou menos. & Sofia & Teste cronometrado com uma pessoa de fora da equipa. \\
 Usabilidade & RNF-02. O formulário do cliente só pede título, descrição e uma categoria. & Sofia & Teste automático do ecrã Novo pedido. \\
-Fiabilidade & RNF-03. Se o serviço de IA falhar ou demorar mais de 10 segundos, a priorização continua a funcionar sem sugestão. & Ricardo & Teste automático com o serviço desligado (Sprint 4). \\
+Fiabilidade & RNF-03. Se o serviço de IA falhar ou passar o tempo limite (20 segundos na nuvem, 60 no modelo local, que demora a carregar), a priorização continua com a regra local. & Ricardo & Teste automático com o serviço desligado. \\
 Transparência & RNF-04. Cada sugestão da IA mostra a razão. & Ricardo & Revisão do ecrã Priorização. \\
 Desempenho & RNF-05. A lista e a pesquisa de pedidos respondem em menos de 1 segundo com 1000 pedidos. & Marta, Helena & Teste com dados gerados. \\
 Rastreabilidade & RNF-06. Todas as mudanças de estado de um pedido ficam guardadas com data e autor. & Ricardo, Helena & Testes automáticos ao histórico. \\
 Segurança & RNF-07. A palavra-passe guarda-se com hash e cada papel só faz o que lhe cabe. & Enunciado & Testes automáticos de permissões. \\
 Privacidade & RNF-08. Os votos mostram o total, nunca quem votou. & Sofia & Teste automático à API. \\
-Manutenibilidade & RNF-09. Testes automáticos em cada pull request; pelo menos 60\% de cobertura no back-end. & Equipa & GitHub Actions. \\
+Manutenibilidade & RNF-09. Ruff e testes automáticos em cada push; pelo menos 90\% de cobertura no back-end. & Equipa & GitHub Actions. \\
 Portabilidade & RNF-10. O sistema arranca na máquina de qualquer membro da equipa seguindo o README. & Equipa & Um colega que não montou o ambiente experimenta. \\
 \bottomrule
 \end{tabularx}
@@ -101,8 +101,13 @@ O primeiro incremento segue o cenário C1: a Sofia submete um pedido, vê se já
 \item \textbf{Erros:} uma transição fora da lista é recusada com uma mensagem a dizer de onde para onde não se pode passar.
 \end{itemize}
 
-\section{Ligação aos testes}
+\section{Estado na entrega final}
 
-Os requisitos RNF-02, RNF-06, RNF-07 e RNF-08 e todas as regras da secção 2 já têm testes automáticos no repositório (\texttt{backend/*/tests} e \texttt{frontend/src/testes}). Os restantes verificam-se no Sprint 4.
+Na entrega o servidor tem 226 testes, com 96\% de cobertura, e o front-end tem 80.
+
+\begin{itemize}
+\item \textbf{Com testes automáticos:} RNF-02, RNF-03, RNF-04, RNF-06, RNF-07 e RNF-08, nas pastas de testes do servidor e do front-end. O RNF-09 confirma-se em cada push no GitHub Actions.
+\item \textbf{Sem medição:} o RNF-01 (3 minutos) e o RNF-05 (1 segundo com 1000 pedidos) não chegaram a ser medidos. O RNF-10 cumpre-se com o README e o Docker, mas não houve um teste com alguém de fora da equipa.
+\end{itemize}
 
 \end{document}
