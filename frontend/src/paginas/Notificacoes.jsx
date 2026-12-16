@@ -20,7 +20,7 @@ export default function Notificacoes({ utilizador }) {
   const [dados, setDados] = useState(null);
   const [prefs, setPrefs] = useState(null);
   const [mensagem, setMensagem] = useState("");
-  const [erro, setErro] = useState("");
+  const [erro, setErro] = useState("");aaaa
 
   useEffect(() => {
     if (!utilizador) return;
@@ -49,7 +49,7 @@ export default function Notificacoes({ utilizador }) {
       setErro("Não foi possível guardar as preferências.");
     }
   }
-
+aa
   if (!utilizador) {
     return (
       <section>
